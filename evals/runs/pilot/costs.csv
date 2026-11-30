@@ -1,0 +1,10 @@
+unit,template,model,rollouts,input_tok,output_tok,cache_tok,list_price_usd_equiv,actual_usd,wall_min,joseph_min
+U24-pilot,T01,claude-haiku-5-5,5,80,38840,485207,0.037328,0.000000,3.34,0
+U24-pilot,T01,claude-opus-5-5,5,50,15661,342332,0.844227,0.000000,2.04,0
+U24-pilot,T01,claude-sonnet-5-5,5,56,15050,337452,0.392596,0.000000,2.02,0
+U24-pilot,T02,claude-haiku-5-5,5,54,14699,240789,0.015658,0.000000,1.51,0
+U24-pilot,T02,claude-opus-5-5,5,68,10748,347146,0.558338,0.000000,1.55,0
+U24-pilot,T02,claude-sonnet-5-5,5,62,9753,220381,0.235398,0.000000,1.69,0
+U24-pilot,T05,claude-haiku-5-5,5,154,87731,2077788,0.087354,0.000000,6.58,0
+U24-pilot,T05,claude-opus-5-5,5,136,39544,1561304,1.849864,0.000000,5.16,0
+U24-pilot,T05,claude-sonnet-5-5,5,170,39171,1621105,0.864140,0.000000,5.52,0

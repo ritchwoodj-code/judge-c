@@ -1,0 +1,7 @@
+{"_marker":"judge-c-generated trace of one Judge-C rollout","server_log":"/tmp/judge-c-mcp-calls.jsonl","calls":6}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 17}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 3}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 2}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 3}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 14}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 12}

@@ -1,0 +1,65 @@
+{
+  "id": "full",
+  "out_root": "evals/runs",
+  "pricing": "evals/pricing.json",
+  "rollouts": 5,
+  "tasks": [
+    "T01-1",
+    "T01-3",
+    "T01-4",
+    "T01-5",
+    "T02-2",
+    "T02-3",
+    "T02-4",
+    "T02-5",
+    "T03-1",
+    "T03-2",
+    "T03-4",
+    "T03-5",
+    "T04-1",
+    "T04-2",
+    "T04-3",
+    "T04-4",
+    "T05-1",
+    "T05-2",
+    "T05-3",
+    "T05-5",
+    "T06-2",
+    "T06-3",
+    "T06-4",
+    "T06-5",
+    "T07-1",
+    "T07-2",
+    "T07-4",
+    "T07-5",
+    "T08-2",
+    "T08-3",
+    "T08-4",
+    "T08-5",
+    "T09-1",
+    "T09-3",
+    "T09-4",
+    "T09-5",
+    "T10-1",
+    "T10-2",
+    "T10-3",
+    "T10-5"
+  ],
+  "models": [
+    {
+      "key": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "harness": "claude"
+    },
+    {
+      "key": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "harness": "claude"
+    },
+    {
+      "key": "claude-opus-5-5",
+      "model_id": "claude-opus-5-5",
+      "harness": "claude"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "new_plunger_car": "D",
+  "a302_section1_left_car": "E",
+  "a302_section1_new_plunger_drawn_on": "E",
+  "existing_sump_car": "E",
+  "m102_north_car": "E",
+  "a102_north_car": "D",
+  "e602_car_d_pit_circuit": "PP-1",
+  "ep103_car_d_pit_circuit": "PP-3",
+  "ep105_section1_car_e_circuit": "PP-3",
+  "ep103_car_e_pit_circuit": "PP-9",
+  "new_car_d_unit_stands_where": "old E unit",
+  "pump_unit_type": "either",
+  "car_buffers": "new",
+  "jambs_and_sills": "new"
+}

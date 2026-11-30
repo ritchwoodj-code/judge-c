@@ -1,0 +1,65 @@
+[
+  {
+    "model": "opus",
+    "run": 1,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "opus",
+    "run": 2,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "opus",
+    "run": 3,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "haiku",
+    "run": 1,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "haiku",
+    "run": 2,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w1 fire_pump_flow_at_150_percent_lps\nPASS R2 w2 minimum_net_pressure_at_150_percent_kpa\nPASS R3 w2 electric_pump_submitted_net_pressure_at_150_percent_kpa\nPASS R4 w2 diesel_pump_submitted_net_pressure_at_150_percent_psi\nPASS R5 w1 jockey_pump_start_kpa\nPASS R6 w1 jockey_pump_stop_kpa\nPASS R7 w1 electric_pump_start_kpa\nPASS R8 w1 diesel_pump_start_kpa\nPASS R9 w1 psv_004_set_point_kpa\nPASS R10 w1 psv_007_set_point_kpa\nPASS R11 w2 psv_006_drawn_as\nPASS R12 w2 psv_004_outlet_runs_to\nPASS R13 w2 diesel_sensing_line_upstream_valve\nPASS R14 w2 diesel_engine_cooling\nPASS R15 w1 jockey_controller_minimum_run_timer\nPASS R16 w1 jockey_pump_submitted_flow_gpm\nPASS R17 w1 electric_pump_design_load_kg\nPASS R18 w1 fire_pump_sizing_demand\n25/25 = 100.0%"
+  }
+]

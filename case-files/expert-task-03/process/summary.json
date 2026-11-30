@@ -1,0 +1,109 @@
+[
+  {
+    "model": "opus",
+    "run": 1,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nPASS R2 w2 fa_b28_1_existing_hold_open_devices\nPASS R3 w2 fa_b33_1_new_hold_open_devices\nPASS R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nPASS R6 w2 door_28_sd13_drawn_swing\nPASS R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nPASS R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n24/24 = 100.0%"
+  },
+  {
+    "model": "opus",
+    "run": 2,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nPASS R2 w2 fa_b28_1_existing_hold_open_devices\nPASS R3 w2 fa_b33_1_new_hold_open_devices\nPASS R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nPASS R6 w2 door_28_sd13_drawn_swing\nPASS R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nPASS R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n24/24 = 100.0%"
+  },
+  {
+    "model": "opus",
+    "run": 3,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nPASS R2 w2 fa_b28_1_existing_hold_open_devices\nPASS R3 w2 fa_b33_1_new_hold_open_devices\nPASS R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nPASS R6 w2 door_28_sd13_drawn_swing\nPASS R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nPASS R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n24/24 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "outcome": "step_limit",
+    "score": 0,
+    "detail": "Ended at the step limit with no answer.json."
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "outcome": "completed",
+    "score": 87.5,
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nPASS R2 w2 fa_b28_1_existing_hold_open_devices\nPASS R3 w2 fa_b33_1_new_hold_open_devices\nPASS R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nPASS R6 w2 door_28_sd13_drawn_swing\nfail R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nfail R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n21/24 = 87.5%"
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "outcome": "step_limit",
+    "score": 0,
+    "detail": ""
+  },
+  {
+    "model": "haiku",
+    "run": 1,
+    "outcome": "completed",
+    "score": 62.5,
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nfail R2 w2 fa_b28_1_existing_hold_open_devices\nfail R3 w2 fa_b33_1_new_hold_open_devices\nfail R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nfail R6 w2 door_28_sd13_drawn_swing\nPASS R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nfail R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n15/24 = 62.5%"
+  },
+  {
+    "model": "haiku",
+    "run": 2,
+    "outcome": "completed",
+    "score": 62.5,
+    "detail": "fail R1 w2 fa_b28_4_hold_open_devices\nfail R2 w2 fa_b28_1_existing_hold_open_devices\nfail R3 w2 fa_b33_1_new_hold_open_devices\nfail R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nfail R6 w2 door_28_sd13_drawn_swing\nPASS R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nPASS R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n15/24 = 62.5%"
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "outcome": "completed",
+    "score": 58.3,
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nfail R2 w2 fa_b28_1_existing_hold_open_devices\nfail R3 w2 fa_b33_1_new_hold_open_devices\nfail R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nfail R6 w2 door_28_sd13_drawn_swing\nPASS R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nfail R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nfail R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n14/24 = 58.3%"
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "try": 2,
+    "outcome": "step_limit",
+    "score": 0,
+    "counted": false,
+    "replaces": null,
+    "reason": "It ended at the step limit with no answer. The run counts at try 1, so this try adds nothing.",
+    "detail": "Ended at the step limit with no answer.json."
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "try": 3,
+    "outcome": "completed",
+    "score": 100,
+    "counted": false,
+    "replaces": 1,
+    "reason": "The rule set at 16:10 counts a step-limit ending as the run, so try 1 is run 1. Try 3 started under the earlier retry rule.",
+    "detail": "24/24 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "try": 1,
+    "outcome": "void",
+    "score": 66.7,
+    "counted": false,
+    "replaces": 2,
+    "reason": "The audit voided this try, because it used the shared temp folder ocr that sonnet run 1 try 3 left. Try 2 counts as run 2.",
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nfail R2 w2 fa_b28_1_existing_hold_open_devices\nfail R3 w2 fa_b33_1_new_hold_open_devices\nfail R4 w1 fa_b4_1_hold_open_devices\nfail R5 w2 fa_b29_3_hold_open_devices\nPASS R6 w2 door_28_sd13_drawn_swing\nfail R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nPASS R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n16/24 = 66.7%"
+  },
+  {
+    "model": "haiku",
+    "run": 2,
+    "try": 1,
+    "outcome": "void",
+    "score": 87.5,
+    "counted": false,
+    "replaces": 2,
+    "reason": "The audit voided this try, because it used the shared temp folder ocr that sonnet run 1 try 3 left. Try 2 counts as run 2.",
+    "detail": "PASS R1 w2 fa_b28_4_hold_open_devices\nfail R2 w2 fa_b28_1_existing_hold_open_devices\nPASS R3 w2 fa_b33_1_new_hold_open_devices\nPASS R4 w1 fa_b4_1_hold_open_devices\nPASS R5 w2 fa_b29_3_hold_open_devices\nPASS R6 w2 door_28_sd13_drawn_swing\nfail R7 w1 door_29_sd1_drawn_swing\nPASS R8 w1 set_26_holders_per_opening\nPASS R9 w2 set_25_holders_total\nPASS R10 w1 door_1_fd4_priority_hardware_set\nPASS R11 w2 door_29_fd32_exit_devices\nPASS R12 w1 door_28_fd28_plan_bid_priority\nPASS R13 w1 door_1_sd5_work\nPASS R14 w1 new_holder_conduit\nPASS R15 w2 door_28_fd9_kick_plate_width_in\nPASS R16 w1 wall_holder_mounting\n21/24 = 87.5%"
+  }
+]

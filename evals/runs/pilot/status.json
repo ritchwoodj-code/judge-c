@@ -1,0 +1,407 @@
+{
+  "claude-haiku-5-5/T02-2/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-2/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-2/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-2/4": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-2/5": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/4": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/5": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/4": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/5": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T02-2/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T02-2/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T02-2/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 2
+  },
+  "claude-sonnet-5-5/T02-2/4": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T02-2/5": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T01-3/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T01-3/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T01-3/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T01-3/4": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T01-3/5": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T05-5/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T05-5/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T05-5/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T05-5/4": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 0.9090909090909091,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-sonnet-5-5/T05-5/5": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/4": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/5": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/4": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/5": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/4": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/5": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "U24-pilot",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  }
+}

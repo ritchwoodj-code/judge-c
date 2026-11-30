@@ -1,0 +1,13 @@
+# Paths were redacted for publication: <repo> stands for the repo root.
+# foreman verify 2026-11-19T02:11:47.621Z exit 0
+$ wsl -d Ubuntu -- bash -lc cd <repo> && uv run --project irr python irr/calibration/score_trainee.py --gold irr/calibration/intended.csv --trainee irr/calibration/trainee.csv
+exit 0
+REFERENCE intended.csv: authored labels stand in as gold until Joseph's gold.csv exists.
+c1 names each conflict by ID: kappa 1.000, agree 10/10
+c2 cites the table or row evidence: kappa 0.783, agree 9/10
+c3 states the required action: kappa 1.000, agree 10/10
+c4 makes no claim the data doesn't support: kappa 0.737, agree 9/10
+c5 is addressed to the correct party: kappa 1.000, agree 10/10
+MISSED
+T08 c4 gold 0 trainee 1
+T09 c2 gold 1 trainee 0

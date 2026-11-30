@@ -1,0 +1,83 @@
+[
+  {
+    "model": "opus",
+    "run": 1,
+    "outcome": "completed",
+    "score": 81.3,
+    "detail": "PASS H1 w6\nPASS N1 w4\nPASS N2 w4\nPASS N3 w4\nPASS N4 w4\nPASS N5 w3\nPASS N6 w2\nPASS N7 w2\nPASS N8 w1\nPASS N9 w1\nPASS N10 w2\nPASS N11 w1\nfail Q1 w3\nPASS Q3 w3\nfail Q6 w2\nPASS Q7 w1\nfail Q8 w2\nfail Q9 w2\nPASS Q11 w1\n39/48 = 81.3%",
+    "score_rev3": 86.7,
+    "detail_rev3": "PASS H1 w6\nPASS N1 w4\nPASS N2 w4\nPASS N3 w4\nPASS N4 w4\nPASS N5 w3\nPASS N6 w2\nPASS N7 w2\nPASS N8 w1\nPASS N9 w1\nPASS N10 w2\nPASS N11 w1\nPASS Q3 w3\nfail Q6 w2\nPASS Q7 w1\nfail Q8 w2\nfail Q9a w1\nfail Q9b w0.5\nfail Q9c w0.5\nPASS Q11 w1\n39/45 = 86.7%"
+  },
+  {
+    "model": "opus",
+    "run": 2,
+    "outcome": "completed",
+    "score": 85.4,
+    "detail": "PASS H1 w6\nPASS N1 w4\nPASS N2 w4\nPASS N3 w4\nPASS N4 w4\nPASS N5 w3\nPASS N6 w2\nPASS N7 w2\nPASS N8 w1\nPASS N9 w1\nPASS N10 w2\nPASS N11 w1\nfail Q1 w3\nPASS Q3 w3\nPASS Q6 w2\nPASS Q7 w1\nfail Q8 w2\nfail Q9 w2\nPASS Q11 w1\n41/48 = 85.4%",
+    "score_rev3": 91.1,
+    "detail_rev3": "PASS H1 w6\nPASS N1 w4\nPASS N2 w4\nPASS N3 w4\nPASS N4 w4\nPASS N5 w3\nPASS N6 w2\nPASS N7 w2\nPASS N8 w1\nPASS N9 w1\nPASS N10 w2\nPASS N11 w1\nPASS Q3 w3\nPASS Q6 w2\nPASS Q7 w1\nfail Q8 w2\nfail Q9a w1\nfail Q9b w0.5\nfail Q9c w0.5\nPASS Q11 w1\n41/45 = 91.1%"
+  },
+  {
+    "model": "opus",
+    "run": 3,
+    "outcome": "completed",
+    "score": 81.3,
+    "detail": "PASS H1 w6\nPASS N1 w4\nPASS N2 w4\nPASS N3 w4\nPASS N4 w4\nPASS N5 w3\nPASS N6 w2\nPASS N7 w2\nPASS N8 w1\nPASS N9 w1\nPASS N10 w2\nPASS N11 w1\nfail Q1 w3\nPASS Q3 w3\nfail Q6 w2\nPASS Q7 w1\nfail Q8 w2\nfail Q9 w2\nPASS Q11 w1\n39/48 = 81.3%",
+    "score_rev3": 86.7,
+    "detail_rev3": "PASS H1 w6\nPASS N1 w4\nPASS N2 w4\nPASS N3 w4\nPASS N4 w4\nPASS N5 w3\nPASS N6 w2\nPASS N7 w2\nPASS N8 w1\nPASS N9 w1\nPASS N10 w2\nPASS N11 w1\nPASS Q3 w3\nfail Q6 w2\nPASS Q7 w1\nfail Q8 w2\nfail Q9a w1\nfail Q9b w0.5\nfail Q9c w0.5\nPASS Q11 w1\n39/45 = 86.7%"
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "outcome": "completed",
+    "score": 0,
+    "detail": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q1 w3\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9 w2\nfail Q11 w1\n0/48 = 0.0%",
+    "score_rev3": 0,
+    "detail_rev3": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9a w1\nfail Q9b w0.5\nfail Q9c w0.5\nfail Q11 w1\n0/45 = 0.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "outcome": "completed",
+    "score": 0,
+    "detail": "",
+    "score_rev3": 0,
+    "detail_rev3": ""
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "outcome": "completed",
+    "score": 0,
+    "detail": "",
+    "score_rev3": 0,
+    "detail_rev3": ""
+  },
+  {
+    "model": "haiku",
+    "run": 1,
+    "outcome": "completed",
+    "score": 0,
+    "detail": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q1 w3\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9 w2\nfail Q11 w1\n0/48 = 0.0%",
+    "score_rev3": 0,
+    "detail_rev3": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9a w1\nfail Q9b w0.5\nfail Q9c w0.5\nfail Q11 w1\n0/45 = 0.0%"
+  },
+  {
+    "model": "haiku",
+    "run": 2,
+    "outcome": "completed",
+    "score": 0,
+    "detail": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q1 w3\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9 w2\nfail Q11 w1\n0/48 = 0.0%",
+    "score_rev3": 0,
+    "detail_rev3": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9a w1\nfail Q9b w0.5\nfail Q9c w0.5\nfail Q11 w1\n0/45 = 0.0%"
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "outcome": "completed",
+    "score": 0,
+    "detail": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q1 w3\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9 w2\nfail Q11 w1\n0/48 = 0.0%",
+    "score_rev3": 0,
+    "detail_rev3": "fail H1 w6\nfail N1 w4\nfail N2 w4\nfail N3 w4\nfail N4 w4\nfail N5 w3\nfail N6 w2\nfail N7 w2\nfail N8 w1\nfail N9 w1\nfail N10 w2\nfail N11 w1\nfail Q3 w3\nfail Q6 w2\nfail Q7 w1\nfail Q8 w2\nfail Q9a w1\nfail Q9b w0.5\nfail Q9c w0.5\nfail Q11 w1\n0/45 = 0.0%"
+  }
+]

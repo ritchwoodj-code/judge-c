@@ -1,0 +1,25 @@
+{"_marker":"judge-c-generated trace of one Judge-C rollout","server_log":"/tmp/judge-c-mcp-calls.jsonl","calls":24}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 2}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 1}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 1}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 1}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 2}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 1}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 1}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 1}
+{"tool": "write_file", "arg_keys": ["content", "path"], "status": "ok", "ms": 1}

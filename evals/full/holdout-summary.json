@@ -1,0 +1,25 @@
+{
+  "tasks": 10,
+  "rollouts_per_task": 5,
+  "reruns_after_fault": 9,
+  "models": {
+    "claude-haiku-5-5": {
+      "n": 50,
+      "passes": 44,
+      "pass_at_1": 0.88,
+      "mean_reward": 0.907
+    },
+    "claude-sonnet-5-5": {
+      "n": 50,
+      "passes": 48,
+      "pass_at_1": 0.96,
+      "mean_reward": 0.99
+    },
+    "claude-opus-5-5": {
+      "n": 50,
+      "passes": 50,
+      "pass_at_1": 1.0,
+      "mean_reward": 1.0
+    }
+  }
+}

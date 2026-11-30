@@ -1,0 +1,29 @@
+{
+  "id": "difficulty-probe-3",
+  "out_root": "evals/runs",
+  "pricing": "evals/pricing.json",
+  "rollouts": 3,
+  "tasks": [
+    "T01-1",
+    "T01-3",
+    "T01-4",
+    "T02-2",
+    "T02-3",
+    "T02-5",
+    "T05-1",
+    "T05-2",
+    "T05-5"
+  ],
+  "models": [
+    {
+      "key": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "harness": "claude"
+    },
+    {
+      "key": "claude-opus-5-5",
+      "model_id": "claude-opus-5-5",
+      "harness": "claude"
+    }
+  ]
+}

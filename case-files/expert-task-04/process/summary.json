@@ -1,0 +1,65 @@
+[
+  {
+    "model": "opus",
+    "run": 1,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 new_plunger_car\nPASS R2 w2 a302_section1_left_car\nPASS R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nPASS R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n21/21 = 100.0%"
+  },
+  {
+    "model": "opus",
+    "run": 2,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 new_plunger_car\nPASS R2 w2 a302_section1_left_car\nPASS R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nPASS R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n21/21 = 100.0%"
+  },
+  {
+    "model": "opus",
+    "run": 3,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 new_plunger_car\nPASS R2 w2 a302_section1_left_car\nPASS R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nPASS R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n21/21 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 new_plunger_car\nPASS R2 w2 a302_section1_left_car\nPASS R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nPASS R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n21/21 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 new_plunger_car\nPASS R2 w2 a302_section1_left_car\nPASS R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nPASS R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n21/21 = 100.0%"
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 new_plunger_car\nPASS R2 w2 a302_section1_left_car\nPASS R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nPASS R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n21/21 = 100.0%"
+  },
+  {
+    "model": "haiku",
+    "run": 1,
+    "outcome": "completed",
+    "score": 66.7,
+    "detail": "PASS R1 w2 new_plunger_car\nfail R2 w2 a302_section1_left_car\nfail R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nfail R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nfail R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n14/21 = 66.7%"
+  },
+  {
+    "model": "haiku",
+    "run": 2,
+    "outcome": "completed",
+    "score": 100,
+    "detail": "PASS R1 w2 new_plunger_car\nPASS R2 w2 a302_section1_left_car\nPASS R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nPASS R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nPASS R11 w2 new_car_d_unit_stands_where\nPASS R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n21/21 = 100.0%"
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "outcome": "completed",
+    "score": 57.1,
+    "detail": "PASS R1 w2 new_plunger_car\nfail R2 w2 a302_section1_left_car\nfail R3 w2 a302_section1_new_plunger_drawn_on\nPASS R4 w2 existing_sump_car\nPASS R5 w2 m102_north_car\nPASS R6 w1 a102_north_car\nPASS R7 w1 e602_car_d_pit_circuit\nPASS R8 w1 ep103_car_d_pit_circuit\nfail R9 w2 ep105_section1_car_e_circuit\nPASS R10 w1 ep103_car_e_pit_circuit\nfail R11 w2 new_car_d_unit_stands_where\nfail R12 w1 pump_unit_type\nPASS R13 w1 car_buffers\nPASS R14 w1 jambs_and_sills\n12/21 = 57.1%"
+  }
+]

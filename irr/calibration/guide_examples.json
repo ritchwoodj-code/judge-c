@@ -1,0 +1,263 @@
+[
+  {
+    "rule": "atomic",
+    "task": "T05-1",
+    "bad": [
+      {
+        "id": "R1",
+        "criterion": 1,
+        "text": "The note names submittal 08 71 00-004 and submittal 08 71 00-006.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "submittal_log:4",
+          "submittal_log:6"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "id": "R1",
+        "criterion": 1,
+        "text": "The note names submittal 08 71 00-004.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "submittal_log:4"
+        ]
+      },
+      {
+        "id": "R2",
+        "criterion": 1,
+        "text": "The note names submittal 08 71 00-006.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "submittal_log:6"
+        ]
+      }
+    ]
+  },
+  {
+    "rule": "one_answer",
+    "task": "T01-1",
+    "bad": [
+      {
+        "id": "R1",
+        "criterion": 1,
+        "text": "The note names room 104.",
+        "answers": [
+          "yes",
+          "no",
+          "partly"
+        ],
+        "points": 1,
+        "evidence": [
+          "rooms:4"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "id": "R1",
+        "criterion": 1,
+        "text": "The note names room 104.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "rooms:4"
+        ]
+      }
+    ]
+  },
+  {
+    "rule": "cited_evidence",
+    "task": "T01-1",
+    "bad": [
+      {
+        "id": "R3",
+        "criterion": 3,
+        "text": "The note states the required action: revise the access-panel count.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "the room schedule"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "id": "R3",
+        "criterion": 3,
+        "text": "The note states the required action: revise the access-panel count.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "rooms:4"
+        ]
+      }
+    ]
+  },
+  {
+    "rule": "no_double_penalty",
+    "task": "T01-1",
+    "bad": [
+      {
+        "id": "R4",
+        "criterion": 4,
+        "text": "The note makes a claim the cited rows don't support.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": -1,
+        "evidence": [
+          "rooms:4"
+        ]
+      },
+      {
+        "id": "R6",
+        "criterion": 4,
+        "text": "The note misstates the access-panel count for room 104.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": -1,
+        "evidence": [
+          "rooms:4"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "id": "R4",
+        "criterion": 4,
+        "text": "The note makes a claim the cited rows don't support.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": -1,
+        "evidence": [
+          "rooms:4"
+        ]
+      }
+    ]
+  },
+  {
+    "rule": "no_stacked_criteria",
+    "task": "T01-1",
+    "bad": [
+      {
+        "id": "R5",
+        "criterion": [
+          2,
+          5
+        ],
+        "text": "The note is addressed to Ironwood Construction.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "projects:1"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "id": "R5",
+        "criterion": 5,
+        "text": "The note is addressed to Ironwood Construction.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "projects:1"
+        ]
+      }
+    ]
+  },
+  {
+    "rule": "no_duplicates",
+    "task": "T05-1",
+    "bad": [
+      {
+        "id": "R1",
+        "criterion": 1,
+        "text": "The note names submittal 08 71 00-004.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "submittal_log:4"
+        ]
+      },
+      {
+        "id": "R2",
+        "criterion": 1,
+        "text": "the note names Submittal 08 71 00-004",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "submittal_log:4"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "id": "R1",
+        "criterion": 1,
+        "text": "The note names submittal 08 71 00-004.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "submittal_log:4"
+        ]
+      },
+      {
+        "id": "R2",
+        "criterion": 1,
+        "text": "The note names submittal 08 71 00-006.",
+        "answers": [
+          "yes",
+          "no"
+        ],
+        "points": 1,
+        "evidence": [
+          "submittal_log:6"
+        ]
+      }
+    ]
+  }
+]

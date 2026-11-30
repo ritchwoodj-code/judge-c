@@ -1,0 +1,415 @@
+{
+  "pass_rule": "score == 1.0",
+  "rollouts_per_task": 5,
+  "tasks": 40,
+  "inputs_sha256": "ad6328b0df5287676bdcca821b127a54c1ada1118d170b7e1f4833e8e44cf4cd",
+  "inputs_files": 627,
+  "models": {
+    "claude-haiku-5-5": {
+      "n": 200,
+      "passes": 179,
+      "pass_at_1": 0.895,
+      "pass_at_5": 1.0,
+      "mean_reward": 0.937
+    },
+    "claude-sonnet-5-5": {
+      "n": 200,
+      "passes": 191,
+      "pass_at_1": 0.955,
+      "pass_at_5": 1.0,
+      "mean_reward": 0.993
+    },
+    "claude-opus-5-5": {
+      "n": 200,
+      "passes": 199,
+      "pass_at_1": 0.995,
+      "pass_at_5": 1.0,
+      "mean_reward": 1.0
+    }
+  },
+  "templates": {
+    "T01": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T02": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 17,
+        "pass_at_1": 0.85,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.983
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T03": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T04": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T05": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T06": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 18,
+        "pass_at_1": 0.9,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.986
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T07": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T08": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 10,
+        "pass_at_1": 0.5,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.546
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 11,
+        "pass_at_1": 0.55,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.93
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "T09": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 19,
+        "pass_at_1": 0.95,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.997
+      }
+    },
+    "T10": {
+      "claude-haiku-5-5": {
+        "n": 20,
+        "passes": 14,
+        "pass_at_1": 0.7,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.85
+      },
+      "claude-sonnet-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 20,
+        "passes": 20,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    }
+  },
+  "tiers": {
+    "easy": {
+      "claude-haiku-5-5": {
+        "n": 60,
+        "passes": 60,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 60,
+        "passes": 60,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 60,
+        "passes": 60,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "medium": {
+      "claude-haiku-5-5": {
+        "n": 80,
+        "passes": 71,
+        "pass_at_1": 0.887,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.935
+      },
+      "claude-sonnet-5-5": {
+        "n": 80,
+        "passes": 76,
+        "pass_at_1": 0.95,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.986
+      },
+      "claude-opus-5-5": {
+        "n": 80,
+        "passes": 79,
+        "pass_at_1": 0.988,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.999
+      }
+    },
+    "hard": {
+      "claude-haiku-5-5": {
+        "n": 60,
+        "passes": 48,
+        "pass_at_1": 0.8,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.876
+      },
+      "claude-sonnet-5-5": {
+        "n": 60,
+        "passes": 55,
+        "pass_at_1": 0.917,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.996
+      },
+      "claude-opus-5-5": {
+        "n": 60,
+        "passes": 60,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    }
+  },
+  "tiers_excluding_T08": {
+    "easy": {
+      "claude-haiku-5-5": {
+        "n": 60,
+        "passes": 60,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-sonnet-5-5": {
+        "n": 60,
+        "passes": 60,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 60,
+        "passes": 60,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    },
+    "medium": {
+      "claude-haiku-5-5": {
+        "n": 70,
+        "passes": 65,
+        "pass_at_1": 0.929,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.969
+      },
+      "claude-sonnet-5-5": {
+        "n": 70,
+        "passes": 70,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 70,
+        "passes": 69,
+        "pass_at_1": 0.986,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.999
+      }
+    },
+    "hard": {
+      "claude-haiku-5-5": {
+        "n": 50,
+        "passes": 44,
+        "pass_at_1": 0.88,
+        "pass_at_5": 1.0,
+        "mean_reward": 0.971
+      },
+      "claude-sonnet-5-5": {
+        "n": 50,
+        "passes": 50,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      },
+      "claude-opus-5-5": {
+        "n": 50,
+        "passes": 50,
+        "pass_at_1": 1.0,
+        "pass_at_5": 1.0,
+        "mean_reward": 1.0
+      }
+    }
+  },
+  "infra": {
+    "rollouts": 600,
+    "reruns_after_fault": 2,
+    "reruns_by_prior_state": {
+      "void_infra": 2
+    },
+    "archived_attempts": 25,
+    "archived_attempts_null_tokens": 25,
+    "rollouts_with_archived_attempts": 10,
+    "archived_attempts_max_wall_s": 0.704
+  }
+}

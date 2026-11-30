@@ -1,0 +1,118 @@
+{
+  "task": "CF04 rev 3, Building 22 elevator car schedule",
+  "total_points": 21,
+  "rows": [
+    {
+      "id": "R1",
+      "weight": 2,
+      "key": "new_plunger_car",
+      "expected": "D",
+      "source": "A-102 hoistway note 11; P00005 answer 2.a",
+      "nearest_wrong": "E: the submittal, taken from A-302 section 1 as drawn"
+    },
+    {
+      "id": "R2",
+      "weight": 2,
+      "key": "a302_section1_left_car",
+      "expected": "E",
+      "source": "the section 2 mark sits on the left car of A-302 section 1; A-102 cuts section 2 through E",
+      "nearest_wrong": "D: left assumed to be D"
+    },
+    {
+      "id": "R3",
+      "weight": 2,
+      "key": "a302_section1_new_plunger_drawn_on",
+      "expected": "E",
+      "source": "A-302 section 1 leader on the left car",
+      "nearest_wrong": "D: the note is read and the drawing is not"
+    },
+    {
+      "id": "R4",
+      "weight": 2,
+      "key": "existing_sump_car",
+      "expected": "E",
+      "source": "A-102 plan 1 draws the existing sump in the E hoistway",
+      "nearest_wrong": "D: M-102 letters trusted"
+    },
+    {
+      "id": "R5",
+      "weight": 2,
+      "key": "m102_north_car",
+      "expected": "E",
+      "source": "M-102 plan 1, the north car at grid 7 is lettered E",
+      "nearest_wrong": "D: letters assumed to match A-102"
+    },
+    {
+      "id": "R6",
+      "weight": 1,
+      "key": "a102_north_car",
+      "expected": "D",
+      "source": "A-102 plan 1",
+      "nearest_wrong": "E"
+    },
+    {
+      "id": "R7",
+      "weight": 1,
+      "key": "e602_car_d_pit_circuit",
+      "expected": "PP-1",
+      "source": "E-602 panel schedule circuit 1",
+      "nearest_wrong": "PP-3: hoistway lights"
+    },
+    {
+      "id": "R8",
+      "weight": 1,
+      "key": "ep103_car_d_pit_circuit",
+      "expected": "PP-3",
+      "source": "EP103 plan 1",
+      "nearest_wrong": "PP-1: copied from the schedule"
+    },
+    {
+      "id": "R9",
+      "weight": 2,
+      "key": "ep105_section1_car_e_circuit",
+      "expected": "PP-3",
+      "source": "EP105 section 1: grid 6 is E and reads PP-3",
+      "nearest_wrong": "PP-9: left or right car misidentified"
+    },
+    {
+      "id": "R10",
+      "weight": 1,
+      "key": "ep103_car_e_pit_circuit",
+      "expected": "PP-9",
+      "source": "EP103 plan 1",
+      "nearest_wrong": "PP-3: copied from EP105"
+    },
+    {
+      "id": "R11",
+      "weight": 2,
+      "key": "new_car_d_unit_stands_where",
+      "expected": "old E unit",
+      "source": "ED103: P22-2 west; EP103: D west",
+      "nearest_wrong": "old D unit: the submittal"
+    },
+    {
+      "id": "R12",
+      "weight": 1,
+      "key": "pump_unit_type",
+      "expected": "either",
+      "source": "P00005 answer 8.a",
+      "nearest_wrong": "submersible: 14 24 00 2.16 alone"
+    },
+    {
+      "id": "R13",
+      "weight": 1,
+      "key": "car_buffers",
+      "expected": "new",
+      "source": "P00005 answer 9.a",
+      "nearest_wrong": "existing: A-102 hoistway note 13"
+    },
+    {
+      "id": "R14",
+      "weight": 1,
+      "key": "jambs_and_sills",
+      "expected": "new",
+      "source": "P00005 answer 14.a",
+      "nearest_wrong": "existing: A-201"
+    }
+  ]
+}

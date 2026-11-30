@@ -1,0 +1,22 @@
+{"_marker":"judge-c-generated trace of one Judge-C rollout","server_log":"/tmp/judge-c-mcp-calls.jsonl","calls":21}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 23}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 276}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 176}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 112}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 142}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 145}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 138}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 109}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 137}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 128}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 157}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 175}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 76}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 111}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 182}
+{"tool": "write_file", "arg_keys": ["content", "path"], "status": "ok", "ms": 0}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 2}

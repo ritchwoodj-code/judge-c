@@ -1,0 +1,72 @@
+{
+  "base_total_usd": 132799,
+  "qty_line_1": 125,
+  "qty_line_2": 55,
+  "qty_line_3": 65,
+  "qty_line_4": 40,
+  "qty_line_5": 13,
+  "qty_line_6": 26,
+  "qty_line_7": 6,
+  "qty_line_8": 3,
+  "qty_line_9": 20,
+  "qty_alternate": 8,
+  "qty_elevator_contractor": 36,
+  "open_questions": [
+    {
+      "location": "Attic 3D300",
+      "topic": "In-duct detectors and remote test switches",
+      "sheet_a": "202-FA102-D",
+      "sheet_b": "28 31 00 2.9.A.3",
+      "question": "Attic 3D300 draws 6 in-duct detectors and 4 remote test switches. Which detectors lack a test station?"
+    },
+    {
+      "location": "Electrical Room BC154",
+      "topic": "Plain relays with no keynote",
+      "sheet_a": "163-FA100-BC",
+      "sheet_b": "163-FA100-BCD",
+      "question": "Electrical Room BC154 beside elevators P-11 and P-12 draws 3 plain relays with no keynote. What do they control?"
+    },
+    {
+      "location": "Mech Room BB113",
+      "topic": "Fan shutdown relays and in-duct detectors",
+      "sheet_a": "163-FA100-BC",
+      "sheet_b": "PI-07 item 8",
+      "question": "Mech Room BB113 draws 3 fan shutdown relays for 2 in-duct detectors. What does the third control?"
+    },
+    {
+      "location": "Kitchen F104",
+      "topic": "Kitchen hood relay with no FA18 tag",
+      "sheet_a": "202-FA101-AF",
+      "sheet_b": "202-FA101-EE",
+      "question": "Kitchen F104 draws a kitchen hood relay with no FA18 tag and 202-FA101-AF has no FA18 row. Does FA18 apply?"
+    },
+    {
+      "location": "Building 163 shafts S-3/S-4 and P-1/P-2",
+      "topic": "FA04 shaft detectors and sprinkler",
+      "sheet_a": "163-FA105",
+      "sheet_b": "163-FA105 title block",
+      "question": "FA04 lets the 163-FA105 shaft detectors at S-3/S-4 and P-1/P-2 be omitted if no sprinkler is present; the sheet prints FULLY SPRINKLERED. Do they stay?"
+    },
+    {
+      "location": "Building 202 Area F shaft by H.A.C. F218",
+      "topic": "FA04 shaft detectors and sprinkler",
+      "sheet_a": "202-FA102-AF",
+      "sheet_b": "202-FA102-AF title block",
+      "question": "FA04 lets the Area F shaft detectors by H.A.C. F218 be omitted if no sprinkler is present; 202-FA102-AF prints FULLY SPRINKLERED. Do they stay?"
+    },
+    {
+      "location": "Building 202 Area C shaft by C258/C259",
+      "topic": "FA04 shaft detectors and sprinkler",
+      "sheet_a": "202-FA102-C",
+      "sheet_b": "202-FA102-C title block",
+      "question": "FA04 lets the Area C shaft detectors by C258/C259 be omitted if no sprinkler is present; 202-FA102-C prints FULLY SPRINKLERED. Do they stay?"
+    },
+    {
+      "location": "Mechanical Room BA108B",
+      "topic": "In-duct detectors and fan shutdown relays",
+      "sheet_a": "163-FA100-ABD",
+      "sheet_b": "PI-07 item 8",
+      "question": "Mechanical Room BA108B draws 3 in-duct detectors and 2 fan shutdown relays. Which detector lacks a relay?"
+    }
+  ]
+}

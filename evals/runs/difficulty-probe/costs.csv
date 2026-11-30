@@ -1,0 +1,7 @@
+unit,template,model,rollouts,input_tok,output_tok,cache_tok,list_price_usd_equiv,actual_usd,wall_min,joseph_min
+probe,T01,claude-haiku-5-5,9,134,64483,852813,0.063158,0.000000,5.60,0
+probe,T01,claude-opus-5-5,9,114,28919,665210,1.439678,0.000000,6.48,0
+probe,T02,claude-haiku-5-5,9,150,64582,1159318,0.064784,0.000000,5.21,0
+probe,T02,claude-opus-5-5,9,158,33249,988403,1.492966,0.000000,7.11,0
+probe,T05,claude-haiku-5-5,9,210,81186,2132352,0.086967,0.000000,6.22,0
+probe,T05,claude-opus-5-5,9,356,49461,3315948,2.523325,0.000000,12.07,0

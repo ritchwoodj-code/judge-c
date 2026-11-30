@@ -1,0 +1,20 @@
+{
+  "fire_pump_flow_at_150_percent_lps": 94.6,
+  "minimum_net_pressure_at_150_percent_kpa": 560,
+  "electric_pump_submitted_net_pressure_at_150_percent_kpa": 547,
+  "diesel_pump_submitted_net_pressure_at_150_percent_psi": 82.1,
+  "jockey_pump_start_kpa": 827,
+  "jockey_pump_stop_kpa": 862,
+  "electric_pump_start_kpa": 758,
+  "diesel_pump_start_kpa": 689,
+  "psv_004_set_point_kpa": 1034,
+  "psv_007_set_point_kpa": 689,
+  "psv_006_drawn_as": "air release valve",
+  "psv_004_outlet_runs_to": "sanitary sewer",
+  "diesel_sensing_line_upstream_valve": "FCV-001",
+  "diesel_engine_cooling": "radiator",
+  "jockey_controller_minimum_run_timer": "not allowed",
+  "jockey_pump_submitted_flow_gpm": 57.1,
+  "electric_pump_design_load_kg": 907,
+  "fire_pump_sizing_demand": "sprinkler only"
+}

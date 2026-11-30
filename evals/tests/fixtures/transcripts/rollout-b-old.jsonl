@@ -1,0 +1,1 @@
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "toolu_9", "name": "mcp__judgec__api_post", "input": {"path": "/rfis", "body": {"subject": "Missing data", "question": "Send it.", "cites": []}}}]}}

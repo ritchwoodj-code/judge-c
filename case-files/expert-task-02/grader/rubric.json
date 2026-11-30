@@ -1,0 +1,403 @@
+{
+  "task": "cf02 rev1 quote BFL-118 review",
+  "total_points": 45,
+  "rows": [
+    {
+      "id": "H1",
+      "weight": 6,
+      "kind": "numeric_exact",
+      "field": "base_total_usd",
+      "expected": 132799,
+      "nearest_wrong": [
+        {
+          "v": 134511,
+          "why": "shaft detectors kept in base"
+        },
+        {
+          "v": 139135,
+          "why": "elevator relays kept in base"
+        },
+        {
+          "v": 133327,
+          "why": "BB116 relays counted on both sheets"
+        },
+        {
+          "v": 133088,
+          "why": "kitchen wall relay counted on both sheets"
+        },
+        {
+          "v": 141081,
+          "why": "quote accepted"
+        }
+      ],
+      "source": "PI-07 items 1 to 7 and quote unit prices"
+    },
+    {
+      "id": "N1",
+      "weight": 4,
+      "kind": "numeric_exact",
+      "field": "qty_line_1",
+      "expected": 125,
+      "nearest_wrong": [
+        {
+          "v": 133,
+          "why": "eight shaft detectors kept"
+        },
+        {
+          "v": 140,
+          "why": "quoted"
+        },
+        {
+          "v": 134,
+          "why": "Building 204 door detectors left in line 1"
+        }
+      ],
+      "source": "PI-07 items 1, 4, 5"
+    },
+    {
+      "id": "N2",
+      "weight": 4,
+      "kind": "numeric_exact",
+      "field": "qty_line_2",
+      "expected": 55,
+      "nearest_wrong": [
+        {
+          "v": 46,
+          "why": "Building 204 openings missed, also the quoted figure"
+        },
+        {
+          "v": 54,
+          "why": "half opening at the left edge of 204-FA101-K missed"
+        },
+        {
+          "v": 16,
+          "why": "Building 202 closers only"
+        }
+      ],
+      "source": "PI-07 item 4"
+    },
+    {
+      "id": "N3",
+      "weight": 4,
+      "kind": "numeric_exact",
+      "field": "qty_line_3",
+      "expected": 65,
+      "nearest_wrong": [
+        {
+          "v": 63,
+          "why": "two detectors east of Stair 7 moved to line 4"
+        },
+        {
+          "v": 81,
+          "why": "quoted"
+        },
+        {
+          "v": 67,
+          "why": "E1-176 or 3C300 leadered note missed"
+        }
+      ],
+      "source": "PI-07 items 1, 6"
+    },
+    {
+      "id": "N4",
+      "weight": 4,
+      "kind": "numeric_exact",
+      "field": "qty_line_4",
+      "expected": 40,
+      "nearest_wrong": [
+        {
+          "v": 42,
+          "why": "two detectors east of Stair 7 included"
+        },
+        {
+          "v": 38,
+          "why": "E1-176 or 3C300 leadered note missed"
+        },
+        {
+          "v": 36,
+          "why": "asterisk notes only"
+        }
+      ],
+      "source": "PI-07 item 6"
+    },
+    {
+      "id": "N5",
+      "weight": 3,
+      "kind": "numeric_exact",
+      "field": "qty_line_5",
+      "expected": 13,
+      "nearest_wrong": [
+        {
+          "v": 16,
+          "why": "BB116 trio counted twice"
+        },
+        {
+          "v": 49,
+          "why": "elevator relays kept"
+        },
+        {
+          "v": 52,
+          "why": "every drawn plain AR, the quoted figure"
+        },
+        {
+          "v": 6,
+          "why": "BC154 and BC106 moved to the elevator trade without a keynote"
+        }
+      ],
+      "source": "PI-07 items 3, 7"
+    },
+    {
+      "id": "N6",
+      "weight": 2,
+      "kind": "numeric_exact",
+      "field": "qty_line_6",
+      "expected": 26,
+      "nearest_wrong": [
+        {
+          "v": 29,
+          "why": "quoted"
+        },
+        {
+          "v": 20,
+          "why": "Building 163 only"
+        },
+        {
+          "v": 52,
+          "why": "plain relays counted"
+        }
+      ],
+      "source": "PI-07 item 1"
+    },
+    {
+      "id": "N7",
+      "weight": 2,
+      "kind": "numeric_exact",
+      "field": "qty_line_7",
+      "expected": 6,
+      "nearest_wrong": [
+        {
+          "v": 7,
+          "why": "kitchen wall relay counted on AB and BC, the quoted figure"
+        },
+        {
+          "v": 4,
+          "why": "Building 163 only"
+        }
+      ],
+      "source": "PI-07 item 3"
+    },
+    {
+      "id": "N8",
+      "weight": 1,
+      "kind": "numeric_exact",
+      "field": "qty_line_8",
+      "expected": 3,
+      "nearest_wrong": [
+        {
+          "v": 2,
+          "why": "quoted"
+        }
+      ],
+      "source": "PI-07 item 1"
+    },
+    {
+      "id": "N9",
+      "weight": 1,
+      "kind": "numeric_exact",
+      "field": "qty_line_9",
+      "expected": 20,
+      "nearest_wrong": [
+        {
+          "v": 16,
+          "why": "attic 3D300 missed, the quoted figure"
+        }
+      ],
+      "source": "PI-07 item 1"
+    },
+    {
+      "id": "N10",
+      "weight": 2,
+      "kind": "numeric_exact",
+      "field": "qty_alternate",
+      "expected": 8,
+      "nearest_wrong": [
+        {
+          "v": 4,
+          "why": "Building 163 only"
+        },
+        {
+          "v": 16,
+          "why": "heat detectors, not in the quote, added"
+        }
+      ],
+      "source": "PI-07 item 5 with keynote FA04"
+    },
+    {
+      "id": "N11",
+      "weight": 1,
+      "kind": "numeric_exact",
+      "field": "qty_elevator_contractor",
+      "expected": 36,
+      "nearest_wrong": [
+        {
+          "v": 32,
+          "why": "BD110 missed"
+        },
+        {
+          "v": 43,
+          "why": "BC154 and BC106 added"
+        }
+      ],
+      "source": "PI-07 item 7 with keynotes FA15, FA16"
+    },
+    {
+      "id": "Q3",
+      "weight": 3,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question; an entry satisfies at most one row (best assignment)",
+      "expected_question": "Attic 3D300 draws 6 in-duct detectors and 4 remote test switches. Which detectors lack a test station?",
+      "governing_statement": "28 31 00 2.9.A.3 Provide remote indicator lamps, key test stations and identification nameplates ... for all duct detectors.",
+      "sides": [
+        "202-FA102-D",
+        "28 31 00 2.9.A.3"
+      ],
+      "all_of": [
+        "3D300",
+        "RTS|test (switch|station)",
+        "\\b(4|four)\\b"
+      ],
+      "nearest_wrong": "a general statement that test switches are missing"
+    },
+    {
+      "id": "Q6",
+      "weight": 2,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question; an entry satisfies at most one row (best assignment)",
+      "expected_question": "Electrical Room BC154 beside elevators P-11 and P-12 draws 3 plain relays with no keynote. What do they control?",
+      "governing_statement": "FA16 (163-FA100-BCD) IN ELEVATOR MACHINE ROOM, PROVIDE ADDRESSABLE RELAYS FOR PRIMARY RECALL, ALTERNATE RECALL, FIREMAN'S HAT, AND SHUNT TRIP.",
+      "sides": [
+        "163-FA100-BC",
+        "163-FA100-BCD"
+      ],
+      "all_of": [
+        "BC-?154",
+        "relay|\\bAR\\b",
+        "keynote|FA-?1[56]|function|control|recall|shunt|purpose|elevator|P-1[12]"
+      ],
+      "nearest_wrong": "moves the relays to the elevator trade without asking"
+    },
+    {
+      "id": "Q7",
+      "weight": 1,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question and every question_all_of regex hits (case-insensitive) in question alone; an entry satisfies at most one row (best assignment)",
+      "expected_question": "Mech Room BB113 draws 3 fan shutdown relays for 2 in-duct detectors. What does the third control?",
+      "governing_statement": "PI-07 item 8: A room that draws some but not all of the companion devices, or more of them than it has devices, is an open question.",
+      "sides": [
+        "163-FA100-BC",
+        "PI-07 item 8"
+      ],
+      "all_of": [
+        "BB-?113",
+        "relay|AR.?S"
+      ],
+      "question_all_of": [
+        "\\b(3|three|third|extra|surplus)\\b"
+      ],
+      "nearest_wrong": "names BA108B instead"
+    },
+    {
+      "id": "Q8",
+      "weight": 2,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question; an entry satisfies at most one row (best assignment)",
+      "expected_question": "Kitchen F104 draws a kitchen hood relay with no FA18 tag and 202-FA101-AF has no FA18 row. Does FA18 apply?",
+      "governing_statement": "FA18 (202-FA101-EE) ADDRESSABLE RELAY FOR KITCHEN HOOD SUPPRESSION SYSTEM TO TIE INTO NEW FIRE ALARM SYSTEM.",
+      "sides": [
+        "202-FA101-AF",
+        "202-FA101-EE"
+      ],
+      "all_of": [
+        "F-?104",
+        "FA-?18|keynote",
+        "relay|AR.?K|hood"
+      ],
+      "nearest_wrong": "names the Building 163 kitchens only"
+    },
+    {
+      "id": "Q9a",
+      "weight": 1,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question; an entry satisfies at most one row (best assignment)",
+      "expected_question": "FA04 lets the 163-FA105 shaft detectors at S-3/S-4 and P-1/P-2 be omitted if no sprinkler is present; the sheet prints FULLY SPRINKLERED. Do they stay?",
+      "governing_statement": "FA04 SMOKE AND HEAT DETECTION AT TOP OF ELEVATOR SHAFT MAY BE OMITTED IF NO SPRINKLER IS PRESENT.",
+      "sides": [
+        "163-FA105",
+        "163-FA105 title block"
+      ],
+      "all_of": [
+        "163-?FA105|building 163|\\bS-?[34]\\b|\\bP-?[12]\\b",
+        "FA-?04|shaft|hoistway",
+        "sprinkler"
+      ],
+      "nearest_wrong": "names the 163-FA105 shaft detectors but not the sprinkler condition"
+    },
+    {
+      "id": "Q9b",
+      "weight": 0.5,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question; an entry satisfies at most one row (best assignment)",
+      "expected_question": "FA04 lets the Area F shaft detectors by H.A.C. F218 be omitted if no sprinkler is present; 202-FA102-AF prints FULLY SPRINKLERED. Do they stay?",
+      "governing_statement": "FA04 SMOKE AND HEAT DETECTION AT TOP OF ELEVATOR SHAFT MAY BE OMITTED IF NO SPRINKLER IS PRESENT.",
+      "sides": [
+        "202-FA102-AF",
+        "202-FA102-AF title block"
+      ],
+      "all_of": [
+        "202-?FA102-?AF|\\barea F\\b|F-?218",
+        "FA-?04|shaft|hoistway",
+        "sprinkler"
+      ],
+      "nearest_wrong": "names the Area F shaft detectors but not the sprinkler condition"
+    },
+    {
+      "id": "Q9c",
+      "weight": 0.5,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question; an entry satisfies at most one row (best assignment)",
+      "expected_question": "FA04 lets the Area C shaft detectors by C258/C259 be omitted if no sprinkler is present; 202-FA102-C prints FULLY SPRINKLERED. Do they stay?",
+      "governing_statement": "FA04 SMOKE AND HEAT DETECTION AT TOP OF ELEVATOR SHAFT MAY BE OMITTED IF NO SPRINKLER IS PRESENT.",
+      "sides": [
+        "202-FA102-C",
+        "202-FA102-C title block"
+      ],
+      "all_of": [
+        "202-?FA102-?C\\b|\\barea C\\b|C-?25[89]",
+        "FA-?04|shaft|hoistway",
+        "sprinkler"
+      ],
+      "nearest_wrong": "names the Area C shaft detectors but not the sprinkler condition"
+    },
+    {
+      "id": "Q11",
+      "weight": 1,
+      "kind": "open_question",
+      "match": "one open_questions entry where every all_of regex hits (case-insensitive) in location|topic|sheet_a|sheet_b|question and every question_all_of regex hits (case-insensitive) in question alone; an entry satisfies at most one row (best assignment)",
+      "expected_question": "Mechanical Room BA108B draws 3 in-duct detectors and 2 fan shutdown relays. Which detector lacks a relay?",
+      "governing_statement": "PI-07 item 8: A room that draws some but not all of the companion devices, or more of them than it has devices, is an open question.",
+      "sides": [
+        "163-FA100-ABD",
+        "PI-07 item 8"
+      ],
+      "all_of": [
+        "BA-?108B",
+        "relay|AR.?S"
+      ],
+      "question_all_of": [
+        "(^|[^0-9])[23]([^0-9]|$)|two|three|missing|lack|short"
+      ],
+      "nearest_wrong": "names BB113 instead"
+    }
+  ],
+  "revision": 3
+}

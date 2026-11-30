@@ -1,0 +1,5 @@
+{
+  "stub-oracle": { "input_per_mtok": 0, "output_per_mtok": 0, "cache_write_per_mtok": 0, "cache_read_per_mtok": 0, "billing": "stub" },
+  "stub-noop": { "input_per_mtok": 0, "output_per_mtok": 0, "cache_write_per_mtok": 0, "cache_read_per_mtok": 0, "billing": "stub" },
+  "stub-openai": { "input_per_mtok": 0, "output_per_mtok": 0, "cache_write_per_mtok": 0, "cache_read_per_mtok": 0, "billing": "stub" }
+}

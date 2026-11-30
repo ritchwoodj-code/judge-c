@@ -1,0 +1,6 @@
+{
+  "steps": [
+    {"tool_suffix": "write_answer", "arguments": {"answer": "AMBER-42"}},
+    {"content": "Done."}
+  ]
+}

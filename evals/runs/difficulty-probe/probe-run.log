@@ -1,0 +1,1824 @@
+eval_driver: plan difficulty-probe, unit probe, 2 models x 9 tasks x 3 rollouts, concurrency 1
+queue: 54 to run, 0 skipped (0 done, 0 failed after 3 attempts), 54 planned
+start claude-haiku-5-5/T01-1/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-1/1] remote sandbox up: jc-probe-t01-1-r1-416e35 on kamrui for T01-1 (T01) at http://127.0.0.1:51882
+  [claude-haiku-5-5/T01-1/1] score: 1.0
+  [claude-haiku-5-5/T01-1/1] remote sandbox down: jc-probe-t01-1-r1-416e35 exit 0
+  [claude-haiku-5-5/T01-1/1] containers left for jc-probe-t01-1-r1-416e35: none
+  [claude-haiku-5-5/T01-1/1] --- audit.txt
+  [claude-haiku-5-5/T01-1/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-1/1] context check: CLEAN
+  [claude-haiku-5-5/T01-1/1] account block: PRESENT
+  [claude-haiku-5-5/T01-1/1] check mode: inline
+  [claude-haiku-5-5/T01-1/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-1/1] max turns: 60
+  [claude-haiku-5-5/T01-1/1] prompt sha256: 70aa8b73425d3cc72b195c2b85fb8c4b406ba277f3660cd60183a9e8f4c17d05
+  [claude-haiku-5-5/T01-1/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-1/1] exit: 0, end: success, turns: 19
+  [claude-haiku-5-5/T01-1/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-1/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-1/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-1/1] leak scan: CLEAN
+  [claude-haiku-5-5/T01-1/1] tool calls: 18, tool results: 18
+  [claude-haiku-5-5/T01-1/1] done
+  [claude-haiku-5-5/T01-1/1] server log calls: 18
+  [claude-haiku-5-5/T01-1/1] --- usage.json
+  [claude-haiku-5-5/T01-1/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":4433,"cache_creation_input_tokens":16341,"cache_read_input_tokens":71104,"num_turns":19,"wall_s":28.632}
+  [claude-haiku-5-5/T01-1/1] --- trace files
+  [claude-haiku-5-5/T01-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/1/audit.txt
+  [claude-haiku-5-5/T01-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/1/init-event.json
+  [claude-haiku-5-5/T01-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/1/score.json
+  [claude-haiku-5-5/T01-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/1/tools.jsonl
+  [claude-haiku-5-5/T01-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/1/usage.json
+  [claude-haiku-5-5/T01-1/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-1/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-1/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-1/2] remote sandbox up: jc-probe-t01-1-r2-25d606 on kamrui for T01-1 (T01) at http://127.0.0.1:58262
+  [claude-haiku-5-5/T01-1/2] score: 1.0
+  [claude-haiku-5-5/T01-1/2] remote sandbox down: jc-probe-t01-1-r2-25d606 exit 0
+  [claude-haiku-5-5/T01-1/2] containers left for jc-probe-t01-1-r2-25d606: none
+  [claude-haiku-5-5/T01-1/2] --- audit.txt
+  [claude-haiku-5-5/T01-1/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-1/2] context check: CLEAN
+  [claude-haiku-5-5/T01-1/2] account block: ABSENT
+  [claude-haiku-5-5/T01-1/2] check mode: inline
+  [claude-haiku-5-5/T01-1/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-1/2] max turns: 60
+  [claude-haiku-5-5/T01-1/2] prompt sha256: 70aa8b73425d3cc72b195c2b85fb8c4b406ba277f3660cd60183a9e8f4c17d05
+  [claude-haiku-5-5/T01-1/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-1/2] exit: 0, end: success, turns: 21
+  [claude-haiku-5-5/T01-1/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-1/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-1/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-1/2] leak scan: CLEAN
+  [claude-haiku-5-5/T01-1/2] tool calls: 20, tool results: 20
+  [claude-haiku-5-5/T01-1/2] done
+  [claude-haiku-5-5/T01-1/2] server log calls: 20
+  [claude-haiku-5-5/T01-1/2] --- usage.json
+  [claude-haiku-5-5/T01-1/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":4182,"cache_creation_input_tokens":11956,"cache_read_input_tokens":42925,"num_turns":21,"wall_s":22.42}
+  [claude-haiku-5-5/T01-1/2] --- trace files
+  [claude-haiku-5-5/T01-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/2/audit.txt
+  [claude-haiku-5-5/T01-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/2/init-event.json
+  [claude-haiku-5-5/T01-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/2/score.json
+  [claude-haiku-5-5/T01-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/2/tools.jsonl
+  [claude-haiku-5-5/T01-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/2/usage.json
+  [claude-haiku-5-5/T01-1/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-1/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-1/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-1/3] remote sandbox up: jc-probe-t01-1-r3-8e4bb7 on kamrui for T01-1 (T01) at http://127.0.0.1:54649
+  [claude-haiku-5-5/T01-1/3] score: 1.0
+  [claude-haiku-5-5/T01-1/3] remote sandbox down: jc-probe-t01-1-r3-8e4bb7 exit 0
+  [claude-haiku-5-5/T01-1/3] containers left for jc-probe-t01-1-r3-8e4bb7: none
+  [claude-haiku-5-5/T01-1/3] --- audit.txt
+  [claude-haiku-5-5/T01-1/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-1/3] context check: CLEAN
+  [claude-haiku-5-5/T01-1/3] account block: ABSENT
+  [claude-haiku-5-5/T01-1/3] check mode: inline
+  [claude-haiku-5-5/T01-1/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-1/3] max turns: 60
+  [claude-haiku-5-5/T01-1/3] prompt sha256: 70aa8b73425d3cc72b195c2b85fb8c4b406ba277f3660cd60183a9e8f4c17d05
+  [claude-haiku-5-5/T01-1/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-1/3] exit: 0, end: success, turns: 19
+  [claude-haiku-5-5/T01-1/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-1/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-1/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-1/3] leak scan: CLEAN
+  [claude-haiku-5-5/T01-1/3] tool calls: 18, tool results: 18
+  [claude-haiku-5-5/T01-1/3] done
+  [claude-haiku-5-5/T01-1/3] server log calls: 18
+  [claude-haiku-5-5/T01-1/3] --- usage.json
+  [claude-haiku-5-5/T01-1/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":4768,"cache_creation_input_tokens":12338,"cache_read_input_tokens":54559,"num_turns":19,"wall_s":25.443}
+  [claude-haiku-5-5/T01-1/3] --- trace files
+  [claude-haiku-5-5/T01-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/3/audit.txt
+  [claude-haiku-5-5/T01-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/3/init-event.json
+  [claude-haiku-5-5/T01-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/3/score.json
+  [claude-haiku-5-5/T01-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/3/tools.jsonl
+  [claude-haiku-5-5/T01-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-1/3/usage.json
+  [claude-haiku-5-5/T01-1/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-1/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-3/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-3/1] remote sandbox up: jc-probe-t01-3-r1-63d864 on kamrui for T01-3 (T01) at http://127.0.0.1:53905
+  [claude-haiku-5-5/T01-3/1] score: 1.0
+  [claude-haiku-5-5/T01-3/1] remote sandbox down: jc-probe-t01-3-r1-63d864 exit 0
+  [claude-haiku-5-5/T01-3/1] containers left for jc-probe-t01-3-r1-63d864: none
+  [claude-haiku-5-5/T01-3/1] --- audit.txt
+  [claude-haiku-5-5/T01-3/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-3/1] context check: CLEAN
+  [claude-haiku-5-5/T01-3/1] account block: ABSENT
+  [claude-haiku-5-5/T01-3/1] check mode: inline
+  [claude-haiku-5-5/T01-3/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-3/1] max turns: 60
+  [claude-haiku-5-5/T01-3/1] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-haiku-5-5/T01-3/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-3/1] exit: 0, end: success, turns: 29
+  [claude-haiku-5-5/T01-3/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-3/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-3/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-3/1] VOID: leak scan matched 2 lines
+  [claude-haiku-5-5/T01-3/1] tool calls: 28, tool results: 28
+  [claude-haiku-5-5/T01-3/1] done
+  [claude-haiku-5-5/T01-3/1] server log calls: 28
+  [claude-haiku-5-5/T01-3/1] --- usage.json
+  [claude-haiku-5-5/T01-3/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":6499,"cache_creation_input_tokens":19011,"cache_read_input_tokens":49207,"num_turns":29,"wall_s":31.123}
+  [claude-haiku-5-5/T01-3/1] --- trace files
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/audit.txt
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/init-event.json
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/score.json
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/tools.jsonl
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/usage.json
+  [claude-haiku-5-5/T01-3/1] raw transcript: kept in RAW_DIR outside the repo
+retry claude-haiku-5-5/T01-3/1: attempt 1 ended with exit 2; VOID: leak scan matched 2 lines
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-3/1 (claude), attempt 2 of 3
+archived the earlier files of claude-haiku-5-5/T01-3/1 to attempts/1
+  [claude-haiku-5-5/T01-3/1] remote sandbox up: jc-probe-t01-3-r1-4a138e on kamrui for T01-3 (T01) at http://127.0.0.1:60578
+  [claude-haiku-5-5/T01-3/1] score: 1.0
+  [claude-haiku-5-5/T01-3/1] remote sandbox down: jc-probe-t01-3-r1-4a138e exit 0
+  [claude-haiku-5-5/T01-3/1] containers left for jc-probe-t01-3-r1-4a138e: none
+  [claude-haiku-5-5/T01-3/1] --- audit.txt
+  [claude-haiku-5-5/T01-3/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-3/1] context check: CLEAN
+  [claude-haiku-5-5/T01-3/1] account block: ABSENT
+  [claude-haiku-5-5/T01-3/1] check mode: inline
+  [claude-haiku-5-5/T01-3/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-3/1] max turns: 60
+  [claude-haiku-5-5/T01-3/1] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-haiku-5-5/T01-3/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-3/1] exit: 0, end: success, turns: 29
+  [claude-haiku-5-5/T01-3/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-3/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-3/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-3/1] leak scan: CLEAN
+  [claude-haiku-5-5/T01-3/1] tool calls: 28, tool results: 28
+  [claude-haiku-5-5/T01-3/1] done
+  [claude-haiku-5-5/T01-3/1] server log calls: 28
+  [claude-haiku-5-5/T01-3/1] --- usage.json
+  [claude-haiku-5-5/T01-3/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":7312,"cache_creation_input_tokens":19822,"cache_read_input_tokens":49176,"num_turns":29,"wall_s":33.812}
+  [claude-haiku-5-5/T01-3/1] --- trace files
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/attempts
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/audit.txt
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/init-event.json
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/score.json
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/tools.jsonl
+  [claude-haiku-5-5/T01-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/1/usage.json
+  [claude-haiku-5-5/T01-3/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-3/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-3/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-3/2] remote sandbox up: jc-probe-t01-3-r2-70f4fa on kamrui for T01-3 (T01) at http://127.0.0.1:57840
+  [claude-haiku-5-5/T01-3/2] score: 1.0
+  [claude-haiku-5-5/T01-3/2] remote sandbox down: jc-probe-t01-3-r2-70f4fa exit 0
+  [claude-haiku-5-5/T01-3/2] containers left for jc-probe-t01-3-r2-70f4fa: none
+  [claude-haiku-5-5/T01-3/2] --- audit.txt
+  [claude-haiku-5-5/T01-3/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-3/2] context check: CLEAN
+  [claude-haiku-5-5/T01-3/2] account block: PRESENT
+  [claude-haiku-5-5/T01-3/2] check mode: inline
+  [claude-haiku-5-5/T01-3/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-3/2] max turns: 60
+  [claude-haiku-5-5/T01-3/2] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-haiku-5-5/T01-3/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-3/2] exit: 0, end: success, turns: 31
+  [claude-haiku-5-5/T01-3/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-3/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-3/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-3/2] leak scan: CLEAN
+  [claude-haiku-5-5/T01-3/2] tool calls: 30, tool results: 30
+  [claude-haiku-5-5/T01-3/2] done
+  [claude-haiku-5-5/T01-3/2] server log calls: 30
+  [claude-haiku-5-5/T01-3/2] --- usage.json
+  [claude-haiku-5-5/T01-3/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":16,"output_tokens":7053,"cache_creation_input_tokens":20176,"cache_read_input_tokens":85304,"num_turns":31,"wall_s":38.4}
+  [claude-haiku-5-5/T01-3/2] --- trace files
+  [claude-haiku-5-5/T01-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/2/audit.txt
+  [claude-haiku-5-5/T01-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/2/init-event.json
+  [claude-haiku-5-5/T01-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/2/score.json
+  [claude-haiku-5-5/T01-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/2/tools.jsonl
+  [claude-haiku-5-5/T01-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/2/usage.json
+  [claude-haiku-5-5/T01-3/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-3/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-3/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-3/3] remote sandbox up: jc-probe-t01-3-r3-832c56 on kamrui for T01-3 (T01) at http://127.0.0.1:55034
+  [claude-haiku-5-5/T01-3/3] score: 1.0
+  [claude-haiku-5-5/T01-3/3] remote sandbox down: jc-probe-t01-3-r3-832c56 exit 0
+  [claude-haiku-5-5/T01-3/3] containers left for jc-probe-t01-3-r3-832c56: none
+  [claude-haiku-5-5/T01-3/3] --- audit.txt
+  [claude-haiku-5-5/T01-3/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-3/3] context check: CLEAN
+  [claude-haiku-5-5/T01-3/3] account block: PRESENT
+  [claude-haiku-5-5/T01-3/3] check mode: inline
+  [claude-haiku-5-5/T01-3/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-3/3] max turns: 60
+  [claude-haiku-5-5/T01-3/3] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-haiku-5-5/T01-3/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-3/3] exit: 0, end: success, turns: 26
+  [claude-haiku-5-5/T01-3/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-3/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-3/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-3/3] leak scan: CLEAN
+  [claude-haiku-5-5/T01-3/3] tool calls: 25, tool results: 25
+  [claude-haiku-5-5/T01-3/3] done
+  [claude-haiku-5-5/T01-3/3] server log calls: 25
+  [claude-haiku-5-5/T01-3/3] --- usage.json
+  [claude-haiku-5-5/T01-3/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":6619,"cache_creation_input_tokens":18951,"cache_read_input_tokens":70141,"num_turns":26,"wall_s":31.837}
+  [claude-haiku-5-5/T01-3/3] --- trace files
+  [claude-haiku-5-5/T01-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/3/audit.txt
+  [claude-haiku-5-5/T01-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/3/init-event.json
+  [claude-haiku-5-5/T01-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/3/score.json
+  [claude-haiku-5-5/T01-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/3/tools.jsonl
+  [claude-haiku-5-5/T01-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-3/3/usage.json
+  [claude-haiku-5-5/T01-3/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-3/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-4/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-4/1] remote sandbox up: jc-probe-t01-4-r1-9ad6d0 on kamrui for T01-4 (T01) at http://127.0.0.1:59348
+  [claude-haiku-5-5/T01-4/1] score: 1.0
+  [claude-haiku-5-5/T01-4/1] remote sandbox down: jc-probe-t01-4-r1-9ad6d0 exit 0
+  [claude-haiku-5-5/T01-4/1] containers left for jc-probe-t01-4-r1-9ad6d0: none
+  [claude-haiku-5-5/T01-4/1] --- audit.txt
+  [claude-haiku-5-5/T01-4/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-4/1] context check: CLEAN
+  [claude-haiku-5-5/T01-4/1] account block: ABSENT
+  [claude-haiku-5-5/T01-4/1] check mode: inline
+  [claude-haiku-5-5/T01-4/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-4/1] max turns: 60
+  [claude-haiku-5-5/T01-4/1] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-haiku-5-5/T01-4/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-4/1] exit: 0, end: success, turns: 31
+  [claude-haiku-5-5/T01-4/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-4/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-4/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-4/1] leak scan: CLEAN
+  [claude-haiku-5-5/T01-4/1] tool calls: 30, tool results: 30
+  [claude-haiku-5-5/T01-4/1] done
+  [claude-haiku-5-5/T01-4/1] server log calls: 30
+  [claude-haiku-5-5/T01-4/1] --- usage.json
+  [claude-haiku-5-5/T01-4/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":8168,"cache_creation_input_tokens":26499,"cache_read_input_tokens":85976,"num_turns":31,"wall_s":43.236}
+  [claude-haiku-5-5/T01-4/1] --- trace files
+  [claude-haiku-5-5/T01-4/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/1/audit.txt
+  [claude-haiku-5-5/T01-4/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/1/init-event.json
+  [claude-haiku-5-5/T01-4/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/1/score.json
+  [claude-haiku-5-5/T01-4/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/1/tools.jsonl
+  [claude-haiku-5-5/T01-4/1] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/1/usage.json
+  [claude-haiku-5-5/T01-4/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-4/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-4/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-4/2] remote sandbox up: jc-probe-t01-4-r2-0361a2 on kamrui for T01-4 (T01) at http://127.0.0.1:49950
+  [claude-haiku-5-5/T01-4/2] score: 1.0
+  [claude-haiku-5-5/T01-4/2] remote sandbox down: jc-probe-t01-4-r2-0361a2 exit 0
+  [claude-haiku-5-5/T01-4/2] containers left for jc-probe-t01-4-r2-0361a2: none
+  [claude-haiku-5-5/T01-4/2] --- audit.txt
+  [claude-haiku-5-5/T01-4/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-4/2] context check: CLEAN
+  [claude-haiku-5-5/T01-4/2] account block: PRESENT
+  [claude-haiku-5-5/T01-4/2] check mode: inline
+  [claude-haiku-5-5/T01-4/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-4/2] max turns: 60
+  [claude-haiku-5-5/T01-4/2] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-haiku-5-5/T01-4/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-4/2] exit: 0, end: success, turns: 30
+  [claude-haiku-5-5/T01-4/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-4/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-4/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-4/2] leak scan: CLEAN
+  [claude-haiku-5-5/T01-4/2] tool calls: 29, tool results: 29
+  [claude-haiku-5-5/T01-4/2] done
+  [claude-haiku-5-5/T01-4/2] server log calls: 29
+  [claude-haiku-5-5/T01-4/2] --- usage.json
+  [claude-haiku-5-5/T01-4/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":7631,"cache_creation_input_tokens":25847,"cache_read_input_tokens":83257,"num_turns":30,"wall_s":43.935}
+  [claude-haiku-5-5/T01-4/2] --- trace files
+  [claude-haiku-5-5/T01-4/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/2/audit.txt
+  [claude-haiku-5-5/T01-4/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/2/init-event.json
+  [claude-haiku-5-5/T01-4/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/2/score.json
+  [claude-haiku-5-5/T01-4/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/2/tools.jsonl
+  [claude-haiku-5-5/T01-4/2] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/2/usage.json
+  [claude-haiku-5-5/T01-4/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-4/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T01-4/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T01-4/3] remote sandbox up: jc-probe-t01-4-r3-f47d29 on kamrui for T01-4 (T01) at http://127.0.0.1:59154
+  [claude-haiku-5-5/T01-4/3] score: 0.0
+  [claude-haiku-5-5/T01-4/3] remote sandbox down: jc-probe-t01-4-r3-f47d29 exit 0
+  [claude-haiku-5-5/T01-4/3] containers left for jc-probe-t01-4-r3-f47d29: none
+  [claude-haiku-5-5/T01-4/3] --- audit.txt
+  [claude-haiku-5-5/T01-4/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T01-4/3] context check: CLEAN
+  [claude-haiku-5-5/T01-4/3] account block: PRESENT
+  [claude-haiku-5-5/T01-4/3] check mode: inline
+  [claude-haiku-5-5/T01-4/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T01-4/3] max turns: 60
+  [claude-haiku-5-5/T01-4/3] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-haiku-5-5/T01-4/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T01-4/3] exit: 0, end: success, turns: 30
+  [claude-haiku-5-5/T01-4/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T01-4/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T01-4/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T01-4/3] leak scan: CLEAN
+  [claude-haiku-5-5/T01-4/3] tool calls: 29, tool results: 29
+  [claude-haiku-5-5/T01-4/3] done
+  [claude-haiku-5-5/T01-4/3] server log calls: 29
+  [claude-haiku-5-5/T01-4/3] --- usage.json
+  [claude-haiku-5-5/T01-4/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":7818,"cache_creation_input_tokens":23624,"cache_read_input_tokens":66599,"num_turns":30,"wall_s":37.393}
+  [claude-haiku-5-5/T01-4/3] --- trace files
+  [claude-haiku-5-5/T01-4/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/3/audit.txt
+  [claude-haiku-5-5/T01-4/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/3/init-event.json
+  [claude-haiku-5-5/T01-4/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/3/score.json
+  [claude-haiku-5-5/T01-4/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/3/tools.jsonl
+  [claude-haiku-5-5/T01-4/3] evals/runs/difficulty-probe/claude-haiku-5-5/T01-4/3/usage.json
+  [claude-haiku-5-5/T01-4/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T01-4/3: score 0.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-2/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-2/1] remote sandbox up: jc-probe-t02-2-r1-33e7bf on kamrui for T02-2 (T02) at http://127.0.0.1:55068
+  [claude-haiku-5-5/T02-2/1] score: 1.0
+  [claude-haiku-5-5/T02-2/1] remote sandbox down: jc-probe-t02-2-r1-33e7bf exit 0
+  [claude-haiku-5-5/T02-2/1] containers left for jc-probe-t02-2-r1-33e7bf: none
+  [claude-haiku-5-5/T02-2/1] --- audit.txt
+  [claude-haiku-5-5/T02-2/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-2/1] context check: CLEAN
+  [claude-haiku-5-5/T02-2/1] account block: ABSENT
+  [claude-haiku-5-5/T02-2/1] check mode: inline
+  [claude-haiku-5-5/T02-2/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-2/1] max turns: 60
+  [claude-haiku-5-5/T02-2/1] prompt sha256: 2e8a3ac1d3a67ca8da53166214533e3d743786894c899d065e57cc9eb81d691e
+  [claude-haiku-5-5/T02-2/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-2/1] exit: 0, end: success, turns: 14
+  [claude-haiku-5-5/T02-2/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-2/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-2/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-2/1] leak scan: CLEAN
+  [claude-haiku-5-5/T02-2/1] tool calls: 13, tool results: 13
+  [claude-haiku-5-5/T02-2/1] done
+  [claude-haiku-5-5/T02-2/1] server log calls: 13
+  [claude-haiku-5-5/T02-2/1] --- usage.json
+  [claude-haiku-5-5/T02-2/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":3278,"cache_creation_input_tokens":10693,"cache_read_input_tokens":42377,"num_turns":14,"wall_s":19.86}
+  [claude-haiku-5-5/T02-2/1] --- trace files
+  [claude-haiku-5-5/T02-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/1/audit.txt
+  [claude-haiku-5-5/T02-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/1/init-event.json
+  [claude-haiku-5-5/T02-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/1/score.json
+  [claude-haiku-5-5/T02-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/1/tools.jsonl
+  [claude-haiku-5-5/T02-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/1/usage.json
+  [claude-haiku-5-5/T02-2/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-2/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-2/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-2/2] remote sandbox up: jc-probe-t02-2-r2-98ac2e on kamrui for T02-2 (T02) at http://127.0.0.1:57794
+  [claude-haiku-5-5/T02-2/2] score: 1.0
+  [claude-haiku-5-5/T02-2/2] remote sandbox down: jc-probe-t02-2-r2-98ac2e exit 0
+  [claude-haiku-5-5/T02-2/2] containers left for jc-probe-t02-2-r2-98ac2e: none
+  [claude-haiku-5-5/T02-2/2] --- audit.txt
+  [claude-haiku-5-5/T02-2/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-2/2] context check: CLEAN
+  [claude-haiku-5-5/T02-2/2] account block: ABSENT
+  [claude-haiku-5-5/T02-2/2] check mode: inline
+  [claude-haiku-5-5/T02-2/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-2/2] max turns: 60
+  [claude-haiku-5-5/T02-2/2] prompt sha256: 2e8a3ac1d3a67ca8da53166214533e3d743786894c899d065e57cc9eb81d691e
+  [claude-haiku-5-5/T02-2/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-2/2] exit: 0, end: success, turns: 12
+  [claude-haiku-5-5/T02-2/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-2/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-2/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-2/2] leak scan: CLEAN
+  [claude-haiku-5-5/T02-2/2] tool calls: 11, tool results: 11
+  [claude-haiku-5-5/T02-2/2] done
+  [claude-haiku-5-5/T02-2/2] server log calls: 11
+  [claude-haiku-5-5/T02-2/2] --- usage.json
+  [claude-haiku-5-5/T02-2/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":2915,"cache_creation_input_tokens":11423,"cache_read_input_tokens":59063,"num_turns":12,"wall_s":18.596}
+  [claude-haiku-5-5/T02-2/2] --- trace files
+  [claude-haiku-5-5/T02-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/2/audit.txt
+  [claude-haiku-5-5/T02-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/2/init-event.json
+  [claude-haiku-5-5/T02-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/2/score.json
+  [claude-haiku-5-5/T02-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/2/tools.jsonl
+  [claude-haiku-5-5/T02-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/2/usage.json
+  [claude-haiku-5-5/T02-2/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-2/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-2/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-2/3] remote sandbox up: jc-probe-t02-2-r3-902f40 on kamrui for T02-2 (T02) at http://127.0.0.1:64046
+  [claude-haiku-5-5/T02-2/3] score: 1.0
+  [claude-haiku-5-5/T02-2/3] remote sandbox down: jc-probe-t02-2-r3-902f40 exit 0
+  [claude-haiku-5-5/T02-2/3] containers left for jc-probe-t02-2-r3-902f40: none
+  [claude-haiku-5-5/T02-2/3] --- audit.txt
+  [claude-haiku-5-5/T02-2/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-2/3] context check: CLEAN
+  [claude-haiku-5-5/T02-2/3] account block: ABSENT
+  [claude-haiku-5-5/T02-2/3] check mode: inline
+  [claude-haiku-5-5/T02-2/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-2/3] max turns: 60
+  [claude-haiku-5-5/T02-2/3] prompt sha256: 2e8a3ac1d3a67ca8da53166214533e3d743786894c899d065e57cc9eb81d691e
+  [claude-haiku-5-5/T02-2/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-2/3] exit: 0, end: success, turns: 12
+  [claude-haiku-5-5/T02-2/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-2/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-2/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-2/3] leak scan: CLEAN
+  [claude-haiku-5-5/T02-2/3] tool calls: 11, tool results: 11
+  [claude-haiku-5-5/T02-2/3] done
+  [claude-haiku-5-5/T02-2/3] server log calls: 11
+  [claude-haiku-5-5/T02-2/3] --- usage.json
+  [claude-haiku-5-5/T02-2/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":3411,"cache_creation_input_tokens":12522,"cache_read_input_tokens":53226,"num_turns":12,"wall_s":19.868}
+  [claude-haiku-5-5/T02-2/3] --- trace files
+  [claude-haiku-5-5/T02-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/3/audit.txt
+  [claude-haiku-5-5/T02-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/3/init-event.json
+  [claude-haiku-5-5/T02-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/3/score.json
+  [claude-haiku-5-5/T02-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/3/tools.jsonl
+  [claude-haiku-5-5/T02-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-2/3/usage.json
+  [claude-haiku-5-5/T02-2/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-2/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-3/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-3/1] remote sandbox up: jc-probe-t02-3-r1-0991f7 on kamrui for T02-3 (T02) at http://127.0.0.1:54824
+  [claude-haiku-5-5/T02-3/1] score: 1.0
+  [claude-haiku-5-5/T02-3/1] remote sandbox down: jc-probe-t02-3-r1-0991f7 exit 0
+  [claude-haiku-5-5/T02-3/1] containers left for jc-probe-t02-3-r1-0991f7: none
+  [claude-haiku-5-5/T02-3/1] --- audit.txt
+  [claude-haiku-5-5/T02-3/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-3/1] context check: CLEAN
+  [claude-haiku-5-5/T02-3/1] account block: ABSENT
+  [claude-haiku-5-5/T02-3/1] check mode: inline
+  [claude-haiku-5-5/T02-3/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-3/1] max turns: 60
+  [claude-haiku-5-5/T02-3/1] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-haiku-5-5/T02-3/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-3/1] exit: 0, end: success, turns: 31
+  [claude-haiku-5-5/T02-3/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-3/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-3/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-3/1] leak scan: CLEAN
+  [claude-haiku-5-5/T02-3/1] tool calls: 30, tool results: 30
+  [claude-haiku-5-5/T02-3/1] done
+  [claude-haiku-5-5/T02-3/1] server log calls: 30
+  [claude-haiku-5-5/T02-3/1] --- usage.json
+  [claude-haiku-5-5/T02-3/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":20,"output_tokens":7599,"cache_creation_input_tokens":21904,"cache_read_input_tokens":147404,"num_turns":31,"wall_s":38.884}
+  [claude-haiku-5-5/T02-3/1] --- trace files
+  [claude-haiku-5-5/T02-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/1/audit.txt
+  [claude-haiku-5-5/T02-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/1/init-event.json
+  [claude-haiku-5-5/T02-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/1/score.json
+  [claude-haiku-5-5/T02-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/1/tools.jsonl
+  [claude-haiku-5-5/T02-3/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/1/usage.json
+  [claude-haiku-5-5/T02-3/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-3/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-3/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-3/2] remote sandbox up: jc-probe-t02-3-r2-1d9927 on kamrui for T02-3 (T02) at http://127.0.0.1:55274
+  [claude-haiku-5-5/T02-3/2] score: 1.0
+  [claude-haiku-5-5/T02-3/2] remote sandbox down: jc-probe-t02-3-r2-1d9927 exit 0
+  [claude-haiku-5-5/T02-3/2] containers left for jc-probe-t02-3-r2-1d9927: none
+  [claude-haiku-5-5/T02-3/2] --- audit.txt
+  [claude-haiku-5-5/T02-3/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-3/2] context check: CLEAN
+  [claude-haiku-5-5/T02-3/2] account block: PRESENT
+  [claude-haiku-5-5/T02-3/2] check mode: inline
+  [claude-haiku-5-5/T02-3/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-3/2] max turns: 60
+  [claude-haiku-5-5/T02-3/2] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-haiku-5-5/T02-3/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-3/2] exit: 0, end: success, turns: 30
+  [claude-haiku-5-5/T02-3/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-3/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-3/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-3/2] leak scan: CLEAN
+  [claude-haiku-5-5/T02-3/2] tool calls: 29, tool results: 29
+  [claude-haiku-5-5/T02-3/2] done
+  [claude-haiku-5-5/T02-3/2] server log calls: 29
+  [claude-haiku-5-5/T02-3/2] --- usage.json
+  [claude-haiku-5-5/T02-3/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":7683,"cache_creation_input_tokens":20974,"cache_read_input_tokens":87863,"num_turns":30,"wall_s":33.417}
+  [claude-haiku-5-5/T02-3/2] --- trace files
+  [claude-haiku-5-5/T02-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/2/audit.txt
+  [claude-haiku-5-5/T02-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/2/init-event.json
+  [claude-haiku-5-5/T02-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/2/score.json
+  [claude-haiku-5-5/T02-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/2/tools.jsonl
+  [claude-haiku-5-5/T02-3/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/2/usage.json
+  [claude-haiku-5-5/T02-3/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-3/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-3/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-3/3] remote sandbox up: jc-probe-t02-3-r3-f59ebd on kamrui for T02-3 (T02) at http://127.0.0.1:62596
+  [claude-haiku-5-5/T02-3/3] score: 1.0
+  [claude-haiku-5-5/T02-3/3] remote sandbox down: jc-probe-t02-3-r3-f59ebd exit 0
+  [claude-haiku-5-5/T02-3/3] containers left for jc-probe-t02-3-r3-f59ebd: none
+  [claude-haiku-5-5/T02-3/3] --- audit.txt
+  [claude-haiku-5-5/T02-3/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-3/3] context check: CLEAN
+  [claude-haiku-5-5/T02-3/3] account block: ABSENT
+  [claude-haiku-5-5/T02-3/3] check mode: inline
+  [claude-haiku-5-5/T02-3/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-3/3] max turns: 60
+  [claude-haiku-5-5/T02-3/3] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-haiku-5-5/T02-3/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-3/3] exit: 0, end: success, turns: 30
+  [claude-haiku-5-5/T02-3/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-3/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-3/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-3/3] leak scan: CLEAN
+  [claude-haiku-5-5/T02-3/3] tool calls: 29, tool results: 29
+  [claude-haiku-5-5/T02-3/3] done
+  [claude-haiku-5-5/T02-3/3] server log calls: 29
+  [claude-haiku-5-5/T02-3/3] --- usage.json
+  [claude-haiku-5-5/T02-3/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":22,"output_tokens":8249,"cache_creation_input_tokens":21567,"cache_read_input_tokens":162436,"num_turns":30,"wall_s":39.875}
+  [claude-haiku-5-5/T02-3/3] --- trace files
+  [claude-haiku-5-5/T02-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/3/audit.txt
+  [claude-haiku-5-5/T02-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/3/init-event.json
+  [claude-haiku-5-5/T02-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/3/score.json
+  [claude-haiku-5-5/T02-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/3/tools.jsonl
+  [claude-haiku-5-5/T02-3/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-3/3/usage.json
+  [claude-haiku-5-5/T02-3/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-3/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-5/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-5/1] remote sandbox up: jc-probe-t02-5-r1-dbbc80 on kamrui for T02-5 (T02) at http://127.0.0.1:64043
+  [claude-haiku-5-5/T02-5/1] score: 1.0
+  [claude-haiku-5-5/T02-5/1] remote sandbox down: jc-probe-t02-5-r1-dbbc80 exit 0
+  [claude-haiku-5-5/T02-5/1] containers left for jc-probe-t02-5-r1-dbbc80: none
+  [claude-haiku-5-5/T02-5/1] --- audit.txt
+  [claude-haiku-5-5/T02-5/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-5/1] context check: CLEAN
+  [claude-haiku-5-5/T02-5/1] account block: ABSENT
+  [claude-haiku-5-5/T02-5/1] check mode: inline
+  [claude-haiku-5-5/T02-5/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-5/1] max turns: 60
+  [claude-haiku-5-5/T02-5/1] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-haiku-5-5/T02-5/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-5/1] exit: 0, end: success, turns: 28
+  [claude-haiku-5-5/T02-5/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-5/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-5/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-5/1] leak scan: CLEAN
+  [claude-haiku-5-5/T02-5/1] tool calls: 27, tool results: 27
+  [claude-haiku-5-5/T02-5/1] done
+  [claude-haiku-5-5/T02-5/1] server log calls: 27
+  [claude-haiku-5-5/T02-5/1] --- usage.json
+  [claude-haiku-5-5/T02-5/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":11015,"cache_creation_input_tokens":27863,"cache_read_input_tokens":91577,"num_turns":28,"wall_s":48.263}
+  [claude-haiku-5-5/T02-5/1] --- trace files
+  [claude-haiku-5-5/T02-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/1/audit.txt
+  [claude-haiku-5-5/T02-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/1/init-event.json
+  [claude-haiku-5-5/T02-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/1/score.json
+  [claude-haiku-5-5/T02-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/1/tools.jsonl
+  [claude-haiku-5-5/T02-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/1/usage.json
+  [claude-haiku-5-5/T02-5/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-5/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-5/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-5/2] remote sandbox up: jc-probe-t02-5-r2-8cae28 on kamrui for T02-5 (T02) at http://127.0.0.1:59964
+  [claude-haiku-5-5/T02-5/2] score: 0.5
+  [claude-haiku-5-5/T02-5/2] remote sandbox down: jc-probe-t02-5-r2-8cae28 exit 0
+  [claude-haiku-5-5/T02-5/2] containers left for jc-probe-t02-5-r2-8cae28: none
+  [claude-haiku-5-5/T02-5/2] --- audit.txt
+  [claude-haiku-5-5/T02-5/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-5/2] context check: CLEAN
+  [claude-haiku-5-5/T02-5/2] account block: ABSENT
+  [claude-haiku-5-5/T02-5/2] check mode: inline
+  [claude-haiku-5-5/T02-5/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-5/2] max turns: 60
+  [claude-haiku-5-5/T02-5/2] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-haiku-5-5/T02-5/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-5/2] exit: 0, end: success, turns: 29
+  [claude-haiku-5-5/T02-5/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-5/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-5/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-5/2] leak scan: CLEAN
+  [claude-haiku-5-5/T02-5/2] tool calls: 28, tool results: 28
+  [claude-haiku-5-5/T02-5/2] done
+  [claude-haiku-5-5/T02-5/2] server log calls: 28
+  [claude-haiku-5-5/T02-5/2] --- usage.json
+  [claude-haiku-5-5/T02-5/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":20,"output_tokens":9287,"cache_creation_input_tokens":25378,"cache_read_input_tokens":153027,"num_turns":29,"wall_s":44.342}
+  [claude-haiku-5-5/T02-5/2] --- trace files
+  [claude-haiku-5-5/T02-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/2/audit.txt
+  [claude-haiku-5-5/T02-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/2/init-event.json
+  [claude-haiku-5-5/T02-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/2/score.json
+  [claude-haiku-5-5/T02-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/2/tools.jsonl
+  [claude-haiku-5-5/T02-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/2/usage.json
+  [claude-haiku-5-5/T02-5/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-5/2: score 0.5
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T02-5/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T02-5/3] remote sandbox up: jc-probe-t02-5-r3-9b7407 on kamrui for T02-5 (T02) at http://127.0.0.1:51464
+  [claude-haiku-5-5/T02-5/3] score: 1.0
+  [claude-haiku-5-5/T02-5/3] remote sandbox down: jc-probe-t02-5-r3-9b7407 exit 0
+  [claude-haiku-5-5/T02-5/3] containers left for jc-probe-t02-5-r3-9b7407: none
+  [claude-haiku-5-5/T02-5/3] --- audit.txt
+  [claude-haiku-5-5/T02-5/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T02-5/3] context check: CLEAN
+  [claude-haiku-5-5/T02-5/3] account block: ABSENT
+  [claude-haiku-5-5/T02-5/3] check mode: inline
+  [claude-haiku-5-5/T02-5/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T02-5/3] max turns: 60
+  [claude-haiku-5-5/T02-5/3] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-haiku-5-5/T02-5/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T02-5/3] exit: 0, end: success, turns: 46
+  [claude-haiku-5-5/T02-5/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T02-5/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T02-5/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T02-5/3] leak scan: CLEAN
+  [claude-haiku-5-5/T02-5/3] tool calls: 45, tool results: 45
+  [claude-haiku-5-5/T02-5/3] done
+  [claude-haiku-5-5/T02-5/3] server log calls: 45
+  [claude-haiku-5-5/T02-5/3] --- usage.json
+  [claude-haiku-5-5/T02-5/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":22,"output_tokens":11145,"cache_creation_input_tokens":29284,"cache_read_input_tokens":180737,"num_turns":46,"wall_s":49.57}
+  [claude-haiku-5-5/T02-5/3] --- trace files
+  [claude-haiku-5-5/T02-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/3/audit.txt
+  [claude-haiku-5-5/T02-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/3/init-event.json
+  [claude-haiku-5-5/T02-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/3/score.json
+  [claude-haiku-5-5/T02-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/3/tools.jsonl
+  [claude-haiku-5-5/T02-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T02-5/3/usage.json
+  [claude-haiku-5-5/T02-5/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T02-5/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-1/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-1/1] remote sandbox up: jc-probe-t05-1-r1-c6590f on kamrui for T05-1 (T05) at http://127.0.0.1:50545
+  [claude-haiku-5-5/T05-1/1] score: 1.0
+  [claude-haiku-5-5/T05-1/1] remote sandbox down: jc-probe-t05-1-r1-c6590f exit 0
+  [claude-haiku-5-5/T05-1/1] containers left for jc-probe-t05-1-r1-c6590f: none
+  [claude-haiku-5-5/T05-1/1] --- audit.txt
+  [claude-haiku-5-5/T05-1/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-1/1] context check: CLEAN
+  [claude-haiku-5-5/T05-1/1] account block: ABSENT
+  [claude-haiku-5-5/T05-1/1] check mode: inline
+  [claude-haiku-5-5/T05-1/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-1/1] max turns: 60
+  [claude-haiku-5-5/T05-1/1] prompt sha256: 9f5d86610c09f4fce15a215741e1e2d0f5e7e006195af1470b5b8be1d74714f5
+  [claude-haiku-5-5/T05-1/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-1/1] exit: 0, end: success, turns: 14
+  [claude-haiku-5-5/T05-1/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-1/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-1/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-1/1] leak scan: CLEAN
+  [claude-haiku-5-5/T05-1/1] tool calls: 13, tool results: 13
+  [claude-haiku-5-5/T05-1/1] done
+  [claude-haiku-5-5/T05-1/1] server log calls: 13
+  [claude-haiku-5-5/T05-1/1] --- usage.json
+  [claude-haiku-5-5/T05-1/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":4507,"cache_creation_input_tokens":12152,"cache_read_input_tokens":44176,"num_turns":14,"wall_s":23.318}
+  [claude-haiku-5-5/T05-1/1] --- trace files
+  [claude-haiku-5-5/T05-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/1/audit.txt
+  [claude-haiku-5-5/T05-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/1/init-event.json
+  [claude-haiku-5-5/T05-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/1/score.json
+  [claude-haiku-5-5/T05-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/1/tools.jsonl
+  [claude-haiku-5-5/T05-1/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/1/usage.json
+  [claude-haiku-5-5/T05-1/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-1/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-1/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-1/2] remote sandbox up: jc-probe-t05-1-r2-0f6a1c on kamrui for T05-1 (T05) at http://127.0.0.1:49682
+  [claude-haiku-5-5/T05-1/2] score: 1.0
+  [claude-haiku-5-5/T05-1/2] remote sandbox down: jc-probe-t05-1-r2-0f6a1c exit 0
+  [claude-haiku-5-5/T05-1/2] containers left for jc-probe-t05-1-r2-0f6a1c: none
+  [claude-haiku-5-5/T05-1/2] --- audit.txt
+  [claude-haiku-5-5/T05-1/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-1/2] context check: CLEAN
+  [claude-haiku-5-5/T05-1/2] account block: PRESENT
+  [claude-haiku-5-5/T05-1/2] check mode: inline
+  [claude-haiku-5-5/T05-1/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-1/2] max turns: 60
+  [claude-haiku-5-5/T05-1/2] prompt sha256: 9f5d86610c09f4fce15a215741e1e2d0f5e7e006195af1470b5b8be1d74714f5
+  [claude-haiku-5-5/T05-1/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-1/2] exit: 0, end: success, turns: 18
+  [claude-haiku-5-5/T05-1/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-1/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-1/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-1/2] leak scan: CLEAN
+  [claude-haiku-5-5/T05-1/2] tool calls: 17, tool results: 17
+  [claude-haiku-5-5/T05-1/2] done
+  [claude-haiku-5-5/T05-1/2] server log calls: 17
+  [claude-haiku-5-5/T05-1/2] --- usage.json
+  [claude-haiku-5-5/T05-1/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":10,"output_tokens":4719,"cache_creation_input_tokens":14608,"cache_read_input_tokens":40342,"num_turns":18,"wall_s":22.488}
+  [claude-haiku-5-5/T05-1/2] --- trace files
+  [claude-haiku-5-5/T05-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/2/audit.txt
+  [claude-haiku-5-5/T05-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/2/init-event.json
+  [claude-haiku-5-5/T05-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/2/score.json
+  [claude-haiku-5-5/T05-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/2/tools.jsonl
+  [claude-haiku-5-5/T05-1/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/2/usage.json
+  [claude-haiku-5-5/T05-1/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-1/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-1/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-1/3] remote sandbox up: jc-probe-t05-1-r3-15775d on kamrui for T05-1 (T05) at http://127.0.0.1:50062
+  [claude-haiku-5-5/T05-1/3] score: 1.0
+  [claude-haiku-5-5/T05-1/3] remote sandbox down: jc-probe-t05-1-r3-15775d exit 0
+  [claude-haiku-5-5/T05-1/3] containers left for jc-probe-t05-1-r3-15775d: none
+  [claude-haiku-5-5/T05-1/3] --- audit.txt
+  [claude-haiku-5-5/T05-1/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-1/3] context check: CLEAN
+  [claude-haiku-5-5/T05-1/3] account block: ABSENT
+  [claude-haiku-5-5/T05-1/3] check mode: inline
+  [claude-haiku-5-5/T05-1/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-1/3] max turns: 60
+  [claude-haiku-5-5/T05-1/3] prompt sha256: 9f5d86610c09f4fce15a215741e1e2d0f5e7e006195af1470b5b8be1d74714f5
+  [claude-haiku-5-5/T05-1/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-1/3] exit: 0, end: success, turns: 13
+  [claude-haiku-5-5/T05-1/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-1/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-1/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-1/3] leak scan: CLEAN
+  [claude-haiku-5-5/T05-1/3] tool calls: 12, tool results: 12
+  [claude-haiku-5-5/T05-1/3] done
+  [claude-haiku-5-5/T05-1/3] server log calls: 12
+  [claude-haiku-5-5/T05-1/3] --- usage.json
+  [claude-haiku-5-5/T05-1/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":10,"output_tokens":5256,"cache_creation_input_tokens":14904,"cache_read_input_tokens":39330,"num_turns":13,"wall_s":22.915}
+  [claude-haiku-5-5/T05-1/3] --- trace files
+  [claude-haiku-5-5/T05-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/3/audit.txt
+  [claude-haiku-5-5/T05-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/3/init-event.json
+  [claude-haiku-5-5/T05-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/3/score.json
+  [claude-haiku-5-5/T05-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/3/tools.jsonl
+  [claude-haiku-5-5/T05-1/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-1/3/usage.json
+  [claude-haiku-5-5/T05-1/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-1/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-2/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-2/1] remote sandbox up: jc-probe-t05-2-r1-3c104f on kamrui for T05-2 (T05) at http://127.0.0.1:60757
+  [claude-haiku-5-5/T05-2/1] score: 1.0
+  [claude-haiku-5-5/T05-2/1] remote sandbox down: jc-probe-t05-2-r1-3c104f exit 0
+  [claude-haiku-5-5/T05-2/1] containers left for jc-probe-t05-2-r1-3c104f: none
+  [claude-haiku-5-5/T05-2/1] --- audit.txt
+  [claude-haiku-5-5/T05-2/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-2/1] context check: CLEAN
+  [claude-haiku-5-5/T05-2/1] account block: PRESENT
+  [claude-haiku-5-5/T05-2/1] check mode: inline
+  [claude-haiku-5-5/T05-2/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-2/1] max turns: 60
+  [claude-haiku-5-5/T05-2/1] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-haiku-5-5/T05-2/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-2/1] exit: 0, end: success, turns: 29
+  [claude-haiku-5-5/T05-2/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-2/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-2/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-2/1] leak scan: CLEAN
+  [claude-haiku-5-5/T05-2/1] tool calls: 28, tool results: 28
+  [claude-haiku-5-5/T05-2/1] done
+  [claude-haiku-5-5/T05-2/1] server log calls: 28
+  [claude-haiku-5-5/T05-2/1] --- usage.json
+  [claude-haiku-5-5/T05-2/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":18,"output_tokens":8195,"cache_creation_input_tokens":21203,"cache_read_input_tokens":119719,"num_turns":29,"wall_s":34.041}
+  [claude-haiku-5-5/T05-2/1] --- trace files
+  [claude-haiku-5-5/T05-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/1/audit.txt
+  [claude-haiku-5-5/T05-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/1/init-event.json
+  [claude-haiku-5-5/T05-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/1/score.json
+  [claude-haiku-5-5/T05-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/1/tools.jsonl
+  [claude-haiku-5-5/T05-2/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/1/usage.json
+  [claude-haiku-5-5/T05-2/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-2/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-2/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-2/2] remote sandbox up: jc-probe-t05-2-r2-d875ff on kamrui for T05-2 (T05) at http://127.0.0.1:57868
+  [claude-haiku-5-5/T05-2/2] score: 1.0
+  [claude-haiku-5-5/T05-2/2] remote sandbox down: jc-probe-t05-2-r2-d875ff exit 0
+  [claude-haiku-5-5/T05-2/2] containers left for jc-probe-t05-2-r2-d875ff: none
+  [claude-haiku-5-5/T05-2/2] --- audit.txt
+  [claude-haiku-5-5/T05-2/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-2/2] context check: CLEAN
+  [claude-haiku-5-5/T05-2/2] account block: ABSENT
+  [claude-haiku-5-5/T05-2/2] check mode: inline
+  [claude-haiku-5-5/T05-2/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-2/2] max turns: 60
+  [claude-haiku-5-5/T05-2/2] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-haiku-5-5/T05-2/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-2/2] exit: 0, end: success, turns: 32
+  [claude-haiku-5-5/T05-2/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-2/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-2/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-2/2] leak scan: CLEAN
+  [claude-haiku-5-5/T05-2/2] tool calls: 31, tool results: 31
+  [claude-haiku-5-5/T05-2/2] done
+  [claude-haiku-5-5/T05-2/2] server log calls: 31
+  [claude-haiku-5-5/T05-2/2] --- usage.json
+  [claude-haiku-5-5/T05-2/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":24,"output_tokens":9153,"cache_creation_input_tokens":26256,"cache_read_input_tokens":201504,"num_turns":32,"wall_s":39.734}
+  [claude-haiku-5-5/T05-2/2] --- trace files
+  [claude-haiku-5-5/T05-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/2/audit.txt
+  [claude-haiku-5-5/T05-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/2/init-event.json
+  [claude-haiku-5-5/T05-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/2/score.json
+  [claude-haiku-5-5/T05-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/2/tools.jsonl
+  [claude-haiku-5-5/T05-2/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/2/usage.json
+  [claude-haiku-5-5/T05-2/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-2/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-2/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-2/3] remote sandbox up: jc-probe-t05-2-r3-285ac1 on kamrui for T05-2 (T05) at http://127.0.0.1:56423
+  [claude-haiku-5-5/T05-2/3] score: 1.0
+  [claude-haiku-5-5/T05-2/3] remote sandbox down: jc-probe-t05-2-r3-285ac1 exit 0
+  [claude-haiku-5-5/T05-2/3] containers left for jc-probe-t05-2-r3-285ac1: none
+  [claude-haiku-5-5/T05-2/3] --- audit.txt
+  [claude-haiku-5-5/T05-2/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-2/3] context check: CLEAN
+  [claude-haiku-5-5/T05-2/3] account block: PRESENT
+  [claude-haiku-5-5/T05-2/3] check mode: inline
+  [claude-haiku-5-5/T05-2/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-2/3] max turns: 60
+  [claude-haiku-5-5/T05-2/3] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-haiku-5-5/T05-2/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-2/3] exit: 0, end: success, turns: 33
+  [claude-haiku-5-5/T05-2/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-2/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-2/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-2/3] leak scan: CLEAN
+  [claude-haiku-5-5/T05-2/3] tool calls: 32, tool results: 32
+  [claude-haiku-5-5/T05-2/3] done
+  [claude-haiku-5-5/T05-2/3] server log calls: 32
+  [claude-haiku-5-5/T05-2/3] --- usage.json
+  [claude-haiku-5-5/T05-2/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":26,"output_tokens":8744,"cache_creation_input_tokens":23896,"cache_read_input_tokens":203442,"num_turns":33,"wall_s":45.936}
+  [claude-haiku-5-5/T05-2/3] --- trace files
+  [claude-haiku-5-5/T05-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/3/audit.txt
+  [claude-haiku-5-5/T05-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/3/init-event.json
+  [claude-haiku-5-5/T05-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/3/score.json
+  [claude-haiku-5-5/T05-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/3/tools.jsonl
+  [claude-haiku-5-5/T05-2/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-2/3/usage.json
+  [claude-haiku-5-5/T05-2/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-2/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-5/1 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-5/1] remote sandbox up: jc-probe-t05-5-r1-b62d69 on kamrui for T05-5 (T05) at http://127.0.0.1:58656
+  [claude-haiku-5-5/T05-5/1] score: 1.0
+  [claude-haiku-5-5/T05-5/1] remote sandbox down: jc-probe-t05-5-r1-b62d69 exit 0
+  [claude-haiku-5-5/T05-5/1] containers left for jc-probe-t05-5-r1-b62d69: none
+  [claude-haiku-5-5/T05-5/1] --- audit.txt
+  [claude-haiku-5-5/T05-5/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-5/1] context check: CLEAN
+  [claude-haiku-5-5/T05-5/1] account block: PRESENT
+  [claude-haiku-5-5/T05-5/1] check mode: inline
+  [claude-haiku-5-5/T05-5/1] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-5/1] max turns: 60
+  [claude-haiku-5-5/T05-5/1] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-haiku-5-5/T05-5/1] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-5/1] exit: 0, end: success, turns: 49
+  [claude-haiku-5-5/T05-5/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-5/1] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-5/1] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-5/1] leak scan: CLEAN
+  [claude-haiku-5-5/T05-5/1] tool calls: 48, tool results: 48
+  [claude-haiku-5-5/T05-5/1] done
+  [claude-haiku-5-5/T05-5/1] server log calls: 48
+  [claude-haiku-5-5/T05-5/1] --- usage.json
+  [claude-haiku-5-5/T05-5/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":32,"output_tokens":13111,"cache_creation_input_tokens":32779,"cache_read_input_tokens":329234,"num_turns":49,"wall_s":58.606}
+  [claude-haiku-5-5/T05-5/1] --- trace files
+  [claude-haiku-5-5/T05-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/1/audit.txt
+  [claude-haiku-5-5/T05-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/1/init-event.json
+  [claude-haiku-5-5/T05-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/1/score.json
+  [claude-haiku-5-5/T05-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/1/tools.jsonl
+  [claude-haiku-5-5/T05-5/1] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/1/usage.json
+  [claude-haiku-5-5/T05-5/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-5/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-5/2 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-5/2] remote sandbox up: jc-probe-t05-5-r2-f4cfd3 on kamrui for T05-5 (T05) at http://127.0.0.1:56900
+  [claude-haiku-5-5/T05-5/2] score: 1.0
+  [claude-haiku-5-5/T05-5/2] remote sandbox down: jc-probe-t05-5-r2-f4cfd3 exit 0
+  [claude-haiku-5-5/T05-5/2] containers left for jc-probe-t05-5-r2-f4cfd3: none
+  [claude-haiku-5-5/T05-5/2] --- audit.txt
+  [claude-haiku-5-5/T05-5/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-5/2] context check: CLEAN
+  [claude-haiku-5-5/T05-5/2] account block: ABSENT
+  [claude-haiku-5-5/T05-5/2] check mode: inline
+  [claude-haiku-5-5/T05-5/2] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-5/2] max turns: 60
+  [claude-haiku-5-5/T05-5/2] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-haiku-5-5/T05-5/2] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-5/2] exit: 0, end: success, turns: 52
+  [claude-haiku-5-5/T05-5/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-5/2] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-5/2] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-5/2] leak scan: CLEAN
+  [claude-haiku-5-5/T05-5/2] tool calls: 51, tool results: 51
+  [claude-haiku-5-5/T05-5/2] done
+  [claude-haiku-5-5/T05-5/2] server log calls: 51
+  [claude-haiku-5-5/T05-5/2] --- usage.json
+  [claude-haiku-5-5/T05-5/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":46,"output_tokens":13107,"cache_creation_input_tokens":34666,"cache_read_input_tokens":544531,"num_turns":52,"wall_s":63.404}
+  [claude-haiku-5-5/T05-5/2] --- trace files
+  [claude-haiku-5-5/T05-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/2/audit.txt
+  [claude-haiku-5-5/T05-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/2/init-event.json
+  [claude-haiku-5-5/T05-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/2/score.json
+  [claude-haiku-5-5/T05-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/2/tools.jsonl
+  [claude-haiku-5-5/T05-5/2] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/2/usage.json
+  [claude-haiku-5-5/T05-5/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-5/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-haiku-5-5/T05-5/3 (claude), attempt 1 of 3
+  [claude-haiku-5-5/T05-5/3] remote sandbox up: jc-probe-t05-5-r3-4b4d97 on kamrui for T05-5 (T05) at http://127.0.0.1:59018
+  [claude-haiku-5-5/T05-5/3] score: 1.0
+  [claude-haiku-5-5/T05-5/3] remote sandbox down: jc-probe-t05-5-r3-4b4d97 exit 0
+  [claude-haiku-5-5/T05-5/3] containers left for jc-probe-t05-5-r3-4b4d97: none
+  [claude-haiku-5-5/T05-5/3] --- audit.txt
+  [claude-haiku-5-5/T05-5/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-haiku-5-5/T05-5/3] context check: CLEAN
+  [claude-haiku-5-5/T05-5/3] account block: PRESENT
+  [claude-haiku-5-5/T05-5/3] check mode: inline
+  [claude-haiku-5-5/T05-5/3] model: claude-haiku-5-5
+  [claude-haiku-5-5/T05-5/3] max turns: 60
+  [claude-haiku-5-5/T05-5/3] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-haiku-5-5/T05-5/3] raw transcript: kept outside the out dir
+  [claude-haiku-5-5/T05-5/3] exit: 0, end: success, turns: 53
+  [claude-haiku-5-5/T05-5/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-haiku-5-5/T05-5/3] mcp servers: judgec=connected
+  [claude-haiku-5-5/T05-5/3] tools check: ONLY_SERVER
+  [claude-haiku-5-5/T05-5/3] leak scan: CLEAN
+  [claude-haiku-5-5/T05-5/3] tool calls: 52, tool results: 52
+  [claude-haiku-5-5/T05-5/3] done
+  [claude-haiku-5-5/T05-5/3] server log calls: 52
+  [claude-haiku-5-5/T05-5/3] --- usage.json
+  [claude-haiku-5-5/T05-5/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":32,"output_tokens":14394,"cache_creation_input_tokens":37186,"cache_read_input_tokens":392424,"num_turns":53,"wall_s":62.685}
+  [claude-haiku-5-5/T05-5/3] --- trace files
+  [claude-haiku-5-5/T05-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/3/audit.txt
+  [claude-haiku-5-5/T05-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/3/init-event.json
+  [claude-haiku-5-5/T05-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/3/score.json
+  [claude-haiku-5-5/T05-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/3/tools.jsonl
+  [claude-haiku-5-5/T05-5/3] evals/runs/difficulty-probe/claude-haiku-5-5/T05-5/3/usage.json
+  [claude-haiku-5-5/T05-5/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-haiku-5-5/T05-5/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-1/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-1/1] remote sandbox up: jc-probe-t01-1-r1-08fbea on kamrui for T01-1 (T01) at http://127.0.0.1:54350
+  [claude-opus-5-5/T01-1/1] score: 1.0
+  [claude-opus-5-5/T01-1/1] remote sandbox down: jc-probe-t01-1-r1-08fbea exit 0
+  [claude-opus-5-5/T01-1/1] containers left for jc-probe-t01-1-r1-08fbea: none
+  [claude-opus-5-5/T01-1/1] --- audit.txt
+  [claude-opus-5-5/T01-1/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-1/1] context check: CLEAN
+  [claude-opus-5-5/T01-1/1] account block: ABSENT
+  [claude-opus-5-5/T01-1/1] check mode: inline
+  [claude-opus-5-5/T01-1/1] model: claude-opus-5-5
+  [claude-opus-5-5/T01-1/1] max turns: 60
+  [claude-opus-5-5/T01-1/1] prompt sha256: 70aa8b73425d3cc72b195c2b85fb8c4b406ba277f3660cd60183a9e8f4c17d05
+  [claude-opus-5-5/T01-1/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-1/1] exit: 0, end: success, turns: 20
+  [claude-opus-5-5/T01-1/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-1/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-1/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-1/1] leak scan: CLEAN
+  [claude-opus-5-5/T01-1/1] tool calls: 19, tool results: 19
+  [claude-opus-5-5/T01-1/1] done
+  [claude-opus-5-5/T01-1/1] server log calls: 19
+  [claude-opus-5-5/T01-1/1] --- usage.json
+  [claude-opus-5-5/T01-1/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":2666,"cache_creation_input_tokens":14220,"cache_read_input_tokens":44518,"num_turns":20,"wall_s":33.384}
+  [claude-opus-5-5/T01-1/1] --- trace files
+  [claude-opus-5-5/T01-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/1/audit.txt
+  [claude-opus-5-5/T01-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/1/init-event.json
+  [claude-opus-5-5/T01-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/1/score.json
+  [claude-opus-5-5/T01-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/1/tools.jsonl
+  [claude-opus-5-5/T01-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/1/usage.json
+  [claude-opus-5-5/T01-1/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-1/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-1/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-1/2] remote sandbox up: jc-probe-t01-1-r2-be0058 on kamrui for T01-1 (T01) at http://127.0.0.1:52747
+  [claude-opus-5-5/T01-1/2] score: 1.0
+  [claude-opus-5-5/T01-1/2] remote sandbox down: jc-probe-t01-1-r2-be0058 exit 0
+  [claude-opus-5-5/T01-1/2] containers left for jc-probe-t01-1-r2-be0058: none
+  [claude-opus-5-5/T01-1/2] --- audit.txt
+  [claude-opus-5-5/T01-1/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-1/2] context check: CLEAN
+  [claude-opus-5-5/T01-1/2] account block: ABSENT
+  [claude-opus-5-5/T01-1/2] check mode: inline
+  [claude-opus-5-5/T01-1/2] model: claude-opus-5-5
+  [claude-opus-5-5/T01-1/2] max turns: 60
+  [claude-opus-5-5/T01-1/2] prompt sha256: 70aa8b73425d3cc72b195c2b85fb8c4b406ba277f3660cd60183a9e8f4c17d05
+  [claude-opus-5-5/T01-1/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-1/2] exit: 0, end: success, turns: 18
+  [claude-opus-5-5/T01-1/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-1/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-1/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-1/2] leak scan: CLEAN
+  [claude-opus-5-5/T01-1/2] tool calls: 17, tool results: 17
+  [claude-opus-5-5/T01-1/2] done
+  [claude-opus-5-5/T01-1/2] server log calls: 17
+  [claude-opus-5-5/T01-1/2] --- usage.json
+  [claude-opus-5-5/T01-1/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":2320,"cache_creation_input_tokens":11669,"cache_read_input_tokens":47024,"num_turns":18,"wall_s":30.758}
+  [claude-opus-5-5/T01-1/2] --- trace files
+  [claude-opus-5-5/T01-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/2/audit.txt
+  [claude-opus-5-5/T01-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/2/init-event.json
+  [claude-opus-5-5/T01-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/2/score.json
+  [claude-opus-5-5/T01-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/2/tools.jsonl
+  [claude-opus-5-5/T01-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/2/usage.json
+  [claude-opus-5-5/T01-1/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-1/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-1/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-1/3] remote sandbox up: jc-probe-t01-1-r3-facd22 on kamrui for T01-1 (T01) at http://127.0.0.1:51132
+  [claude-opus-5-5/T01-1/3] score: 1.0
+  [claude-opus-5-5/T01-1/3] remote sandbox down: jc-probe-t01-1-r3-facd22 exit 0
+  [claude-opus-5-5/T01-1/3] containers left for jc-probe-t01-1-r3-facd22: none
+  [claude-opus-5-5/T01-1/3] --- audit.txt
+  [claude-opus-5-5/T01-1/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-1/3] context check: CLEAN
+  [claude-opus-5-5/T01-1/3] account block: ABSENT
+  [claude-opus-5-5/T01-1/3] check mode: inline
+  [claude-opus-5-5/T01-1/3] model: claude-opus-5-5
+  [claude-opus-5-5/T01-1/3] max turns: 60
+  [claude-opus-5-5/T01-1/3] prompt sha256: 70aa8b73425d3cc72b195c2b85fb8c4b406ba277f3660cd60183a9e8f4c17d05
+  [claude-opus-5-5/T01-1/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-1/3] exit: 0, end: success, turns: 20
+  [claude-opus-5-5/T01-1/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-1/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-1/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-1/3] leak scan: CLEAN
+  [claude-opus-5-5/T01-1/3] tool calls: 19, tool results: 19
+  [claude-opus-5-5/T01-1/3] done
+  [claude-opus-5-5/T01-1/3] server log calls: 19
+  [claude-opus-5-5/T01-1/3] --- usage.json
+  [claude-opus-5-5/T01-1/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":2447,"cache_creation_input_tokens":12439,"cache_read_input_tokens":45476,"num_turns":20,"wall_s":31.813}
+  [claude-opus-5-5/T01-1/3] --- trace files
+  [claude-opus-5-5/T01-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/3/audit.txt
+  [claude-opus-5-5/T01-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/3/init-event.json
+  [claude-opus-5-5/T01-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/3/score.json
+  [claude-opus-5-5/T01-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/3/tools.jsonl
+  [claude-opus-5-5/T01-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-1/3/usage.json
+  [claude-opus-5-5/T01-1/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-1/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-3/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-3/1] remote sandbox up: jc-probe-t01-3-r1-aec859 on kamrui for T01-3 (T01) at http://127.0.0.1:50328
+  [claude-opus-5-5/T01-3/1] score: 1.0
+  [claude-opus-5-5/T01-3/1] remote sandbox down: jc-probe-t01-3-r1-aec859 exit 0
+  [claude-opus-5-5/T01-3/1] containers left for jc-probe-t01-3-r1-aec859: none
+  [claude-opus-5-5/T01-3/1] --- audit.txt
+  [claude-opus-5-5/T01-3/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-3/1] context check: CLEAN
+  [claude-opus-5-5/T01-3/1] account block: PRESENT
+  [claude-opus-5-5/T01-3/1] check mode: inline
+  [claude-opus-5-5/T01-3/1] model: claude-opus-5-5
+  [claude-opus-5-5/T01-3/1] max turns: 60
+  [claude-opus-5-5/T01-3/1] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-opus-5-5/T01-3/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-3/1] exit: 0, end: success, turns: 25
+  [claude-opus-5-5/T01-3/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-3/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-3/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-3/1] leak scan: CLEAN
+  [claude-opus-5-5/T01-3/1] tool calls: 24, tool results: 24
+  [claude-opus-5-5/T01-3/1] done
+  [claude-opus-5-5/T01-3/1] server log calls: 24
+  [claude-opus-5-5/T01-3/1] --- usage.json
+  [claude-opus-5-5/T01-3/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":3183,"cache_creation_input_tokens":17065,"cache_read_input_tokens":53082,"num_turns":25,"wall_s":37.464}
+  [claude-opus-5-5/T01-3/1] --- trace files
+  [claude-opus-5-5/T01-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/1/audit.txt
+  [claude-opus-5-5/T01-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/1/init-event.json
+  [claude-opus-5-5/T01-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/1/score.json
+  [claude-opus-5-5/T01-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/1/tools.jsonl
+  [claude-opus-5-5/T01-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/1/usage.json
+  [claude-opus-5-5/T01-3/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-3/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-3/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-3/2] remote sandbox up: jc-probe-t01-3-r2-b9d46e on kamrui for T01-3 (T01) at http://127.0.0.1:64457
+  [claude-opus-5-5/T01-3/2] score: 1.0
+  [claude-opus-5-5/T01-3/2] remote sandbox down: jc-probe-t01-3-r2-b9d46e exit 0
+  [claude-opus-5-5/T01-3/2] containers left for jc-probe-t01-3-r2-b9d46e: none
+  [claude-opus-5-5/T01-3/2] --- audit.txt
+  [claude-opus-5-5/T01-3/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-3/2] context check: CLEAN
+  [claude-opus-5-5/T01-3/2] account block: ABSENT
+  [claude-opus-5-5/T01-3/2] check mode: inline
+  [claude-opus-5-5/T01-3/2] model: claude-opus-5-5
+  [claude-opus-5-5/T01-3/2] max turns: 60
+  [claude-opus-5-5/T01-3/2] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-opus-5-5/T01-3/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-3/2] exit: 0, end: success, turns: 25
+  [claude-opus-5-5/T01-3/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-3/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-3/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-3/2] leak scan: CLEAN
+  [claude-opus-5-5/T01-3/2] tool calls: 24, tool results: 24
+  [claude-opus-5-5/T01-3/2] done
+  [claude-opus-5-5/T01-3/2] server log calls: 24
+  [claude-opus-5-5/T01-3/2] --- usage.json
+  [claude-opus-5-5/T01-3/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":3147,"cache_creation_input_tokens":16912,"cache_read_input_tokens":62906,"num_turns":25,"wall_s":39.926}
+  [claude-opus-5-5/T01-3/2] --- trace files
+  [claude-opus-5-5/T01-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/2/audit.txt
+  [claude-opus-5-5/T01-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/2/init-event.json
+  [claude-opus-5-5/T01-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/2/score.json
+  [claude-opus-5-5/T01-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/2/tools.jsonl
+  [claude-opus-5-5/T01-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/2/usage.json
+  [claude-opus-5-5/T01-3/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-3/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-3/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-3/3] remote sandbox up: jc-probe-t01-3-r3-7c0c63 on kamrui for T01-3 (T01) at http://127.0.0.1:49679
+  [claude-opus-5-5/T01-3/3] score: 1.0
+  [claude-opus-5-5/T01-3/3] remote sandbox down: jc-probe-t01-3-r3-7c0c63 exit 0
+  [claude-opus-5-5/T01-3/3] containers left for jc-probe-t01-3-r3-7c0c63: none
+  [claude-opus-5-5/T01-3/3] --- audit.txt
+  [claude-opus-5-5/T01-3/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-3/3] context check: CLEAN
+  [claude-opus-5-5/T01-3/3] account block: PRESENT
+  [claude-opus-5-5/T01-3/3] check mode: inline
+  [claude-opus-5-5/T01-3/3] model: claude-opus-5-5
+  [claude-opus-5-5/T01-3/3] max turns: 60
+  [claude-opus-5-5/T01-3/3] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-opus-5-5/T01-3/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-3/3] exit: 0, end: success, turns: 26
+  [claude-opus-5-5/T01-3/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-3/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-3/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-3/3] leak scan: CLEAN
+  [claude-opus-5-5/T01-3/3] tool calls: 25, tool results: 25
+  [claude-opus-5-5/T01-3/3] done
+  [claude-opus-5-5/T01-3/3] server log calls: 25
+  [claude-opus-5-5/T01-3/3] --- usage.json
+  [claude-opus-5-5/T01-3/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":3488,"cache_creation_input_tokens":17520,"cache_read_input_tokens":53915,"num_turns":26,"wall_s":69.99}
+  [claude-opus-5-5/T01-3/3] --- trace files
+  [claude-opus-5-5/T01-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/3/audit.txt
+  [claude-opus-5-5/T01-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/3/init-event.json
+  [claude-opus-5-5/T01-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/3/score.json
+  [claude-opus-5-5/T01-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/3/tools.jsonl
+  [claude-opus-5-5/T01-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-3/3/usage.json
+  [claude-opus-5-5/T01-3/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-3/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-4/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-4/1] remote sandbox up: jc-probe-t01-4-r1-0d4134 on kamrui for T01-4 (T01) at http://127.0.0.1:51714
+  [claude-opus-5-5/T01-4/1] score: 1.0
+  [claude-opus-5-5/T01-4/1] remote sandbox down: jc-probe-t01-4-r1-0d4134 exit 0
+  [claude-opus-5-5/T01-4/1] containers left for jc-probe-t01-4-r1-0d4134: none
+  [claude-opus-5-5/T01-4/1] --- audit.txt
+  [claude-opus-5-5/T01-4/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-4/1] context check: CLEAN
+  [claude-opus-5-5/T01-4/1] account block: PRESENT
+  [claude-opus-5-5/T01-4/1] check mode: inline
+  [claude-opus-5-5/T01-4/1] model: claude-opus-5-5
+  [claude-opus-5-5/T01-4/1] max turns: 60
+  [claude-opus-5-5/T01-4/1] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-opus-5-5/T01-4/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-4/1] exit: 0, end: success, turns: 27
+  [claude-opus-5-5/T01-4/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-4/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-4/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-4/1] leak scan: CLEAN
+  [claude-opus-5-5/T01-4/1] tool calls: 26, tool results: 26
+  [claude-opus-5-5/T01-4/1] done
+  [claude-opus-5-5/T01-4/1] server log calls: 26
+  [claude-opus-5-5/T01-4/1] --- usage.json
+  [claude-opus-5-5/T01-4/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":3956,"cache_creation_input_tokens":21186,"cache_read_input_tokens":60123,"num_turns":27,"wall_s":54.138}
+  [claude-opus-5-5/T01-4/1] --- trace files
+  [claude-opus-5-5/T01-4/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/1/audit.txt
+  [claude-opus-5-5/T01-4/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/1/init-event.json
+  [claude-opus-5-5/T01-4/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/1/score.json
+  [claude-opus-5-5/T01-4/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/1/tools.jsonl
+  [claude-opus-5-5/T01-4/1] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/1/usage.json
+  [claude-opus-5-5/T01-4/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-4/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-4/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-4/2] remote sandbox up: jc-probe-t01-4-r2-36a182 on kamrui for T01-4 (T01) at http://127.0.0.1:60871
+  [claude-opus-5-5/T01-4/2] score: 1.0
+  [claude-opus-5-5/T01-4/2] remote sandbox down: jc-probe-t01-4-r2-36a182 exit 0
+  [claude-opus-5-5/T01-4/2] containers left for jc-probe-t01-4-r2-36a182: none
+  [claude-opus-5-5/T01-4/2] --- audit.txt
+  [claude-opus-5-5/T01-4/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-4/2] context check: CLEAN
+  [claude-opus-5-5/T01-4/2] account block: PRESENT
+  [claude-opus-5-5/T01-4/2] check mode: inline
+  [claude-opus-5-5/T01-4/2] model: claude-opus-5-5
+  [claude-opus-5-5/T01-4/2] max turns: 60
+  [claude-opus-5-5/T01-4/2] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-opus-5-5/T01-4/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-4/2] exit: 0, end: success, turns: 28
+  [claude-opus-5-5/T01-4/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-4/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-4/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-4/2] leak scan: CLEAN
+  [claude-opus-5-5/T01-4/2] tool calls: 27, tool results: 27
+  [claude-opus-5-5/T01-4/2] done
+  [claude-opus-5-5/T01-4/2] server log calls: 27
+  [claude-opus-5-5/T01-4/2] --- usage.json
+  [claude-opus-5-5/T01-4/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":3948,"cache_creation_input_tokens":19520,"cache_read_input_tokens":54688,"num_turns":28,"wall_s":43.249}
+  [claude-opus-5-5/T01-4/2] --- trace files
+  [claude-opus-5-5/T01-4/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/2/audit.txt
+  [claude-opus-5-5/T01-4/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/2/init-event.json
+  [claude-opus-5-5/T01-4/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/2/score.json
+  [claude-opus-5-5/T01-4/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/2/tools.jsonl
+  [claude-opus-5-5/T01-4/2] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/2/usage.json
+  [claude-opus-5-5/T01-4/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-4/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T01-4/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T01-4/3] remote sandbox up: jc-probe-t01-4-r3-52917a on kamrui for T01-4 (T01) at http://127.0.0.1:54901
+  [claude-opus-5-5/T01-4/3] score: 1.0
+  [claude-opus-5-5/T01-4/3] remote sandbox down: jc-probe-t01-4-r3-52917a exit 0
+  [claude-opus-5-5/T01-4/3] containers left for jc-probe-t01-4-r3-52917a: none
+  [claude-opus-5-5/T01-4/3] --- audit.txt
+  [claude-opus-5-5/T01-4/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T01-4/3] context check: CLEAN
+  [claude-opus-5-5/T01-4/3] account block: ABSENT
+  [claude-opus-5-5/T01-4/3] check mode: inline
+  [claude-opus-5-5/T01-4/3] model: claude-opus-5-5
+  [claude-opus-5-5/T01-4/3] max turns: 60
+  [claude-opus-5-5/T01-4/3] prompt sha256: 64d89dc5b503af0ffd9479f09ef8345dd97309729d071ba6858115c55516b886
+  [claude-opus-5-5/T01-4/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T01-4/3] exit: 0, end: success, turns: 29
+  [claude-opus-5-5/T01-4/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T01-4/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T01-4/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T01-4/3] leak scan: CLEAN
+  [claude-opus-5-5/T01-4/3] tool calls: 28, tool results: 28
+  [claude-opus-5-5/T01-4/3] done
+  [claude-opus-5-5/T01-4/3] server log calls: 28
+  [claude-opus-5-5/T01-4/3] --- usage.json
+  [claude-opus-5-5/T01-4/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":16,"output_tokens":3764,"cache_creation_input_tokens":21094,"cache_read_input_tokens":91853,"num_turns":29,"wall_s":47.809}
+  [claude-opus-5-5/T01-4/3] --- trace files
+  [claude-opus-5-5/T01-4/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/3/audit.txt
+  [claude-opus-5-5/T01-4/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/3/init-event.json
+  [claude-opus-5-5/T01-4/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/3/score.json
+  [claude-opus-5-5/T01-4/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/3/tools.jsonl
+  [claude-opus-5-5/T01-4/3] evals/runs/difficulty-probe/claude-opus-5-5/T01-4/3/usage.json
+  [claude-opus-5-5/T01-4/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T01-4/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-2/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-2/1] remote sandbox up: jc-probe-t02-2-r1-8259fa on kamrui for T02-2 (T02) at http://127.0.0.1:51371
+  [claude-opus-5-5/T02-2/1] score: 1.0
+  [claude-opus-5-5/T02-2/1] remote sandbox down: jc-probe-t02-2-r1-8259fa exit 0
+  [claude-opus-5-5/T02-2/1] containers left for jc-probe-t02-2-r1-8259fa: none
+  [claude-opus-5-5/T02-2/1] --- audit.txt
+  [claude-opus-5-5/T02-2/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-2/1] context check: CLEAN
+  [claude-opus-5-5/T02-2/1] account block: PRESENT
+  [claude-opus-5-5/T02-2/1] check mode: inline
+  [claude-opus-5-5/T02-2/1] model: claude-opus-5-5
+  [claude-opus-5-5/T02-2/1] max turns: 60
+  [claude-opus-5-5/T02-2/1] prompt sha256: 2e8a3ac1d3a67ca8da53166214533e3d743786894c899d065e57cc9eb81d691e
+  [claude-opus-5-5/T02-2/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-2/1] exit: 0, end: success, turns: 15
+  [claude-opus-5-5/T02-2/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-2/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-2/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-2/1] leak scan: CLEAN
+  [claude-opus-5-5/T02-2/1] tool calls: 14, tool results: 14
+  [claude-opus-5-5/T02-2/1] done
+  [claude-opus-5-5/T02-2/1] server log calls: 14
+  [claude-opus-5-5/T02-2/1] --- usage.json
+  [claude-opus-5-5/T02-2/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":2209,"cache_creation_input_tokens":10375,"cache_read_input_tokens":55123,"num_turns":15,"wall_s":29.728}
+  [claude-opus-5-5/T02-2/1] --- trace files
+  [claude-opus-5-5/T02-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/1/audit.txt
+  [claude-opus-5-5/T02-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/1/init-event.json
+  [claude-opus-5-5/T02-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/1/score.json
+  [claude-opus-5-5/T02-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/1/tools.jsonl
+  [claude-opus-5-5/T02-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/1/usage.json
+  [claude-opus-5-5/T02-2/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-2/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-2/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-2/2] remote sandbox up: jc-probe-t02-2-r2-349909 on kamrui for T02-2 (T02) at http://127.0.0.1:63958
+  [claude-opus-5-5/T02-2/2] score: 1.0
+  [claude-opus-5-5/T02-2/2] remote sandbox down: jc-probe-t02-2-r2-349909 exit 0
+  [claude-opus-5-5/T02-2/2] containers left for jc-probe-t02-2-r2-349909: none
+  [claude-opus-5-5/T02-2/2] --- audit.txt
+  [claude-opus-5-5/T02-2/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-2/2] context check: CLEAN
+  [claude-opus-5-5/T02-2/2] account block: PRESENT
+  [claude-opus-5-5/T02-2/2] check mode: inline
+  [claude-opus-5-5/T02-2/2] model: claude-opus-5-5
+  [claude-opus-5-5/T02-2/2] max turns: 60
+  [claude-opus-5-5/T02-2/2] prompt sha256: 2e8a3ac1d3a67ca8da53166214533e3d743786894c899d065e57cc9eb81d691e
+  [claude-opus-5-5/T02-2/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-2/2] exit: 0, end: success, turns: 14
+  [claude-opus-5-5/T02-2/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-2/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-2/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-2/2] leak scan: CLEAN
+  [claude-opus-5-5/T02-2/2] tool calls: 13, tool results: 13
+  [claude-opus-5-5/T02-2/2] done
+  [claude-opus-5-5/T02-2/2] server log calls: 13
+  [claude-opus-5-5/T02-2/2] --- usage.json
+  [claude-opus-5-5/T02-2/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":2270,"cache_creation_input_tokens":10345,"cache_read_input_tokens":54895,"num_turns":14,"wall_s":35.29}
+  [claude-opus-5-5/T02-2/2] --- trace files
+  [claude-opus-5-5/T02-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/2/audit.txt
+  [claude-opus-5-5/T02-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/2/init-event.json
+  [claude-opus-5-5/T02-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/2/score.json
+  [claude-opus-5-5/T02-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/2/tools.jsonl
+  [claude-opus-5-5/T02-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/2/usage.json
+  [claude-opus-5-5/T02-2/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-2/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-2/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-2/3] remote sandbox up: jc-probe-t02-2-r3-7382b5 on kamrui for T02-2 (T02) at http://127.0.0.1:59992
+  [claude-opus-5-5/T02-2/3] score: 1.0
+  [claude-opus-5-5/T02-2/3] remote sandbox down: jc-probe-t02-2-r3-7382b5 exit 0
+  [claude-opus-5-5/T02-2/3] containers left for jc-probe-t02-2-r3-7382b5: none
+  [claude-opus-5-5/T02-2/3] --- audit.txt
+  [claude-opus-5-5/T02-2/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-2/3] context check: CLEAN
+  [claude-opus-5-5/T02-2/3] account block: PRESENT
+  [claude-opus-5-5/T02-2/3] check mode: inline
+  [claude-opus-5-5/T02-2/3] model: claude-opus-5-5
+  [claude-opus-5-5/T02-2/3] max turns: 60
+  [claude-opus-5-5/T02-2/3] prompt sha256: 2e8a3ac1d3a67ca8da53166214533e3d743786894c899d065e57cc9eb81d691e
+  [claude-opus-5-5/T02-2/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-2/3] exit: 0, end: success, turns: 14
+  [claude-opus-5-5/T02-2/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-2/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-2/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-2/3] leak scan: CLEAN
+  [claude-opus-5-5/T02-2/3] tool calls: 13, tool results: 13
+  [claude-opus-5-5/T02-2/3] done
+  [claude-opus-5-5/T02-2/3] server log calls: 13
+  [claude-opus-5-5/T02-2/3] --- usage.json
+  [claude-opus-5-5/T02-2/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":12,"output_tokens":2028,"cache_creation_input_tokens":9826,"cache_read_input_tokens":43520,"num_turns":14,"wall_s":26.516}
+  [claude-opus-5-5/T02-2/3] --- trace files
+  [claude-opus-5-5/T02-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/3/audit.txt
+  [claude-opus-5-5/T02-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/3/init-event.json
+  [claude-opus-5-5/T02-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/3/score.json
+  [claude-opus-5-5/T02-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/3/tools.jsonl
+  [claude-opus-5-5/T02-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-2/3/usage.json
+  [claude-opus-5-5/T02-2/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-2/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-3/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-3/1] remote sandbox up: jc-probe-t02-3-r1-4189e6 on kamrui for T02-3 (T02) at http://127.0.0.1:49684
+  [claude-opus-5-5/T02-3/1] score: 1.0
+  [claude-opus-5-5/T02-3/1] remote sandbox down: jc-probe-t02-3-r1-4189e6 exit 0
+  [claude-opus-5-5/T02-3/1] containers left for jc-probe-t02-3-r1-4189e6: none
+  [claude-opus-5-5/T02-3/1] --- audit.txt
+  [claude-opus-5-5/T02-3/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-3/1] context check: CLEAN
+  [claude-opus-5-5/T02-3/1] account block: PRESENT
+  [claude-opus-5-5/T02-3/1] check mode: inline
+  [claude-opus-5-5/T02-3/1] model: claude-opus-5-5
+  [claude-opus-5-5/T02-3/1] max turns: 60
+  [claude-opus-5-5/T02-3/1] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-opus-5-5/T02-3/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-3/1] exit: 0, end: success, turns: 20
+  [claude-opus-5-5/T02-3/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-3/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-3/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-3/1] leak scan: CLEAN
+  [claude-opus-5-5/T02-3/1] tool calls: 19, tool results: 19
+  [claude-opus-5-5/T02-3/1] done
+  [claude-opus-5-5/T02-3/1] server log calls: 19
+  [claude-opus-5-5/T02-3/1] --- usage.json
+  [claude-opus-5-5/T02-3/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":16,"output_tokens":3830,"cache_creation_input_tokens":16402,"cache_read_input_tokens":91250,"num_turns":20,"wall_s":47.435}
+  [claude-opus-5-5/T02-3/1] --- trace files
+  [claude-opus-5-5/T02-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/1/audit.txt
+  [claude-opus-5-5/T02-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/1/init-event.json
+  [claude-opus-5-5/T02-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/1/score.json
+  [claude-opus-5-5/T02-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/1/tools.jsonl
+  [claude-opus-5-5/T02-3/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/1/usage.json
+  [claude-opus-5-5/T02-3/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-3/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-3/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-3/2] remote sandbox up: jc-probe-t02-3-r2-85bf89 on kamrui for T02-3 (T02) at http://127.0.0.1:62143
+  [claude-opus-5-5/T02-3/2] score: 1.0
+  [claude-opus-5-5/T02-3/2] remote sandbox down: jc-probe-t02-3-r2-85bf89 exit 0
+  [claude-opus-5-5/T02-3/2] containers left for jc-probe-t02-3-r2-85bf89: none
+  [claude-opus-5-5/T02-3/2] --- audit.txt
+  [claude-opus-5-5/T02-3/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-3/2] context check: CLEAN
+  [claude-opus-5-5/T02-3/2] account block: ABSENT
+  [claude-opus-5-5/T02-3/2] check mode: inline
+  [claude-opus-5-5/T02-3/2] model: claude-opus-5-5
+  [claude-opus-5-5/T02-3/2] max turns: 60
+  [claude-opus-5-5/T02-3/2] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-opus-5-5/T02-3/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-3/2] exit: 0, end: success, turns: 23
+  [claude-opus-5-5/T02-3/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-3/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-3/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-3/2] leak scan: CLEAN
+  [claude-opus-5-5/T02-3/2] tool calls: 22, tool results: 22
+  [claude-opus-5-5/T02-3/2] done
+  [claude-opus-5-5/T02-3/2] server log calls: 22
+  [claude-opus-5-5/T02-3/2] --- usage.json
+  [claude-opus-5-5/T02-3/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":20,"output_tokens":3739,"cache_creation_input_tokens":14087,"cache_read_input_tokens":106222,"num_turns":23,"wall_s":51.238}
+  [claude-opus-5-5/T02-3/2] --- trace files
+  [claude-opus-5-5/T02-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/2/audit.txt
+  [claude-opus-5-5/T02-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/2/init-event.json
+  [claude-opus-5-5/T02-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/2/score.json
+  [claude-opus-5-5/T02-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/2/tools.jsonl
+  [claude-opus-5-5/T02-3/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/2/usage.json
+  [claude-opus-5-5/T02-3/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-3/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-3/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-3/3] remote sandbox up: jc-probe-t02-3-r3-a2e446 on kamrui for T02-3 (T02) at http://127.0.0.1:58333
+  [claude-opus-5-5/T02-3/3] score: 1.0
+  [claude-opus-5-5/T02-3/3] remote sandbox down: jc-probe-t02-3-r3-a2e446 exit 0
+  [claude-opus-5-5/T02-3/3] containers left for jc-probe-t02-3-r3-a2e446: none
+  [claude-opus-5-5/T02-3/3] --- audit.txt
+  [claude-opus-5-5/T02-3/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-3/3] context check: CLEAN
+  [claude-opus-5-5/T02-3/3] account block: PRESENT
+  [claude-opus-5-5/T02-3/3] check mode: inline
+  [claude-opus-5-5/T02-3/3] model: claude-opus-5-5
+  [claude-opus-5-5/T02-3/3] max turns: 60
+  [claude-opus-5-5/T02-3/3] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-opus-5-5/T02-3/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-3/3] exit: 0, end: success, turns: 23
+  [claude-opus-5-5/T02-3/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-3/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-3/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-3/3] leak scan: CLEAN
+  [claude-opus-5-5/T02-3/3] tool calls: 22, tool results: 22
+  [claude-opus-5-5/T02-3/3] done
+  [claude-opus-5-5/T02-3/3] server log calls: 22
+  [claude-opus-5-5/T02-3/3] --- usage.json
+  [claude-opus-5-5/T02-3/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":20,"output_tokens":3876,"cache_creation_input_tokens":14579,"cache_read_input_tokens":107937,"num_turns":23,"wall_s":60.245}
+  [claude-opus-5-5/T02-3/3] --- trace files
+  [claude-opus-5-5/T02-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/3/audit.txt
+  [claude-opus-5-5/T02-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/3/init-event.json
+  [claude-opus-5-5/T02-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/3/score.json
+  [claude-opus-5-5/T02-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/3/tools.jsonl
+  [claude-opus-5-5/T02-3/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-3/3/usage.json
+  [claude-opus-5-5/T02-3/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-3/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-5/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-5/1] remote sandbox up: jc-probe-t02-5-r1-d76187 on kamrui for T02-5 (T02) at http://127.0.0.1:59930
+  [claude-opus-5-5/T02-5/1] score: 1.0
+  [claude-opus-5-5/T02-5/1] remote sandbox down: jc-probe-t02-5-r1-d76187 exit 0
+  [claude-opus-5-5/T02-5/1] containers left for jc-probe-t02-5-r1-d76187: none
+  [claude-opus-5-5/T02-5/1] --- audit.txt
+  [claude-opus-5-5/T02-5/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-5/1] context check: CLEAN
+  [claude-opus-5-5/T02-5/1] account block: ABSENT
+  [claude-opus-5-5/T02-5/1] check mode: inline
+  [claude-opus-5-5/T02-5/1] model: claude-opus-5-5
+  [claude-opus-5-5/T02-5/1] max turns: 60
+  [claude-opus-5-5/T02-5/1] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-opus-5-5/T02-5/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-5/1] exit: 0, end: success, turns: 29
+  [claude-opus-5-5/T02-5/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-5/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-5/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-5/1] leak scan: CLEAN
+  [claude-opus-5-5/T02-5/1] tool calls: 28, tool results: 28
+  [claude-opus-5-5/T02-5/1] done
+  [claude-opus-5-5/T02-5/1] server log calls: 28
+  [claude-opus-5-5/T02-5/1] --- usage.json
+  [claude-opus-5-5/T02-5/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":22,"output_tokens":5233,"cache_creation_input_tokens":18923,"cache_read_input_tokens":148560,"num_turns":29,"wall_s":61.69}
+  [claude-opus-5-5/T02-5/1] --- trace files
+  [claude-opus-5-5/T02-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/1/audit.txt
+  [claude-opus-5-5/T02-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/1/init-event.json
+  [claude-opus-5-5/T02-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/1/score.json
+  [claude-opus-5-5/T02-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/1/tools.jsonl
+  [claude-opus-5-5/T02-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/1/usage.json
+  [claude-opus-5-5/T02-5/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-5/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-5/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-5/2] remote sandbox up: jc-probe-t02-5-r2-c26013 on kamrui for T02-5 (T02) at http://127.0.0.1:49342
+  [claude-opus-5-5/T02-5/2] score: 1.0
+  [claude-opus-5-5/T02-5/2] remote sandbox down: jc-probe-t02-5-r2-c26013 exit 0
+  [claude-opus-5-5/T02-5/2] containers left for jc-probe-t02-5-r2-c26013: none
+  [claude-opus-5-5/T02-5/2] --- audit.txt
+  [claude-opus-5-5/T02-5/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-5/2] context check: CLEAN
+  [claude-opus-5-5/T02-5/2] account block: ABSENT
+  [claude-opus-5-5/T02-5/2] check mode: inline
+  [claude-opus-5-5/T02-5/2] model: claude-opus-5-5
+  [claude-opus-5-5/T02-5/2] max turns: 60
+  [claude-opus-5-5/T02-5/2] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-opus-5-5/T02-5/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-5/2] exit: 0, end: success, turns: 28
+  [claude-opus-5-5/T02-5/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-5/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-5/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-5/2] leak scan: CLEAN
+  [claude-opus-5-5/T02-5/2] tool calls: 27, tool results: 27
+  [claude-opus-5-5/T02-5/2] done
+  [claude-opus-5-5/T02-5/2] server log calls: 27
+  [claude-opus-5-5/T02-5/2] --- usage.json
+  [claude-opus-5-5/T02-5/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":20,"output_tokens":5075,"cache_creation_input_tokens":19568,"cache_read_input_tokens":133105,"num_turns":28,"wall_s":57.513}
+  [claude-opus-5-5/T02-5/2] --- trace files
+  [claude-opus-5-5/T02-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/2/audit.txt
+  [claude-opus-5-5/T02-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/2/init-event.json
+  [claude-opus-5-5/T02-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/2/score.json
+  [claude-opus-5-5/T02-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/2/tools.jsonl
+  [claude-opus-5-5/T02-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/2/usage.json
+  [claude-opus-5-5/T02-5/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-5/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T02-5/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T02-5/3] remote sandbox up: jc-probe-t02-5-r3-2d55ac on kamrui for T02-5 (T02) at http://127.0.0.1:54470
+  [claude-opus-5-5/T02-5/3] score: 1.0
+  [claude-opus-5-5/T02-5/3] remote sandbox down: jc-probe-t02-5-r3-2d55ac exit 0
+  [claude-opus-5-5/T02-5/3] containers left for jc-probe-t02-5-r3-2d55ac: none
+  [claude-opus-5-5/T02-5/3] --- audit.txt
+  [claude-opus-5-5/T02-5/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T02-5/3] context check: CLEAN
+  [claude-opus-5-5/T02-5/3] account block: ABSENT
+  [claude-opus-5-5/T02-5/3] check mode: inline
+  [claude-opus-5-5/T02-5/3] model: claude-opus-5-5
+  [claude-opus-5-5/T02-5/3] max turns: 60
+  [claude-opus-5-5/T02-5/3] prompt sha256: b572478cd70a8066c5face3e3332a3a1eae676b50677ab8aafa4299bade79b66
+  [claude-opus-5-5/T02-5/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T02-5/3] exit: 0, end: success, turns: 29
+  [claude-opus-5-5/T02-5/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T02-5/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T02-5/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T02-5/3] leak scan: CLEAN
+  [claude-opus-5-5/T02-5/3] tool calls: 28, tool results: 28
+  [claude-opus-5-5/T02-5/3] done
+  [claude-opus-5-5/T02-5/3] server log calls: 28
+  [claude-opus-5-5/T02-5/3] --- usage.json
+  [claude-opus-5-5/T02-5/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":20,"output_tokens":4989,"cache_creation_input_tokens":17077,"cache_read_input_tokens":116609,"num_turns":29,"wall_s":56.976}
+  [claude-opus-5-5/T02-5/3] --- trace files
+  [claude-opus-5-5/T02-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/3/audit.txt
+  [claude-opus-5-5/T02-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/3/init-event.json
+  [claude-opus-5-5/T02-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/3/score.json
+  [claude-opus-5-5/T02-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/3/tools.jsonl
+  [claude-opus-5-5/T02-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T02-5/3/usage.json
+  [claude-opus-5-5/T02-5/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T02-5/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-1/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-1/1] remote sandbox up: jc-probe-t05-1-r1-1fc129 on kamrui for T05-1 (T05) at http://127.0.0.1:51669
+  [claude-opus-5-5/T05-1/1] score: 1.0
+  [claude-opus-5-5/T05-1/1] remote sandbox down: jc-probe-t05-1-r1-1fc129 exit 0
+  [claude-opus-5-5/T05-1/1] containers left for jc-probe-t05-1-r1-1fc129: none
+  [claude-opus-5-5/T05-1/1] --- audit.txt
+  [claude-opus-5-5/T05-1/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-1/1] context check: CLEAN
+  [claude-opus-5-5/T05-1/1] account block: ABSENT
+  [claude-opus-5-5/T05-1/1] check mode: inline
+  [claude-opus-5-5/T05-1/1] model: claude-opus-5-5
+  [claude-opus-5-5/T05-1/1] max turns: 60
+  [claude-opus-5-5/T05-1/1] prompt sha256: 9f5d86610c09f4fce15a215741e1e2d0f5e7e006195af1470b5b8be1d74714f5
+  [claude-opus-5-5/T05-1/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-1/1] exit: 0, end: success, turns: 17
+  [claude-opus-5-5/T05-1/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-1/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-1/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-1/1] leak scan: CLEAN
+  [claude-opus-5-5/T05-1/1] tool calls: 16, tool results: 16
+  [claude-opus-5-5/T05-1/1] done
+  [claude-opus-5-5/T05-1/1] server log calls: 16
+  [claude-opus-5-5/T05-1/1] --- usage.json
+  [claude-opus-5-5/T05-1/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":18,"output_tokens":2941,"cache_creation_input_tokens":12944,"cache_read_input_tokens":81256,"num_turns":17,"wall_s":38.815}
+  [claude-opus-5-5/T05-1/1] --- trace files
+  [claude-opus-5-5/T05-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/1/audit.txt
+  [claude-opus-5-5/T05-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/1/init-event.json
+  [claude-opus-5-5/T05-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/1/score.json
+  [claude-opus-5-5/T05-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/1/tools.jsonl
+  [claude-opus-5-5/T05-1/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/1/usage.json
+  [claude-opus-5-5/T05-1/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-1/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-1/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-1/2] remote sandbox up: jc-probe-t05-1-r2-c1099c on kamrui for T05-1 (T05) at http://127.0.0.1:59466
+  [claude-opus-5-5/T05-1/2] score: 1.0
+  [claude-opus-5-5/T05-1/2] remote sandbox down: jc-probe-t05-1-r2-c1099c exit 0
+  [claude-opus-5-5/T05-1/2] containers left for jc-probe-t05-1-r2-c1099c: none
+  [claude-opus-5-5/T05-1/2] --- audit.txt
+  [claude-opus-5-5/T05-1/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-1/2] context check: CLEAN
+  [claude-opus-5-5/T05-1/2] account block: PRESENT
+  [claude-opus-5-5/T05-1/2] check mode: inline
+  [claude-opus-5-5/T05-1/2] model: claude-opus-5-5
+  [claude-opus-5-5/T05-1/2] max turns: 60
+  [claude-opus-5-5/T05-1/2] prompt sha256: 9f5d86610c09f4fce15a215741e1e2d0f5e7e006195af1470b5b8be1d74714f5
+  [claude-opus-5-5/T05-1/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-1/2] exit: 0, end: success, turns: 15
+  [claude-opus-5-5/T05-1/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-1/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-1/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-1/2] leak scan: CLEAN
+  [claude-opus-5-5/T05-1/2] tool calls: 14, tool results: 14
+  [claude-opus-5-5/T05-1/2] done
+  [claude-opus-5-5/T05-1/2] server log calls: 14
+  [claude-opus-5-5/T05-1/2] --- usage.json
+  [claude-opus-5-5/T05-1/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":14,"output_tokens":2912,"cache_creation_input_tokens":11850,"cache_read_input_tokens":55764,"num_turns":15,"wall_s":44.719}
+  [claude-opus-5-5/T05-1/2] --- trace files
+  [claude-opus-5-5/T05-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/2/audit.txt
+  [claude-opus-5-5/T05-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/2/init-event.json
+  [claude-opus-5-5/T05-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/2/score.json
+  [claude-opus-5-5/T05-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/2/tools.jsonl
+  [claude-opus-5-5/T05-1/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/2/usage.json
+  [claude-opus-5-5/T05-1/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-1/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-1/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-1/3] remote sandbox up: jc-probe-t05-1-r3-4958ef on kamrui for T05-1 (T05) at http://127.0.0.1:51893
+  [claude-opus-5-5/T05-1/3] score: 1.0
+  [claude-opus-5-5/T05-1/3] remote sandbox down: jc-probe-t05-1-r3-4958ef exit 0
+  [claude-opus-5-5/T05-1/3] containers left for jc-probe-t05-1-r3-4958ef: none
+  [claude-opus-5-5/T05-1/3] --- audit.txt
+  [claude-opus-5-5/T05-1/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-1/3] context check: CLEAN
+  [claude-opus-5-5/T05-1/3] account block: ABSENT
+  [claude-opus-5-5/T05-1/3] check mode: inline
+  [claude-opus-5-5/T05-1/3] model: claude-opus-5-5
+  [claude-opus-5-5/T05-1/3] max turns: 60
+  [claude-opus-5-5/T05-1/3] prompt sha256: 9f5d86610c09f4fce15a215741e1e2d0f5e7e006195af1470b5b8be1d74714f5
+  [claude-opus-5-5/T05-1/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-1/3] exit: 0, end: success, turns: 18
+  [claude-opus-5-5/T05-1/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-1/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-1/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-1/3] leak scan: CLEAN
+  [claude-opus-5-5/T05-1/3] tool calls: 17, tool results: 17
+  [claude-opus-5-5/T05-1/3] done
+  [claude-opus-5-5/T05-1/3] server log calls: 17
+  [claude-opus-5-5/T05-1/3] --- usage.json
+  [claude-opus-5-5/T05-1/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":20,"output_tokens":3015,"cache_creation_input_tokens":12004,"cache_read_input_tokens":92747,"num_turns":18,"wall_s":40.304}
+  [claude-opus-5-5/T05-1/3] --- trace files
+  [claude-opus-5-5/T05-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/3/audit.txt
+  [claude-opus-5-5/T05-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/3/init-event.json
+  [claude-opus-5-5/T05-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/3/score.json
+  [claude-opus-5-5/T05-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/3/tools.jsonl
+  [claude-opus-5-5/T05-1/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-1/3/usage.json
+  [claude-opus-5-5/T05-1/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-1/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-2/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-2/1] remote sandbox up: jc-probe-t05-2-r1-483b74 on kamrui for T05-2 (T05) at http://127.0.0.1:50921
+  [claude-opus-5-5/T05-2/1] score: 1.0
+  [claude-opus-5-5/T05-2/1] remote sandbox down: jc-probe-t05-2-r1-483b74 exit 0
+  [claude-opus-5-5/T05-2/1] containers left for jc-probe-t05-2-r1-483b74: none
+  [claude-opus-5-5/T05-2/1] --- audit.txt
+  [claude-opus-5-5/T05-2/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-2/1] context check: CLEAN
+  [claude-opus-5-5/T05-2/1] account block: PRESENT
+  [claude-opus-5-5/T05-2/1] check mode: inline
+  [claude-opus-5-5/T05-2/1] model: claude-opus-5-5
+  [claude-opus-5-5/T05-2/1] max turns: 60
+  [claude-opus-5-5/T05-2/1] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-opus-5-5/T05-2/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-2/1] exit: 0, end: success, turns: 33
+  [claude-opus-5-5/T05-2/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-2/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-2/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-2/1] leak scan: CLEAN
+  [claude-opus-5-5/T05-2/1] tool calls: 32, tool results: 32
+  [claude-opus-5-5/T05-2/1] done
+  [claude-opus-5-5/T05-2/1] server log calls: 32
+  [claude-opus-5-5/T05-2/1] --- usage.json
+  [claude-opus-5-5/T05-2/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":32,"output_tokens":5250,"cache_creation_input_tokens":20758,"cache_read_input_tokens":250841,"num_turns":33,"wall_s":72.752}
+  [claude-opus-5-5/T05-2/1] --- trace files
+  [claude-opus-5-5/T05-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/1/audit.txt
+  [claude-opus-5-5/T05-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/1/init-event.json
+  [claude-opus-5-5/T05-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/1/score.json
+  [claude-opus-5-5/T05-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/1/tools.jsonl
+  [claude-opus-5-5/T05-2/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/1/usage.json
+  [claude-opus-5-5/T05-2/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-2/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-2/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-2/2] remote sandbox up: jc-probe-t05-2-r2-4b4834 on kamrui for T05-2 (T05) at http://127.0.0.1:50414
+  [claude-opus-5-5/T05-2/2] score: 1.0
+  [claude-opus-5-5/T05-2/2] remote sandbox down: jc-probe-t05-2-r2-4b4834 exit 0
+  [claude-opus-5-5/T05-2/2] containers left for jc-probe-t05-2-r2-4b4834: none
+  [claude-opus-5-5/T05-2/2] --- audit.txt
+  [claude-opus-5-5/T05-2/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-2/2] context check: CLEAN
+  [claude-opus-5-5/T05-2/2] account block: ABSENT
+  [claude-opus-5-5/T05-2/2] check mode: inline
+  [claude-opus-5-5/T05-2/2] model: claude-opus-5-5
+  [claude-opus-5-5/T05-2/2] max turns: 60
+  [claude-opus-5-5/T05-2/2] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-opus-5-5/T05-2/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-2/2] exit: 0, end: success, turns: 34
+  [claude-opus-5-5/T05-2/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-2/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-2/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-2/2] leak scan: CLEAN
+  [claude-opus-5-5/T05-2/2] tool calls: 33, tool results: 33
+  [claude-opus-5-5/T05-2/2] done
+  [claude-opus-5-5/T05-2/2] server log calls: 33
+  [claude-opus-5-5/T05-2/2] --- usage.json
+  [claude-opus-5-5/T05-2/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":48,"output_tokens":5576,"cache_creation_input_tokens":21553,"cache_read_input_tokens":409185,"num_turns":34,"wall_s":88.066}
+  [claude-opus-5-5/T05-2/2] --- trace files
+  [claude-opus-5-5/T05-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/2/audit.txt
+  [claude-opus-5-5/T05-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/2/init-event.json
+  [claude-opus-5-5/T05-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/2/score.json
+  [claude-opus-5-5/T05-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/2/tools.jsonl
+  [claude-opus-5-5/T05-2/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/2/usage.json
+  [claude-opus-5-5/T05-2/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-2/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-2/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-2/3] remote sandbox up: jc-probe-t05-2-r3-e145e1 on kamrui for T05-2 (T05) at http://127.0.0.1:51427
+  [claude-opus-5-5/T05-2/3] score: 1.0
+  [claude-opus-5-5/T05-2/3] remote sandbox down: jc-probe-t05-2-r3-e145e1 exit 0
+  [claude-opus-5-5/T05-2/3] containers left for jc-probe-t05-2-r3-e145e1: none
+  [claude-opus-5-5/T05-2/3] --- audit.txt
+  [claude-opus-5-5/T05-2/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-2/3] context check: CLEAN
+  [claude-opus-5-5/T05-2/3] account block: ABSENT
+  [claude-opus-5-5/T05-2/3] check mode: inline
+  [claude-opus-5-5/T05-2/3] model: claude-opus-5-5
+  [claude-opus-5-5/T05-2/3] max turns: 60
+  [claude-opus-5-5/T05-2/3] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-opus-5-5/T05-2/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-2/3] exit: 0, end: success, turns: 32
+  [claude-opus-5-5/T05-2/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-2/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-2/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-2/3] leak scan: CLEAN
+  [claude-opus-5-5/T05-2/3] tool calls: 31, tool results: 31
+  [claude-opus-5-5/T05-2/3] done
+  [claude-opus-5-5/T05-2/3] server log calls: 31
+  [claude-opus-5-5/T05-2/3] --- usage.json
+  [claude-opus-5-5/T05-2/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":32,"output_tokens":5696,"cache_creation_input_tokens":20994,"cache_read_input_tokens":242132,"num_turns":32,"wall_s":70.952}
+  [claude-opus-5-5/T05-2/3] --- trace files
+  [claude-opus-5-5/T05-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/3/audit.txt
+  [claude-opus-5-5/T05-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/3/init-event.json
+  [claude-opus-5-5/T05-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/3/score.json
+  [claude-opus-5-5/T05-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/3/tools.jsonl
+  [claude-opus-5-5/T05-2/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-2/3/usage.json
+  [claude-opus-5-5/T05-2/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-2/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-5/1 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-5/1] remote sandbox up: jc-probe-t05-5-r1-66c284 on kamrui for T05-5 (T05) at http://127.0.0.1:59213
+  [claude-opus-5-5/T05-5/1] score: 1.0
+  [claude-opus-5-5/T05-5/1] remote sandbox down: jc-probe-t05-5-r1-66c284 exit 0
+  [claude-opus-5-5/T05-5/1] containers left for jc-probe-t05-5-r1-66c284: none
+  [claude-opus-5-5/T05-5/1] --- audit.txt
+  [claude-opus-5-5/T05-5/1] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-5/1] context check: CLEAN
+  [claude-opus-5-5/T05-5/1] account block: PRESENT
+  [claude-opus-5-5/T05-5/1] check mode: inline
+  [claude-opus-5-5/T05-5/1] model: claude-opus-5-5
+  [claude-opus-5-5/T05-5/1] max turns: 60
+  [claude-opus-5-5/T05-5/1] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-opus-5-5/T05-5/1] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-5/1] exit: 0, end: success, turns: 50
+  [claude-opus-5-5/T05-5/1] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-5/1] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-5/1] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-5/1] leak scan: CLEAN
+  [claude-opus-5-5/T05-5/1] tool calls: 49, tool results: 49
+  [claude-opus-5-5/T05-5/1] done
+  [claude-opus-5-5/T05-5/1] server log calls: 49
+  [claude-opus-5-5/T05-5/1] --- usage.json
+  [claude-opus-5-5/T05-5/1] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":80,"output_tokens":8133,"cache_creation_input_tokens":27132,"cache_read_input_tokens":872027,"num_turns":50,"wall_s":147.276}
+  [claude-opus-5-5/T05-5/1] --- trace files
+  [claude-opus-5-5/T05-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/1/audit.txt
+  [claude-opus-5-5/T05-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/1/init-event.json
+  [claude-opus-5-5/T05-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/1/score.json
+  [claude-opus-5-5/T05-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/1/tools.jsonl
+  [claude-opus-5-5/T05-5/1] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/1/usage.json
+  [claude-opus-5-5/T05-5/1] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-5/1: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-5/2 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-5/2] remote sandbox up: jc-probe-t05-5-r2-a4e235 on kamrui for T05-5 (T05) at http://127.0.0.1:57922
+  [claude-opus-5-5/T05-5/2] score: 1.0
+  [claude-opus-5-5/T05-5/2] remote sandbox down: jc-probe-t05-5-r2-a4e235 exit 0
+  [claude-opus-5-5/T05-5/2] containers left for jc-probe-t05-5-r2-a4e235: none
+  [claude-opus-5-5/T05-5/2] --- audit.txt
+  [claude-opus-5-5/T05-5/2] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-5/2] context check: CLEAN
+  [claude-opus-5-5/T05-5/2] account block: PRESENT
+  [claude-opus-5-5/T05-5/2] check mode: inline
+  [claude-opus-5-5/T05-5/2] model: claude-opus-5-5
+  [claude-opus-5-5/T05-5/2] max turns: 60
+  [claude-opus-5-5/T05-5/2] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-opus-5-5/T05-5/2] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-5/2] exit: 0, end: success, turns: 49
+  [claude-opus-5-5/T05-5/2] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-5/2] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-5/2] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-5/2] leak scan: CLEAN
+  [claude-opus-5-5/T05-5/2] tool calls: 48, tool results: 48
+  [claude-opus-5-5/T05-5/2] done
+  [claude-opus-5-5/T05-5/2] server log calls: 48
+  [claude-opus-5-5/T05-5/2] --- usage.json
+  [claude-opus-5-5/T05-5/2] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":48,"output_tokens":7946,"cache_creation_input_tokens":27293,"cache_read_input_tokens":478854,"num_turns":49,"wall_s":105.035}
+  [claude-opus-5-5/T05-5/2] --- trace files
+  [claude-opus-5-5/T05-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/2/audit.txt
+  [claude-opus-5-5/T05-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/2/init-event.json
+  [claude-opus-5-5/T05-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/2/score.json
+  [claude-opus-5-5/T05-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/2/tools.jsonl
+  [claude-opus-5-5/T05-5/2] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/2/usage.json
+  [claude-opus-5-5/T05-5/2] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-5/2: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+start claude-opus-5-5/T05-5/3 (claude), attempt 1 of 3
+  [claude-opus-5-5/T05-5/3] remote sandbox up: jc-probe-t05-5-r3-118758 on kamrui for T05-5 (T05) at http://127.0.0.1:60870
+  [claude-opus-5-5/T05-5/3] score: 1.0
+  [claude-opus-5-5/T05-5/3] remote sandbox down: jc-probe-t05-5-r3-118758 exit 0
+  [claude-opus-5-5/T05-5/3] containers left for jc-probe-t05-5-r3-118758: none
+  [claude-opus-5-5/T05-5/3] --- audit.txt
+  [claude-opus-5-5/T05-5/3] # judge-c-generated trace of one Judge-C rollout
+  [claude-opus-5-5/T05-5/3] context check: CLEAN
+  [claude-opus-5-5/T05-5/3] account block: ABSENT
+  [claude-opus-5-5/T05-5/3] check mode: inline
+  [claude-opus-5-5/T05-5/3] model: claude-opus-5-5
+  [claude-opus-5-5/T05-5/3] max turns: 60
+  [claude-opus-5-5/T05-5/3] prompt sha256: ed64c58778ff06e63832887ebe275461dc580e6cbcbd9c32681554b7fd3fe56b
+  [claude-opus-5-5/T05-5/3] raw transcript: kept outside the out dir
+  [claude-opus-5-5/T05-5/3] exit: 0, end: success, turns: 48
+  [claude-opus-5-5/T05-5/3] init tools: mcp__judgec__api_get,mcp__judgec__api_post,mcp__judgec__read_file,mcp__judgec__sql_query,mcp__judgec__write_file
+  [claude-opus-5-5/T05-5/3] mcp servers: judgec=connected
+  [claude-opus-5-5/T05-5/3] tools check: ONLY_SERVER
+  [claude-opus-5-5/T05-5/3] leak scan: CLEAN
+  [claude-opus-5-5/T05-5/3] tool calls: 47, tool results: 47
+  [claude-opus-5-5/T05-5/3] done
+  [claude-opus-5-5/T05-5/3] server log calls: 47
+  [claude-opus-5-5/T05-5/3] --- usage.json
+  [claude-opus-5-5/T05-5/3] {"_marker":"judge-c-generated trace of one Judge-C rollout","input_tokens":64,"output_tokens":7992,"cache_creation_input_tokens":26616,"cache_read_input_tokens":651998,"num_turns":48,"wall_s":116.19}
+  [claude-opus-5-5/T05-5/3] --- trace files
+  [claude-opus-5-5/T05-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/3/audit.txt
+  [claude-opus-5-5/T05-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/3/init-event.json
+  [claude-opus-5-5/T05-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/3/score.json
+  [claude-opus-5-5/T05-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/3/tools.jsonl
+  [claude-opus-5-5/T05-5/3] evals/runs/difficulty-probe/claude-opus-5-5/T05-5/3/usage.json
+  [claude-opus-5-5/T05-5/3] raw transcript: kept in RAW_DIR outside the repo
+done claude-opus-5-5/T05-5/3: score 1.0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+leftover containers: label judge-c-unit=probe: 0, name prefix vf-: 0
+rollouts run: 54, attempts run: 55, rate-limited tries: 0, skipped: 0, failed: 0, done: 54/54
+scores claude-haiku-5-5 (claude harness): T01-1/1=1.0 T01-1/2=1.0 T01-1/3=1.0 T01-3/1=1.0 T01-3/2=1.0 T01-3/3=1.0 T01-4/1=1.0 T01-4/2=1.0 T01-4/3=0.0 T02-2/1=1.0 T02-2/2=1.0 T02-2/3=1.0 T02-3/1=1.0 T02-3/2=1.0 T02-3/3=1.0 T02-5/1=1.0 T02-5/2=0.5 T02-5/3=1.0 T05-1/1=1.0 T05-1/2=1.0 T05-1/3=1.0 T05-2/1=1.0 T05-2/2=1.0 T05-2/3=1.0 T05-5/1=1.0 T05-5/2=1.0 T05-5/3=1.0
+scores claude-opus-5-5 (claude harness): T01-1/1=1.0 T01-1/2=1.0 T01-1/3=1.0 T01-3/1=1.0 T01-3/2=1.0 T01-3/3=1.0 T01-4/1=1.0 T01-4/2=1.0 T01-4/3=1.0 T02-2/1=1.0 T02-2/2=1.0 T02-2/3=1.0 T02-3/1=1.0 T02-3/2=1.0 T02-3/3=1.0 T02-5/1=1.0 T02-5/2=1.0 T02-5/3=1.0 T05-1/1=1.0 T05-1/2=1.0 T05-1/3=1.0 T05-2/1=1.0 T05-2/2=1.0 T05-2/3=1.0 T05-5/1=1.0 T05-5/2=1.0 T05-5/3=1.0
+costs: wrote 6 rows to evals/runs/difficulty-probe/costs.csv

@@ -1,0 +1,36 @@
+{"_marker":"judge-c-generated trace of one Judge-C rollout","server_log":"/tmp/judge-c-mcp-calls.jsonl","calls":35}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 23}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 125}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 25}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 1}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 295}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 43}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 212}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 45}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 70}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 470}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 309}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 408}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 8}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 2}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 10}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 8}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 11}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 9}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 9}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 9}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 12}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 11}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 8}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 11}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 0}

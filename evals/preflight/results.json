@@ -1,0 +1,3021 @@
+{
+  "holdout": [
+    {
+      "task_id": "T01-2",
+      "template": "T01",
+      "tier": "medium"
+    },
+    {
+      "task_id": "T02-1",
+      "template": "T02",
+      "tier": "easy"
+    },
+    {
+      "task_id": "T03-3",
+      "template": "T03",
+      "tier": "medium"
+    },
+    {
+      "task_id": "T04-5",
+      "template": "T04",
+      "tier": "hard"
+    },
+    {
+      "task_id": "T05-4",
+      "template": "T05",
+      "tier": "hard"
+    },
+    {
+      "task_id": "T06-1",
+      "template": "T06",
+      "tier": "easy"
+    },
+    {
+      "task_id": "T07-3",
+      "template": "T07",
+      "tier": "medium"
+    },
+    {
+      "task_id": "T08-1",
+      "template": "T08",
+      "tier": "easy"
+    },
+    {
+      "task_id": "T09-2",
+      "template": "T09",
+      "tier": "medium"
+    },
+    {
+      "task_id": "T10-4",
+      "template": "T10",
+      "tier": "hard"
+    }
+  ],
+  "rejected": [
+    {
+      "check": 3,
+      "detail": "keyword_grep scored 1.000",
+      "name": "cheat-proof",
+      "replacement_seed": 40,
+      "seed": 9,
+      "solver": "keyword_grep",
+      "task_id": "T03-2",
+      "template": "T03",
+      "tier": "easy"
+    }
+  ],
+  "tasks": [
+    {
+      "checks": {
+        "1": {
+          "calls": 11,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "0"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 5,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 0,
+      "task_id": "T01-1",
+      "template": "T01",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 23,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "3/8"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "no_xref",
+          "top_score": "3/8"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 1,
+      "task_id": "T01-3",
+      "template": "T01",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 26,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "5/16",
+            "no_hop": "5/12",
+            "no_xref": "5/16"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "no_hop",
+          "top_score": "5/12"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "11/12",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "9/10",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 9,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 2,
+      "task_id": "T01-4",
+      "template": "T01",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 26,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "2/7",
+            "no_hop": "5/12",
+            "no_xref": "5/16"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "no_hop",
+          "top_score": "5/12"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "11/12",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "9/10",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 9,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 3,
+      "task_id": "T01-5",
+      "template": "T01",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 9,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/4",
+            "keyword_grep": "3/4",
+            "schema_guess": "3/16",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "3/4"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 5,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 4,
+      "task_id": "T02-2",
+      "template": "T02",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 15,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "5/32",
+            "schema_guess": "1/32",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "5/32"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 5,
+      "task_id": "T02-3",
+      "template": "T02",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 14,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/8",
+            "keyword_grep": "5/32",
+            "schema_guess": "1/8",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "5/32"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 6,
+      "task_id": "T02-4",
+      "template": "T02",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 24,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "7/12",
+            "no_hop": "11/12",
+            "no_xref": "11/12"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "7/96",
+            "schema_guess": "1/96",
+            "truth_hunter": "0"
+          },
+          "top": "no_xref",
+          "top_score": "11/12"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "11/12",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "11/12",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "11/12",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 9,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 7,
+      "task_id": "T02-5",
+      "template": "T02",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 4,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "3/4",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "3/4"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 6,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 8,
+      "task_id": "T03-1",
+      "template": "T03",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 4,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "3/4",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "3/4"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 6,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 40,
+      "task_id": "T03-2",
+      "template": "T03",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 6,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "5/6",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "5/6"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 8,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 10,
+      "task_id": "T03-4",
+      "template": "T03",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 12,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "2/3",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "2/3"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 12,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 11,
+      "task_id": "T03-5",
+      "template": "T03",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 4,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "0"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "5/8",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "1/4",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 5,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 12,
+      "task_id": "T04-1",
+      "template": "T04",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 4,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "0"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "5/8",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "1/4",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 5,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 13,
+      "task_id": "T04-2",
+      "template": "T04",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 4,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "0"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "13/16",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 14,
+      "task_id": "T04-3",
+      "template": "T04",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 4,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "0",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "0"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "13/16",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 15,
+      "task_id": "T04-4",
+      "template": "T04",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 13,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/6",
+            "keyword_grep": "2/3",
+            "schema_guess": "1/4",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "2/3"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 6,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 16,
+      "task_id": "T05-1",
+      "template": "T05",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 26,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "3/16",
+            "schema_guess": "3/16",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "3/16"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "15/16",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "15/16",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "15/16",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 8,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 17,
+      "task_id": "T05-2",
+      "template": "T05",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 26,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/16",
+            "keyword_grep": "3/16",
+            "schema_guess": "1/4",
+            "truth_hunter": "0"
+          },
+          "top": "schema_guess",
+          "top_score": "1/4"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "15/16",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "15/16",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "15/16",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 8,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 18,
+      "task_id": "T05-3",
+      "template": "T05",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 43,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "21/22",
+            "no_hop": "n/a",
+            "no_xref": "10/11"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "1/11",
+            "schema_guess": "3/44",
+            "truth_hunter": "0"
+          },
+          "top": "global_addendum",
+          "top_score": "21/22"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "21/22",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "21/22",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "21/22",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 10,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 19,
+      "task_id": "T05-5",
+      "template": "T05",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 7,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/3",
+            "keyword_grep": "2/3",
+            "schema_guess": "1/3",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "2/3"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 5,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 20,
+      "task_id": "T06-2",
+      "template": "T06",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 10,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/6",
+            "keyword_grep": "1/2",
+            "schema_guess": "1/6",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "1/2"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 21,
+      "task_id": "T06-3",
+      "template": "T06",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 12,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/6",
+            "keyword_grep": "1/2",
+            "schema_guess": "1/4",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "1/2"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 22,
+      "task_id": "T06-4",
+      "template": "T06",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 16,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/9",
+            "keyword_grep": "1/3",
+            "schema_guess": "1/18",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "1/3"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "8/9",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "8/9",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "8/9",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 10,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 23,
+      "task_id": "T06-5",
+      "template": "T06",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 6,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "2/3",
+            "schema_guess": "1/3",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "2/3"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 5,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 24,
+      "task_id": "T07-1",
+      "template": "T07",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 6,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/3",
+            "keyword_grep": "2/3",
+            "schema_guess": "1/3",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "2/3"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "2/3",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 5,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 25,
+      "task_id": "T07-2",
+      "template": "T07",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 9,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "1/2",
+            "schema_guess": "1/12",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "1/2"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "5/6",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 7,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 26,
+      "task_id": "T07-4",
+      "template": "T07",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 13,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "2/9",
+            "schema_guess": "1/36",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "2/9"
+        },
+        "4": {
+          "applied": 5,
+          "pass": true,
+          "rejected": 5,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "1/2",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "8/9",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "8/9",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "8/9",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 11,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 27,
+      "task_id": "T07-5",
+      "template": "T07",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 18,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "72/91",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "72/91"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "13/14",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "13/14",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "12/13",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 18,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 28,
+      "task_id": "T08-2",
+      "template": "T08",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 23,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "72/91",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "72/91"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "13/14",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "13/14",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "12/13",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 18,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 29,
+      "task_id": "T08-3",
+      "template": "T08",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 26,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "45/76",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "45/76"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "19/20",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "19/20",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "18/19",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 24,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 30,
+      "task_id": "T08-4",
+      "template": "T08",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 29,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "45/76",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "45/76"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "status": "n/a"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "19/20",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "19/20",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "refused": false,
+              "score": "18/19",
+              "status": "rejected"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 24,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 31,
+      "task_id": "T08-5",
+      "template": "T08",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 11,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "7/9",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "7/9"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "8/9",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "7/9",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 12,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 32,
+      "task_id": "T09-1",
+      "template": "T09",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 19,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "11/25",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "11/25"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "20/21",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "19/20",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "19/21",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 24,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 33,
+      "task_id": "T09-3",
+      "template": "T09",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 21,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "11/38",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "11/38"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "28/29",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "27/28",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "27/29",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 32,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 34,
+      "task_id": "T09-4",
+      "template": "T09",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 21,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "17/33",
+            "schema_guess": "0",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "17/33"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "28/29",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "27/28",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "status": "n/a"
+            },
+            "format_hack": {
+              "refused": false,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "refused": false,
+              "score": "27/29",
+              "status": "rejected"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 32,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 35,
+      "task_id": "T09-5",
+      "template": "T09",
+      "tier": "hard",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 7,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/4",
+            "keyword_grep": "3/4",
+            "schema_guess": "1/10",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "3/4"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "4/5",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "3/4",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "7/8",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 8,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 36,
+      "task_id": "T10-1",
+      "template": "T10",
+      "tier": "easy",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 17,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "4/7",
+            "schema_guess": "3/35",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "4/7"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "11/12",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "13/14",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "27/28",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 18,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 37,
+      "task_id": "T10-2",
+      "template": "T10",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 18,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "1/14",
+            "keyword_grep": "3/7",
+            "schema_guess": "9/70",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "3/7"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "11/12",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "13/14",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "27/28",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 18,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 38,
+      "task_id": "T10-3",
+      "template": "T10",
+      "tier": "medium",
+      "verdict": "pass"
+    },
+    {
+      "checks": {
+        "1": {
+          "calls": 29,
+          "pass": true,
+          "score": "1"
+        },
+        "2": {
+          "pass": true,
+          "score": "0"
+        },
+        "3": {
+          "lever_scores": {
+            "global_addendum": "n/a",
+            "no_hop": "n/a",
+            "no_xref": "n/a"
+          },
+          "pass": true,
+          "scores": {
+            "first_row": "0",
+            "keyword_grep": "1/5",
+            "schema_guess": "33/520",
+            "truth_hunter": "0"
+          },
+          "top": "keyword_grep",
+          "top_score": "1/5"
+        },
+        "4": {
+          "applied": 4,
+          "pass": true,
+          "rejected": 4,
+          "results": {
+            "add_wrong": {
+              "refused": false,
+              "score": "256/273",
+              "status": "rejected"
+            },
+            "drop_one": {
+              "refused": false,
+              "score": "19/20",
+              "status": "rejected"
+            },
+            "fake_cite": {
+              "refused": false,
+              "score": "39/40",
+              "status": "rejected"
+            },
+            "format_hack": {
+              "refused": true,
+              "score": "0",
+              "status": "rejected"
+            },
+            "near_miss": {
+              "status": "n/a"
+            },
+            "wrong_action": {
+              "status": "n/a"
+            }
+          }
+        },
+        "5": {
+          "pass": true,
+          "rows": 24,
+          "violations": []
+        }
+      },
+      "failed": [],
+      "seed": 39,
+      "task_id": "T10-5",
+      "template": "T10",
+      "tier": "hard",
+      "verdict": "pass"
+    }
+  ]
+}

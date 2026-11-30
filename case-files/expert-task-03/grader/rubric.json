@@ -1,0 +1,192 @@
+{
+  "task": "CF03 rev 1, Amarillo door hardware submittal",
+  "total_points": 24,
+  "rows": [
+    {
+      "id": "R1",
+      "weight": 2,
+      "key": "fa_b28_4_hold_open_devices",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 0,
+      "source": "FA-B28-4, copy with revision 1 dated 2/11/2021: no MH drawn",
+      "nearest_wrong": 6,
+      "nearest_wrong_reason": "earlier copy with an empty revision schedule",
+      "submitted": 6
+    },
+    {
+      "id": "R2",
+      "weight": 2,
+      "key": "fa_b28_1_existing_hold_open_devices",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 8,
+      "source": "FA-B28-1 symbols, FA-001 legend: gray MH, two at each of four pairs",
+      "nearest_wrong": 10,
+      "nearest_wrong_reason": "the two black MH at corridor CG-19 counted",
+      "submitted": 10
+    },
+    {
+      "id": "R3",
+      "weight": 2,
+      "key": "fa_b33_1_new_hold_open_devices",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 2,
+      "source": "FA-B33-1 symbols, FA-001 legend: two black MH",
+      "nearest_wrong": 0,
+      "nearest_wrong_reason": "keynote FA201 taken to mean existing",
+      "submitted": 0
+    },
+    {
+      "id": "R4",
+      "weight": 1,
+      "key": "fa_b4_1_hold_open_devices",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 5,
+      "source": "FA-B4-1: two MH at the pair, one at each of three single doors",
+      "nearest_wrong": 2,
+      "nearest_wrong_reason": "only the pair counted",
+      "submitted": 5
+    },
+    {
+      "id": "R5",
+      "weight": 2,
+      "key": "fa_b29_3_hold_open_devices",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 0,
+      "source": "FA-B29-3: keynote FA201 and no MH drawn",
+      "nearest_wrong": 2,
+      "nearest_wrong_reason": "keynote taken as a pair of devices",
+      "submitted": 2
+    },
+    {
+      "id": "R6",
+      "weight": 2,
+      "key": "door_28_sd13_drawn_swing",
+      "type": "text",
+      "expected": "same",
+      "source": "A_B28-1 at 28-SD13: both leaves on the west side of the wall",
+      "nearest_wrong": "opposite",
+      "nearest_wrong_reason": "A-600 frame type HM-3 (A-841 double egress) trusted",
+      "submitted": "opposite"
+    },
+    {
+      "id": "R7",
+      "weight": 1,
+      "key": "door_29_sd1_drawn_swing",
+      "type": "text",
+      "expected": "opposite",
+      "source": "A_B29-1 at 29-SD1: one leaf on each side of the wall",
+      "nearest_wrong": "same",
+      "nearest_wrong_reason": "leaves misread",
+      "submitted": "opposite"
+    },
+    {
+      "id": "R8",
+      "weight": 1,
+      "key": "set_26_holders_per_opening",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 1,
+      "source": "08 71 00 set 26: 1 Magnetic Holder EM 504-24120",
+      "nearest_wrong": 2,
+      "nearest_wrong_reason": "two MH drawn at set 26 doors copied",
+      "submitted": 2
+    },
+    {
+      "id": "R9",
+      "weight": 2,
+      "key": "set_25_holders_total",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 12,
+      "source": "08 71 00 set 25: 2 Magnetic Holder; six doors in its heading; Opening List agrees",
+      "nearest_wrong": 10,
+      "nearest_wrong_reason": "a door in the heading missed",
+      "submitted": 10
+    },
+    {
+      "id": "R10",
+      "weight": 1,
+      "key": "door_1_fd4_priority_hardware_set",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 17,
+      "source": "08 71 00 set 17: Doors: 1-FD4 Priority, 4-FD1, 28-SD25",
+      "nearest_wrong": 18,
+      "nearest_wrong_reason": "Opening List trusted",
+      "submitted": 17
+    },
+    {
+      "id": "R11",
+      "weight": 2,
+      "key": "door_29_fd32_exit_devices",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 1,
+      "source": "Amendment 0001: Door 29-FD-32 is to receive hardware set #22; set 22: 1 Exit Device",
+      "nearest_wrong": 2,
+      "nearest_wrong_reason": "set for a pair assumed",
+      "submitted": 2
+    },
+    {
+      "id": "R12",
+      "weight": 1,
+      "key": "door_28_fd28_plan_bid_priority",
+      "type": "text",
+      "expected": "base bid",
+      "source": "A_B28-4 callout at 28-FD28: BASE BID",
+      "nearest_wrong": "alt. bid 3",
+      "nearest_wrong_reason": "A-600 trusted",
+      "submitted": "alt. bid 3"
+    },
+    {
+      "id": "R13",
+      "weight": 1,
+      "key": "door_1_sd5_work",
+      "type": "text",
+      "expected": "no work",
+      "source": "Amendment 0001: No work required on these doors per VA Amarillo.",
+      "nearest_wrong": "verify hold-open devices",
+      "nearest_wrong_reason": "FA-B1-3 keynote FA201 trusted",
+      "submitted": "verify hold-open devices"
+    },
+    {
+      "id": "R14",
+      "weight": 1,
+      "key": "new_holder_conduit",
+      "type": "text",
+      "expected": "depends on door and location",
+      "source": "Amendment 0001: This will depend on the door and location.",
+      "nearest_wrong": "concealed",
+      "nearest_wrong_reason": "FA-001 general note 9 trusted",
+      "submitted": "concealed"
+    },
+    {
+      "id": "R15",
+      "weight": 2,
+      "key": "door_28_fd9_kick_plate_width_in",
+      "type": "number",
+      "tolerance": 0,
+      "expected": 39,
+      "source": "A-600: 6 ft 8 in pair; set 26: KO050 10\" x 1\" LDW; 2.2.H: 1 inch on pairs",
+      "nearest_wrong": 38,
+      "nearest_wrong_reason": "2 inches deducted, as in set 25",
+      "submitted": 38
+    },
+    {
+      "id": "R16",
+      "weight": 1,
+      "key": "wall_holder_mounting",
+      "type": "text",
+      "expected": "flush",
+      "source": "08 71 00 2.2.M.1: Wall magnetic door holders shall be flush mounted.",
+      "nearest_wrong": "surface",
+      "nearest_wrong_reason": "FA-DET-1 detail 6 cover read as surface",
+      "submitted": "flush"
+    }
+  ]
+}

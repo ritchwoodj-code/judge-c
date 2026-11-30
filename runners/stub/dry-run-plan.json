@@ -1,0 +1,12 @@
+{
+  "id": "dry-run",
+  "out_root": "ops/proof/U41/dry-run",
+  "pricing": "runners/stub/pricing.json",
+  "rollouts": 2,
+  "tasks": ["T01-1", "T01-3"],
+  "models": [
+    { "key": "stub-oracle", "harness": "claude", "model_id": "stub-oracle" },
+    { "key": "stub-noop", "harness": "claude", "model_id": "stub-noop" },
+    { "key": "stub-openai", "harness": "openai", "model_id": "stub/scripted", "base_url": "stub", "api_key_env": "JUDGE_C_STUB_KEY" }
+  ]
+}

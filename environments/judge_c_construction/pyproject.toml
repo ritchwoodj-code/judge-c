@@ -1,0 +1,21 @@
+[project]
+name = "judge-c-construction"
+version = "0.1.0"
+description = "Construction document-control taskset for Verifiers."
+requires-python = ">=3.12,<3.14"
+dependencies = ["verifiers>=0.4.1", "fastapi", "uvicorn"]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["__init__.py", "taskset.py", "toolset.py", "tools_core.py", "mcp_server.py", "mcp_client.py", "sandbox.py", "grader.py", "app", "generator", "oracle"]
+sources = { "" = "judge_c_construction" }
+dev-mode-dirs = [".."]
+
+[tool.pytest.ini_options]
+pythonpath = [".."]

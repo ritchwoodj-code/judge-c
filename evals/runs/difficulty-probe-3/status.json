@@ -1,0 +1,488 @@
+{
+  "claude-haiku-5-5/T01-1/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-1/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-1/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 0.5,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-3/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-4/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-4/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T01-4/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-2/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-2/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-2/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-3/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 0.875,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-3/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-3/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-5/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 0.9166666666666666,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-5/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 0.9166666666666666,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T02-5/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-1/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-1/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-1/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-2/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-2/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-2/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-haiku-5-5/T05-5/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-1/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-1/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-1/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-3/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-4/1": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-4/2": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T01-4/3": {
+    "harness": "claude",
+    "template": "T01",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-2/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-3/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-3/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-3/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-5/1": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-5/2": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T02-5/3": {
+    "harness": "claude",
+    "template": "T02",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-1/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-1/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-1/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-2/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-2/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-2/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/1": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/2": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  },
+  "claude-opus-5-5/T05-5/3": {
+    "harness": "claude",
+    "template": "T05",
+    "unit": "probe",
+    "last_error": null,
+    "score": 1,
+    "state": "done",
+    "attempts": 1
+  }
+}

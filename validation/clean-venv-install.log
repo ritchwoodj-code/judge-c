@@ -1,0 +1,38 @@
+# Paths were redacted for publication: <home> stands for the WSL home folder.
+# git sha 0fa5f67ea6eabebc07482402bb76bd6266593350 date 2026-11-24 command JUDGE_C_UNIT=U60 bash scripts/clean-venv-smoke.sh
+# The author replaced random run ids with <run-id>, because the repo's 4-digit scan reads them as numbers. The raw output and the smoke script stay in the author's private build record and don't ship.
+disk: 7 GB free on C:, 944 GB free under $HOME
+venv: <home>/.judge-c-smoke.9uIvvi/venv
+unit label: judge-c-unit=U60
+== step: build
+wheel: judge_c_construction-0.1.0-py3-none-any.whl
+== step: venv
+Python 3.12.3
+== step: install
+verifiers installed: 0.4.1
+judge_c_construction imports from the venv: venv/lib/python3.12/site-packages/judge_c_construction/__init__.py
+== step: seed-scan
+holdout seeds checked: 20
+holdout seed hits: 0
+== step: canary
+canary GUID in wheel: 1 files
+canary found: 12 packaged data files
+== step: stub
+stub listening on 127.0.0.1:38823
+== step: vf-run
+14:42:58    INFO rollout start: id=<run-id> task=0 harness=null runtime=docker
+14:42:58    INFO rollout start: id=<run-id> task=1 harness=null runtime=docker
+14:42:58    INFO interception up: url=http://127.0.0.1:34615
+14:42:58    INFO interception pool: 1 server(s), multiplex=32
+14:43:00    INFO docker: started container vf-<run-id> (image=judge-c-construction:dev)
+14:43:00    INFO docker: started container vf-<run-id> (image=judge-c-construction:dev)
+14:43:37    INFO tool server 'judge_c_tools' ready
+14:43:38    INFO tool server 'judge_c_tools' ready
+14:43:43    INFO rollout done: id=<run-id> task=0 reward=0.000 turns=1 stop=agent_completed
+14:43:43    INFO rollout done: id=<run-id> task=1 reward=0.000 turns=1 stop=agent_completed
+14:43:43    INFO interception down: url=http://127.0.0.1:34615
+2/2 episodes ok, mean reward 0.000: <home>/.judge-c-smoke.9uIvvi/out/judge-c-construction--stub--scripted--null--<run-id>
+episodes line: 2/2 episodes ok, mean reward 0.000: <home>/.judge-c-smoke.9uIvvi/out/judge-c-construction--stub--scripted--null--<run-id>
+== step: leftovers
+containers left with label judge-c-unit=U60: 0
+SMOKE PASS

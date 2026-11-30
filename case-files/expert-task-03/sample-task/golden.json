@@ -1,0 +1,18 @@
+{
+  "fa_b28_4_hold_open_devices": 0,
+  "fa_b28_1_existing_hold_open_devices": 8,
+  "fa_b33_1_new_hold_open_devices": 2,
+  "fa_b4_1_hold_open_devices": 5,
+  "fa_b29_3_hold_open_devices": 0,
+  "door_28_sd13_drawn_swing": "same",
+  "door_29_sd1_drawn_swing": "opposite",
+  "set_26_holders_per_opening": 1,
+  "set_25_holders_total": 12,
+  "door_1_fd4_priority_hardware_set": 17,
+  "door_29_fd32_exit_devices": 1,
+  "door_28_fd28_plan_bid_priority": "base bid",
+  "door_1_sd5_work": "no work",
+  "new_holder_conduit": "depends on door and location",
+  "door_28_fd9_kick_plate_width_in": 39,
+  "wall_holder_mounting": "flush"
+}
