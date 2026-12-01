@@ -266,6 +266,49 @@ def test_wheel_includes_mcp_modules():
         assert name in only
 
 
+def _package_imports(path: Path) -> set[str]:
+    """Top-level judge_c_construction names that one source file imports, at any depth in the file."""
+    import ast
+
+    here = list(path.relative_to(PKG).parts[:-1])
+    out = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            parts = [a.name.split(".") for a in node.names]
+            out |= {p[1] for p in parts if p[0] == "judge_c_construction" and len(p) > 1}
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module
+            if node.level:
+                base = here[:len(here) - (node.level - 1)]
+            elif module and module.split(".")[0] == "judge_c_construction":
+                base, module = [], ".".join(module.split(".")[1:]) or None
+            else:
+                continue
+            names = [base + module.split(".")] if module else [base + [a.name] for a in node.names]
+            out |= {n[0] for n in names if n}
+    return out
+
+
+def test_wheel_includes_every_imported_module():
+    """Every package module that __init__, taskset or any shipped file imports is in the wheel's only-include."""
+    data = tomllib.loads((PKG / "pyproject.toml").read_text(encoding="utf-8"))
+    only = set(data["tool"]["hatch"]["build"]["targets"]["wheel"]["only-include"])
+
+    def entry_of(name):
+        return f"{name}.py" if (PKG / f"{name}.py").is_file() else name if (PKG / name).is_dir() else None
+
+    seen, todo = set(), ["__init__.py", "taskset.py", *only]
+    while todo:
+        entry = todo.pop()
+        if entry in seen:
+            continue
+        seen.add(entry)
+        files = [PKG / entry] if entry.endswith(".py") else sorted((PKG / entry).rglob("*.py"))
+        todo += [e for f in files for e in map(entry_of, _package_imports(f)) if e]
+    assert sorted(seen - only) == []
+    assert {"grader_v2.py", "v2_templates.py"} <= seen
+
+
 HOST_PATHS = ["C:/Users/x/stage-1/answer.json", "C:\\Users\\x\\answer.json", "/mnt/c/Users/x/answer.json"]
 
 

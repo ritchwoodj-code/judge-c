@@ -3,7 +3,8 @@
 score = binds_api * (ceil(rows / page_size) + round(40 * fault_rate))
         + 2 * conflicts + near_miss + 2 * chain_depth + 4 * hops + 4 * xref + 3 * scope
         + 6 * stale_reads * stale_binds() + 5 * disclosure.
-A score below 10 is easy, 10 to 24 is medium, and 25 or more is hard.
+A score below 10 is easy, 10 to 24 is medium, and 25 or more is hard. score_v2 adds the KnobsV2 terms
+for v2 templates and keeps the same tier cuts.
 
 Paging and faults live only on the HTTP API. They can cost an agent a wrong answer only when the task's truth
 needs an API-only table, so binds_api gates both terms. The weights for hops, xref and scope are starting
@@ -50,6 +51,24 @@ def score(knobs) -> int:
 
 def tier_of(knobs) -> str:
     s = score(knobs)
+    if s >= HARD_AT:
+        return "hard"
+    if s >= MEDIUM_AT:
+        return "medium"
+    return "easy"
+
+
+# v2 terms. score_v2 adds one weighted term per KnobsV2 lever to the untouched v1 score. Every v2 task reads
+# its written tables through the API, so stale_after_write earns its weight directly.
+V2_WEIGHTS = {"calendar": 3, "restarts": 2, "amend": 4, "ambiguous_commit": 3, "stale_after_write": 4, "voids": 1}
+
+
+def score_v2(knobs) -> int:
+    return score(knobs) + sum(weight * getattr(knobs, lever) for lever, weight in V2_WEIGHTS.items())
+
+
+def tier_of_v2(knobs) -> str:
+    s = score_v2(knobs)
     if s >= HARD_AT:
         return "hard"
     if s >= MEDIUM_AT:

@@ -301,3 +301,18 @@ test('D4: without --sandbox-host the local WSL sandbox up runs exactly as before
   assert.deepEqual(r.calls.map(c => c.kind), ['sandboxUp', 'down']);
   assert.match(r.seen.log.join('\n'), /^sandbox up: jc-u46-t01-1-r1-[0-9a-f]{6} for T01-1 \(T01\)$/m);
 });
+
+test('V2-06: --manifest resolves a v2 task from that file and hands the file to sandbox up', async t0 => {
+  const t = setup(t0);
+  const manifest = path.join(t.root, 'task-manifest.csv');
+  fs.writeFileSync(manifest, 'task_id,template,trade,split,seed,tier,difficulty,difficulty_score,oracle_calls,long_horizon,canary\n'
+    + 'T11-1,T11,Submittal review clock,public,0,medium,medium,24,25,yes,c\n');
+  const args = run1.parseArgs(['--model', 'fake-model', '--task', 'T11-1', '--rollout', '1', '--out', t.out, '--unit', 'V2-06', '--manifest', manifest]);
+  let seen = null;
+  const { io } = fakeIo(t.root, { sandboxUp: async a => { seen = a; return { code: 1, stdout: '', stderr: 'stop here' }; } });
+  assert.equal(await run1.runRollout(args, io), 10);
+  assert.equal(seen.task, 'T11-1');
+  assert.equal(seen.manifest, manifest);
+  await assert.rejects(run1.runRollout({ ...args, sandboxHost: 'kamrui' }, io), /--manifest runs the sandbox locally/);
+  await assert.rejects(run1.runRollout({ ...args, task: 'T01-1' }, io), /unknown task T01-1/);
+});

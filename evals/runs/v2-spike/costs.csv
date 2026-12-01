@@ -1,0 +1,4 @@
+unit,template,model,rollouts,input_tok,output_tok,cache_tok,list_price_usd_equiv,actual_usd,wall_min,joseph_min
+V2-06,T11,claude-haiku-5-5,6,142,97132,1502642,0.084730,0.000000,6.96,0
+V2-06,T11,claude-opus-5-5,6,206,54557,1850923,2.170355,0.000000,9.55,0
+V2-06,T11,claude-sonnet-5-5,6,158,51496,1319860,0.979199,0.000000,6.08,0

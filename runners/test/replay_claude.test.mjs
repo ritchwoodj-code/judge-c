@@ -31,6 +31,15 @@ test('a bad replay mode exits 64 before any server starts', () => {
   assert.equal(r.stdout, '');
 });
 
+test('V2-06: the built v2 template T11 passes the template guard, and an unbuilt T12 does not', () => {
+  const args = ['-p', '--mcp-config', '{"mcpServers":{}}', '--output-format', 'stream-json', '--', 'x'];
+  const t11 = replay(args, { JUDGE_C_REPLAY_MODE: 'oracle', JUDGE_C_REPLAY_TEMPLATE: 'T11' });
+  assert.match(t11.stderr, /exactly one server/, t11.stderr);
+  const t12 = replay(args, { JUDGE_C_REPLAY_MODE: 'oracle', JUDGE_C_REPLAY_TEMPLATE: 'T12' });
+  assert.equal(t12.status, 64);
+  assert.match(t12.stderr, /JUDGE_C_REPLAY_TEMPLATE T01 to T11, got oracle T12/);
+});
+
 test('noop mode lists the 5 server tools, makes no call and reports zero usage', t0 => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'replay-'));
   t0.after(() => fs.rmSync(root, { recursive: true, force: true }));

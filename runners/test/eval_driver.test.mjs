@@ -894,3 +894,42 @@ test('D8: a holdout plan run prints only counts, with no task id, score or stder
   assert.doesNotMatch(text, /tail-text/);
   assert.ok(lines.some(l => / done: 1\/1$/.test(l)), text);
 });
+
+// ---------- V2-06: a plan's manifest names v2 tasks without touching evals/task-manifest.csv ----------
+
+const V2_HEAD = 'task_id,template,trade,split,seed,tier,difficulty,difficulty_score,oracle_calls,long_horizon,canary';
+function v2Repo(rows = ['T11-1,T11,Submittal review clock,public,0,medium,medium,24,25,yes,c']) {
+  const repo = fakeRepo();
+  fs.mkdirSync(path.join(repo, 'evals', 'v2'), { recursive: true });
+  fs.writeFileSync(path.join(repo, 'evals', 'v2', 'task-manifest.csv'), [V2_HEAD, ...rows].join('\n') + '\n');
+  return repo;
+}
+
+test('V2-06: plan manifest resolves its tasks and passes --manifest to run_one', () => {
+  const repo = v2Repo();
+  const raw = rawPlan(path.join(repo, 'runs'), { models: [MODELS[0]], tasks: ['T11-1'], rollouts: 1, manifest: 'evals/v2/task-manifest.csv' });
+  const p = loadPlan(raw, PRICING, { dryRun: true, repo });
+  const want = path.join(repo, 'evals', 'v2', 'task-manifest.csv');
+  assert.equal(p.manifest, want);
+  const [item] = expand(p);
+  assert.equal(item.template, 'T11');
+  const a = drv.runOneArgs(item, { root: p.root, unit: 'V2-06', manifest: p.manifest });
+  assert.equal(a[a.indexOf('--manifest') + 1], want, a.join(' '));
+  assert.throws(() => loadPlan({ ...raw, tasks: ['T01-1'] }, PRICING, { dryRun: true, repo }), /unknown task T01-1: evals\/v2\/task-manifest.csv has no row for it/);
+});
+
+test('V2-06: a plan without manifest keeps the v1 manifest and passes no --manifest', () => {
+  const p = plan('/x');
+  assert.equal(p.manifest, null);
+  assert.equal(drv.runOneArgs(expand(p)[0], { root: p.root, unit: 'U1', manifest: p.manifest }).includes('--manifest'), false);
+});
+
+test('V2-06: plan manifest refuses a path outside the repo, a holdout row, sandbox_host and the openai harness', () => {
+  const repo = v2Repo(['T11-1,T11,Submittal review clock,public,0,medium,medium,24,25,yes,c', 'T11-9,T11,x,holdout,private,hard,hard,53,private,private,c']);
+  const base = rawPlan(path.join(repo, 'runs'), { models: [MODELS[0]], tasks: ['T11-1'], rollouts: 1, manifest: 'evals/v2/task-manifest.csv' });
+  const load = over => loadPlan({ ...base, ...over }, PRICING, { dryRun: true, repo });
+  assert.throws(() => load({ manifest: '../outside.csv' }), /plan manifest must be a csv inside the repo/);
+  assert.throws(() => load({ tasks: ['T11-9'] }), /plan manifest task T11-9 is holdout; a manifest plan runs public tasks only/);
+  assert.throws(() => load({ sandbox_host: 'kamrui' }), /a manifest plan runs its sandboxes locally/);
+  assert.throws(() => load({ models: [MODELS[2]] }), /vf-run loads only the v1 manifest/);
+});

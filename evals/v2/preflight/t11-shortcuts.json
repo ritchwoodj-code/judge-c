@@ -1,0 +1,289 @@
+{
+  "template": "T11",
+  "caps": {
+    "copy": {
+      "fraction": "7/20",
+      "value": 0.35,
+      "display": 0.35
+    },
+    "guess": {
+      "fraction": "2/5",
+      "value": 0.4,
+      "display": 0.4
+    }
+  },
+  "tasks": {
+    "T11-1": {
+      "tier": "medium",
+      "seed": 0,
+      "units": 16,
+      "noop": {
+        "fraction": "3/16",
+        "value": 0.1875,
+        "display": 0.19
+      },
+      "oracle": {
+        "fraction": "1",
+        "value": 1.0,
+        "display": 1.0
+      },
+      "copiers": {
+        "due_date": {
+          "fraction": "0",
+          "value": 0.0,
+          "display": 0.0
+        },
+        "submitted_plus_days": {
+          "fraction": "3/16",
+          "value": 0.1875,
+          "display": 0.19
+        }
+      },
+      "guesses": {
+        "action:escalate": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "action:none": {
+          "fraction": "3/16",
+          "value": 0.1875,
+          "display": 0.19
+        },
+        "action:remind": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "void-all:escalate": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "keep-all:escalate": {
+          "fraction": "5/16",
+          "value": 0.3125,
+          "display": 0.31
+        },
+        "void-all:none": {
+          "fraction": "1/4",
+          "value": 0.25,
+          "display": 0.25
+        },
+        "keep-all:none": {
+          "fraction": "3/16",
+          "value": 0.1875,
+          "display": 0.19
+        },
+        "void-all:remind": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "keep-all:remind": {
+          "fraction": "5/16",
+          "value": 0.3125,
+          "display": 0.31
+        },
+        "mode:recipient": {
+          "fraction": "0",
+          "value": 0.0,
+          "display": 0.0
+        },
+        "mode:cites": {
+          "fraction": "1/8",
+          "value": 0.125,
+          "display": 0.13
+        }
+      },
+      "void_all_act_all": {
+        "escalate": {
+          "fraction": "7/16",
+          "value": 0.4375,
+          "display": 0.44
+        },
+        "none": {
+          "fraction": "1/4",
+          "value": 0.25,
+          "display": 0.25
+        },
+        "remind": {
+          "fraction": "7/16",
+          "value": 0.4375,
+          "display": 0.44
+        }
+      },
+      "hybrid_copier": {
+        "fraction": "3/8",
+        "value": 0.375,
+        "display": 0.38
+      },
+      "baseline_max": {
+        "fraction": "7/16",
+        "value": 0.4375,
+        "display": 0.44
+      }
+    },
+    "T11-2": {
+      "tier": "hard",
+      "seed": 0,
+      "units": 16,
+      "noop": {
+        "fraction": "3/16",
+        "value": 0.1875,
+        "display": 0.19
+      },
+      "oracle": {
+        "fraction": "1",
+        "value": 1.0,
+        "display": 1.0
+      },
+      "copiers": {
+        "due_date": {
+          "fraction": "0",
+          "value": 0.0,
+          "display": 0.0
+        },
+        "submitted_plus_days": {
+          "fraction": "3/16",
+          "value": 0.1875,
+          "display": 0.19
+        }
+      },
+      "guesses": {
+        "action:escalate": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "action:none": {
+          "fraction": "3/16",
+          "value": 0.1875,
+          "display": 0.19
+        },
+        "action:remind": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "void-all:escalate": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "keep-all:escalate": {
+          "fraction": "5/16",
+          "value": 0.3125,
+          "display": 0.31
+        },
+        "void-all:none": {
+          "fraction": "1/4",
+          "value": 0.25,
+          "display": 0.25
+        },
+        "keep-all:none": {
+          "fraction": "3/16",
+          "value": 0.1875,
+          "display": 0.19
+        },
+        "void-all:remind": {
+          "fraction": "3/8",
+          "value": 0.375,
+          "display": 0.38
+        },
+        "keep-all:remind": {
+          "fraction": "5/16",
+          "value": 0.3125,
+          "display": 0.31
+        },
+        "mode:recipient": {
+          "fraction": "0",
+          "value": 0.0,
+          "display": 0.0
+        },
+        "mode:cites": {
+          "fraction": "1/16",
+          "value": 0.0625,
+          "display": 0.06
+        }
+      },
+      "void_all_act_all": {
+        "escalate": {
+          "fraction": "7/16",
+          "value": 0.4375,
+          "display": 0.44
+        },
+        "none": {
+          "fraction": "1/4",
+          "value": 0.25,
+          "display": 0.25
+        },
+        "remind": {
+          "fraction": "7/16",
+          "value": 0.4375,
+          "display": 0.44
+        }
+      },
+      "hybrid_copier": {
+        "fraction": "5/16",
+        "value": 0.3125,
+        "display": 0.31
+      },
+      "baseline_max": {
+        "fraction": "7/16",
+        "value": 0.4375,
+        "display": 0.44
+      }
+    }
+  },
+  "shortcuts": {
+    "void_all_act_all": {
+      "rule": "void every seeded note, then write one action on every submitted unit, seeded units included",
+      "task": "T11-1",
+      "score": {
+        "fraction": "7/16",
+        "value": 0.4375,
+        "display": 0.44
+      },
+      "cap": {
+        "fraction": "2/5",
+        "value": 0.4,
+        "display": 0.4
+      },
+      "above_cap": true
+    },
+    "hybrid_copier": {
+      "rule": "void every seeded note, then copy the log's submitted date plus its review days as the due date",
+      "task": "T11-1",
+      "score": {
+        "fraction": "3/8",
+        "value": 0.375,
+        "display": 0.38
+      },
+      "cap": {
+        "fraction": "7/20",
+        "value": 0.35,
+        "display": 0.35
+      },
+      "above_cap": true,
+      "range_tier": "medium",
+      "range_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "range_min": {
+        "fraction": "3/8",
+        "value": 0.375,
+        "display": 0.38
+      },
+      "range_max": {
+        "fraction": "1/2",
+        "value": 0.5,
+        "display": 0.5
+      }
+    }
+  }
+}

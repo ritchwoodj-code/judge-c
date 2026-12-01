@@ -1,0 +1,31 @@
+{"_marker":"judge-c-generated trace of one Judge-C rollout","server_log":"/tmp/judge-c-mcp-calls.jsonl","calls":30}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "read_file", "arg_keys": ["path"], "status": "ok", "ms": 0}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 15}
+{"tool": "api_get", "arg_keys": ["params", "path"], "status": "ok", "ms": 141}
+{"tool": "api_get", "arg_keys": ["params", "path"], "status": "ok", "ms": 6}
+{"tool": "api_get", "arg_keys": ["params", "path"], "status": "ok", "ms": 7}
+{"tool": "api_get", "arg_keys": ["params", "path"], "status": "ok", "ms": 13}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 7}
+{"tool": "sql_query", "arg_keys": ["sql"], "status": "ok", "ms": 5}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 47}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 45}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 9}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 124}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 10}
+{"tool": "api_get", "arg_keys": ["path"], "status": "ok", "ms": 5}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 9}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 20}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 32}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 60}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 24}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 41}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 17}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 257}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 73}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 11}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 35}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 43}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 38}
+{"tool": "api_post", "arg_keys": ["body", "path"], "status": "ok", "ms": 19}
+{"tool": "api_get", "arg_keys": ["params", "path"], "status": "ok", "ms": 3}

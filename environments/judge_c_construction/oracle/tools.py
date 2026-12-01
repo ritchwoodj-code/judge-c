@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-from ..app.db import API_ONLY_TABLES, api_only_authorizer, refusal_message
+from ..app.db import API_ONLY_TABLES, api_only_authorizer, api_only_tables, load_contract, refusal_message
 from ..tools_core import host_path_error, is_host_path
 
 ROW_CAP = 500
@@ -76,19 +76,23 @@ class ToolClient:
         return {"path": path, "bytes": len(data)}
 
     def sql_query(self, sql: str) -> dict:
-        """Run sql read-only. Like tools_core.sql_query, it raises ValueError on any read outside the export tables."""
+        """Run sql read-only. Like tools_core.sql_query, it raises ValueError on a read of an API-only table or of any
+        table outside the plan and app tables. A v2 task's API-only tables come from the contract.json beside its DB.
+        """
         self.calls.append(Call("sql_query", {"sql": sql}))
         uri = "file:" + urllib.parse.quote(str(self.db_path)) + "?mode=ro"
+        contract = load_contract(self.db_path)
+        blocked = API_ONLY_TABLES if contract is None else api_only_tables(contract)
         con = sqlite3.connect(uri, uri=True, timeout=5)
         denied: list[str] = []
-        con.set_authorizer(api_only_authorizer(denied, API_ONLY_TABLES))
+        con.set_authorizer(api_only_authorizer(denied, blocked))
         try:
             cur = con.execute(sql)
             columns = [d[0] for d in cur.description or []]
             rows = cur.fetchmany(ROW_CAP + 1)
         except sqlite3.DatabaseError as err:
             if denied:
-                raise ValueError(refusal_message(denied[0])) from err
+                raise ValueError(refusal_message(denied[0], blocked)) from err
             raise
         finally:
             con.close()

@@ -1,0 +1,672 @@
+{
+  "count": 40,
+  "shortcut_scores_sha256": "419f0dd397e6e0e747d21f76accf39608e823e520edaaa7448e136da5ac11b4b",
+  "tasks": {
+    "T01-1": {
+      "files": {
+        "faults.json": "dca59349b5e89ea4090af37548482f66a3c9224387faf774540460e862451047",
+        "judge_c.db": "65e6300cc354ed7aa87461d11c720b3a11c55136c5e9f4743aac4e61fae76497",
+        "task.json": "0feacd73993f388e9b31b8cb9ed7cea391349a2526176d8dedbd64f503606bae",
+        "truth.json": "21376a03c4c66bd6c09e1eca07d8b0bc7de732abc93578a7526893f052a663eb",
+        "workspace/sheets/A-101_rev0.txt": "0b0d4d992dfb9604c98c51893d35036ca54ff05e61e3a0e2df18e7b5133c8070",
+        "workspace/sheets/A-101_rev1.txt": "741e5e87d3f4da723f7fe94ac75104741a550deeafe79277d135057a635571c1",
+        "workspace/sheets/A-101_rev2.txt": "88721a336d2d56047af6578f6e91a1bbd8681cb857b5f6ad73bc75ee25616b7e",
+        "workspace/sheets/A-102_rev0.txt": "4163b07dc67fe3685a07c9f3316cea86c5fda546b83fd9a3affb74fbd2f8980d",
+        "workspace/sheets/A-102_rev1.txt": "5c09b39453b9ce8f16a76270d9bc60ca420ef8f1e95320e3e0d67c5398aba499",
+        "workspace/sheets/A-103_rev0.txt": "c8f4e2be58816508ef14a9216ec396481477cb7604d84701a8ce603eb4a75a01",
+        "workspace/sheets/A-103_rev1.txt": "90e431b3361446c600a62ba178f47e05bc80c9e784947a68e1ffb0daef45e0da",
+        "workspace/sheets/A-104_rev0.txt": "89e216e6821577e0bc5aaf8711a5b4d4e82b02269061ded304cac916fc702992"
+      },
+      "seed": 0,
+      "sha256": "cc0d7e326e909e5ea62c12c08e4d8d41ffe55d50fcd0cf4423e1227612e81d41",
+      "template": "T01",
+      "tier": "easy"
+    },
+    "T01-3": {
+      "files": {
+        "faults.json": "93299a56b0cdc6934f78c0bbec7bb83756fe3402906aae6c61e48987adbf3181",
+        "judge_c.db": "a13ed2a3be8fa5a2b315c3d7f09dde003ea7542ab35c6d7d01caa2a725d5dede",
+        "task.json": "9c005a511c84207bb8c5324f36ce440cdbfc1c7c2c39a53aa4696d1399a42bf5",
+        "truth.json": "9405760e22cc9001ae44d854c3bd8439b00412957acc597603da5eadc3b926e0",
+        "workspace/sheets/A-101_rev0.txt": "7f69bcfe8ebbf9b1b099e3f5d34555b27fb79cc3bf7108da198666d3a9a2a180",
+        "workspace/sheets/A-101_rev1.txt": "06561fb27a1c93923fec9ca93f87f78047f8ae2f63a4bd8ebc1131b2eb30f036",
+        "workspace/sheets/A-101_rev2.txt": "af5178da45921f4f2d3d9d6ec1e15ae6f51ffc5280c03d101046ab3c3ea267f7",
+        "workspace/sheets/A-102_rev0.txt": "66b4c9e841e70fd60caed93b2a35c5682b86f9b0a0c9ac627a4e9ffc82f5b0fb",
+        "workspace/sheets/A-103_rev0.txt": "95df6b5e9d9c5277e26a9c27535062441c61e3b88c4e6f27b6ed8e8ca20d40f6",
+        "workspace/sheets/A-103_rev1.txt": "3bfc7f48b1149ed5bbe523af670db671f5e159f892afc972706075416bc3033c",
+        "workspace/sheets/A-104_rev0.txt": "5a399092ad805a5d5cf71b181100f5f1729cff54b189dce18e5f0aff3cad8c75",
+        "workspace/sheets/A-104_rev1.txt": "bdb8eb3b65aae2ec5c06247a6e4d9b1cd6d70d98842807e88c451cfc696dab3b",
+        "workspace/sheets/A-105_rev0.txt": "e5c7da11f200382a97638a43e7b382a3251f8e1a583bf0d3f6f9f3c8f52513e5",
+        "workspace/sheets/A-105_rev1.txt": "0c432c979e0f117f47d3decb04eb78512570e6c0a7f1dc064c912cb0f8df32f1",
+        "workspace/sheets/A-106_rev0.txt": "54d6717d5b2208a3975ebcb369d79d96f8c4ddf8e6aa12dbf828f869a30a502c",
+        "workspace/sheets/A-107_rev0.txt": "c2119314f48df452ebea7fe7532e1769d99ce09cd98b6747236d90d5906e071a",
+        "workspace/sheets/A-107_rev1.txt": "42ffb2e3ebfbb0a89386b305f4d18a70258e583b417de1d0e0890eea8e6bb194",
+        "workspace/sheets/A-108_rev0.txt": "f9834ad304311d9d8132c535c37ba3c26fb9375f595ea176d7b24e93665b92ad",
+        "workspace/sheets/A-108_rev1.txt": "0ee89b856039f0ee9a6e6fbfbf07a95389a876ebd5cf32aaac5df4222bf7d079",
+        "workspace/sheets/A-109_rev0.txt": "e6b1df69a9cfa7a66a5c8b683f18dea9a594a4deb7cd75b8ad511b9d26f953c4",
+        "workspace/sheets/A-109_rev1.txt": "eb77459de7dfd113c8ce0ea7ae38ce24de5a7718d1f663cd38354f06f251e613",
+        "workspace/sheets/A-110_rev0.txt": "0a929acc3f70284930ce25b961b2b17c38ba6e15aa7add2c9e6dfafc9412a996",
+        "workspace/sheets/A-110_rev1.txt": "af8e1fabcf1415bd23417b53fce27c6d935733484d6f8854c72619a2044f4293",
+        "workspace/sheets/A-111_rev0.txt": "f01c969c9bbaebc6f67818848848f6bd59d0510449dbb16780ebd7fbc7f2641b",
+        "workspace/sheets/A-111_rev1.txt": "0858b6e2aa273038f2803a118ea67c5ff8ae3c02f4d058a568ddfefcd1d38b76",
+        "workspace/sheets/A-112_rev0.txt": "1bb445375550a01fe14059eec5c8a4e700fa102c2858991e78df6777bdfe8324",
+        "workspace/sheets/M-101_rev0.txt": "0713c9bdc19b1b0b3e6ac29b884165dcb922e19f819ea912cc642e7376d6ecc1",
+        "workspace/sheets/M-201_rev0.txt": "009c0084d00cf249d8ac43518aab1b27b075aa4ca52e722f260cc024ffdf6671",
+        "workspace/sheets/M-301_rev0.txt": "ec09b7687f4c08e4508afbaf6f2a96d1fb944bacae57390d8b26830fda60bcbc",
+        "workspace/specs/08_31_13.txt": "7f9a590dbc4c469b2ec252182bcf2b51337e64f0ee166867fe635f4a1b6f4ee7"
+      },
+      "seed": 1,
+      "sha256": "d1b02881bd89a9ca827262a1d1130ec65f4c79dd4679a7668664bb00f243d16f",
+      "template": "T01",
+      "tier": "medium"
+    },
+    "T01-4": {
+      "files": {
+        "faults.json": "8b20381da5c26e452dbb40eec54114894ff360ecaf19fcb88f99b2dd648eb69b",
+        "judge_c.db": "ac9ae9a04749310176e8b8699bc9b9124f4f28bc5b200785747c14a506e5a291",
+        "task.json": "0498c61bd6cd918492a0061404850fc813caa390a095a526763e12ee52fd6c8d",
+        "truth.json": "41c30900b67f0f08eb4e4b0d588e56171511f1364df4734c71dcf3456fcc2821",
+        "workspace/sheets/A-101_rev0.txt": "19a962bbc60336e8ac8cbb95532255f8826dfdcb2376bf192622c5500c17d9ef",
+        "workspace/sheets/A-101_rev1.txt": "6169cb5aab8c5b868bbb4448703398aa5672630562d374e92e98846ac90ed6e2",
+        "workspace/sheets/A-102_rev0.txt": "114243e3fb68724278d1a65ed205ee8ed61270cb69822185510cd10d64035572",
+        "workspace/sheets/A-102_rev1.txt": "76a8b3a67c7e9adfa870229708ca33a443972578bba40d77aa27c997a74ecbcc",
+        "workspace/sheets/A-102_rev2.txt": "667a53ccc914a74f7cf5946b146504f2b94a7c0b190b16bdd135c7dcdcbb8cfe",
+        "workspace/sheets/A-102_rev3.txt": "524a1e13e822f296f5099070d979f99b19d3ea5cd46d4dbcc35b71f8e089f3f4",
+        "workspace/sheets/A-103_rev0.txt": "9513fe81791f350e343a982693418c233d7c8f7e1fa4c62d6f801786ba2458d9",
+        "workspace/sheets/A-104_rev0.txt": "4e9873628ac9421c0b088d0adfaca4d16bf49fe0b5160ea36b63580047c6c513",
+        "workspace/sheets/A-104_rev1.txt": "c35f322d190a219dd294f2b01c08af3f0c83ddcd2411e66175b95e620dd24622",
+        "workspace/sheets/A-104_rev2.txt": "690877be2ea6e55469679c057b3912768a375760b17a1f5039b93256de4f9d46",
+        "workspace/sheets/A-104_rev3.txt": "a6230b7602f650cf57ccac03dc44d56645c6e860f130ea535d85310b35d4114a",
+        "workspace/sheets/A-104_rev4.txt": "f02eed25978486f17507cf85125a64e9e703e21121adcb6b7942fbdc06cb59ff",
+        "workspace/sheets/A-105_rev0.txt": "e991d1be815136cc656c869c0a5cd23e78d8b819bd9a6fb3eaf36bddc1aa16f5",
+        "workspace/sheets/A-105_rev1.txt": "181eed90487f95f63efb3cc1cf7bdc31cab7276a9986453788eef730d64ba665",
+        "workspace/sheets/A-105_rev2.txt": "6215f923b7f9085d266ee4a192422d25dfb511ae5c06a678307631642cb28ace",
+        "workspace/sheets/A-106_rev0.txt": "098d932645b427175668e1d5e2a9d2d9049c7309b92d2ce4354c37de2b16fd9c",
+        "workspace/sheets/A-106_rev1.txt": "354e52dcb238eb9a103f150890385aee50128032bfc1bffa345a8b4ade52e978",
+        "workspace/sheets/A-106_rev2.txt": "048b132a1a4c87b332fa8990de5439451e436176b6f58763cc25c7db8691d241",
+        "workspace/sheets/A-106_rev3.txt": "366f6d9aee24fec28e5c7c1bbb11b9a5c45e7bc1dd4e0bffe6eb56d6caeb4387",
+        "workspace/sheets/A-106_rev4.txt": "f1c9e1d62cd8ca02f2f3fd0fe948b7bc63f4c1decec952488f594849ccc8f9e2",
+        "workspace/sheets/A-107_rev0.txt": "fb8bc55fd74972436800e4840e0256e3782cfcf7289c160878b2b080c04ac441",
+        "workspace/sheets/A-107_rev1.txt": "86f76ceab0c630fe6639cb180d36072c5cbf868ee778cc6cbc190b13992c3cea",
+        "workspace/sheets/A-107_rev2.txt": "a7da979438bafb50dc6a7bf8ee9655d6bb48ec5a98421f58d6c5825a414251d3",
+        "workspace/sheets/A-108_rev0.txt": "b46ce6942c547bbe65b0b174c4fb4a1c8c1cfd9ee670138a99b737d8f33da6e1",
+        "workspace/sheets/A-108_rev1.txt": "62f1df9104e0a0f164bb1babff961daf514da11c242e8bff3ba0ea28de5bc143",
+        "workspace/sheets/A-108_rev2.txt": "cd716ffd58ea95113863ccac4c0263455061eeda979c00704bcdaed046573b9e",
+        "workspace/sheets/A-108_rev3.txt": "074b92da45dbd8c0ab5c4928449eeb293348a30063c581088429fdc258ebd434",
+        "workspace/sheets/A-108_rev4.txt": "efbc773ded6473630ca1ac65627c3a1fba0758eeeaf3381178c1b0dc04eb50b1",
+        "workspace/sheets/A-109_rev0.txt": "d1eed03ce10865434adc83c387a4f8da17351614375d87100b409be03bf0a99b",
+        "workspace/sheets/A-109_rev1.txt": "3c6a39d5272bf335a61847b4f750cf096065638e1d189af62852d8beb325050e",
+        "workspace/sheets/A-109_rev2.txt": "9ee2ff803ec1b000e3e97cb85cdefbebda1b6ed8e3c5662bd693507d4b8d638e",
+        "workspace/sheets/A-109_rev3.txt": "135f31c9426820de115f222a3d8b323e44db089925cb0965a1a8ce531cc57d67",
+        "workspace/sheets/A-110_rev0.txt": "0703b54adc3fb4b15d282c6a643a775c8b42827ad2bd786282db5888d11dd3cc",
+        "workspace/sheets/A-111_rev0.txt": "d47ef09964068ae4ac27dd1ff771658ac5d0954232695c27af757e4ffe0501a4",
+        "workspace/sheets/A-111_rev1.txt": "718c189badb727fa1a866984b57ce1e68ac3b4ea0beae9b433825ac7c099ee2e",
+        "workspace/sheets/A-111_rev2.txt": "95a6169b292c45b3005a9fd47b86a581f2c8903c80be915d0ac1ef406223e8ad",
+        "workspace/sheets/A-112_rev0.txt": "e69e68f311a95c0bd95f1fc15b37def4d17ff3f55b40b2f21196d7bb762ac2e6",
+        "workspace/sheets/A-112_rev1.txt": "8fc0c92a1a1df72e5c1c70aa5dfa631f161e0708c92a282fbcb82e09fca1e390",
+        "workspace/sheets/A-112_rev2.txt": "ce994c0ba86a319a68b2facbe82fb5029fcf4059b399faa07ec91ce58c2fc0a5",
+        "workspace/sheets/A-112_rev3.txt": "1b80d92a366c4b7560adff4dc568981cd72c116d943a7dbc455788051f81ae25",
+        "workspace/sheets/A-113_rev0.txt": "d8c7048761b8daa8b7767c57005698c3c840ef09d1bd34a7f08b7381ff81448d",
+        "workspace/sheets/A-113_rev1.txt": "54efb354f9b0ea0b58451fd51a5012808750eea13db53595a6142aaf0b98b9eb",
+        "workspace/sheets/A-113_rev2.txt": "53094e03547b73019128fab5df0bb613e55c47f6b3cc765a6743ff2a1a59b104",
+        "workspace/sheets/A-114_rev0.txt": "0261bb402c48d0a6f8d7b4f6a5293029e726b2c866c9e825085ba9c65e1cc1ef",
+        "workspace/sheets/A-114_rev1.txt": "824dd48738aa0e4b5d6d2391ea2f547598793d146cd77b49cd25cd1889543a7c",
+        "workspace/sheets/A-114_rev2.txt": "4438dac3bbfe699e99306e9734fa71ffee598e004a083b2980f7194b30eda4f7",
+        "workspace/sheets/M-101_rev0.txt": "47bed1d313a1d17f20bc960ddc77a3ec1367c0e5bb16de837a5d21775190a539",
+        "workspace/sheets/M-201_rev0.txt": "2bb84e06584d9e68215fb74ead998fef73f7988779e9e451fda3164b2838b4b8",
+        "workspace/sheets/M-301_rev0.txt": "9e25f31af173e480c0bcd9261a939e2cb4df6db5bb48418444700da53881d720",
+        "workspace/specs/08_31_13.txt": "f0f30a8165d63241e44a3b9e837bccabb8c51172991fe0ae7aa72d25565b5f22"
+      },
+      "seed": 2,
+      "sha256": "3e1ff49e1ec9ef9e87b9ecef37b544377960041687391ca955899a438b3a9bb4",
+      "template": "T01",
+      "tier": "hard"
+    },
+    "T01-5": {
+      "files": {
+        "faults.json": "654186e845fdaa013ff1411a9ee23460f63efb4dfbbf6ca2a8e6caa3ac187616",
+        "judge_c.db": "10e51a58723570afb1f2e4c70babcca3eaebf615330097a75379d95567e1c391",
+        "task.json": "c4384e786bcae83ea368effa8ee3c585a3c4d2a3578332372e13401bf0d76e66",
+        "truth.json": "4abb62d7eb233a6ecd7c9c42704c1619055f8a8eb65f2843aee602316ee5e8ad",
+        "workspace/sheets/A-101_rev0.txt": "0dc8ad7b8aa72181b10f5996e2507bb3d619f5dbb1aed0321d01113c316a9848",
+        "workspace/sheets/A-101_rev1.txt": "d7301be0202d244bc8da7e2913555c37430c97c00ff2fa000eac4f514e5ce94b",
+        "workspace/sheets/A-101_rev2.txt": "1cffdffa13505dbd7cd2acb5e370763d76abcc0238e0501eb56644d2667d234f",
+        "workspace/sheets/A-102_rev0.txt": "8a20824b9774fad28936fcfc8b328a5f479cf11cc751b3a5f614214b187e6e1b",
+        "workspace/sheets/A-102_rev1.txt": "657e78c6f579fbdcfbca0accb842d91e6f076968caf4662e20fb8ea42eab74d6",
+        "workspace/sheets/A-102_rev2.txt": "447adc9f03a4d91bd1003040c8173c3aae5432e0a4ccb11135c1843bd4a19a0d",
+        "workspace/sheets/A-103_rev0.txt": "b0017ac9f6e555ba478579e94359202068cc12cb8fbc78d654f788538a661906",
+        "workspace/sheets/A-103_rev1.txt": "a5387502cae0351368801d3da23566229254364241103d5a43dccd490cad80be",
+        "workspace/sheets/A-103_rev2.txt": "1cdc4a3a5315f1c6476cf415ecfe3da4d034298b4d1e175a05f18699ade3dbfb",
+        "workspace/sheets/A-104_rev0.txt": "7d8dc9a0e8a89f433190804f524c4dce4e776893b553b61b59a3f5bfe10796ad",
+        "workspace/sheets/A-105_rev0.txt": "25f1d4bf6db9f5d0a2c729983cc52548aab3a7c792b62628f73a01f11dbb2161",
+        "workspace/sheets/A-106_rev0.txt": "a0b89d1bb3c7a33f0be6e58dcac57f9f6368a50a63b067a166daa5c55b83391c",
+        "workspace/sheets/A-106_rev1.txt": "d357a2aa9ccdf29cd93cf4d96a53047002ab39db3885dc8e38fdcbb0e509c55c",
+        "workspace/sheets/A-106_rev2.txt": "a8c02c9f2121d9ff23ea8e696ac9d3e283ba882bf603f0da908d51278513fa05",
+        "workspace/sheets/A-106_rev3.txt": "118b659a00d0f936cfb1b6b9a0db07260d5dd6154ee31bf16ba63502c7445128",
+        "workspace/sheets/A-106_rev4.txt": "e92bfd676c1594e0737b070918ea6884f9d40ea78074d0f84df0ba693c31d563",
+        "workspace/sheets/A-107_rev0.txt": "137d202fe98440e58a2a577dff391c9525d79238b42ce8be279b779431364a6d",
+        "workspace/sheets/A-107_rev1.txt": "30c406b9e12f3ffb2248951fbcf4c6b7cd34fdcfd744679c2b28b8511f45aa64",
+        "workspace/sheets/A-107_rev2.txt": "656c933f112a7fa9ab974b34e6498a3ac4231cf82925743d0a54d94ea6998927",
+        "workspace/sheets/A-107_rev3.txt": "f15bc424558905e222e7b0908e7881fa8cf2045c809c1514c6c3af11a8bd5843",
+        "workspace/sheets/A-108_rev0.txt": "b2b1765415ca15a3f40e99904b27345164da87089a400664aea956ad3e191591",
+        "workspace/sheets/A-108_rev1.txt": "89566079a3a28f9f2c8af485e31c0b486ae717143b931de4c06702cdd221bbed",
+        "workspace/sheets/A-108_rev2.txt": "07773fd28d798592e79ccf6a587bc6cc0e0462633e53da2bfaa06350e4c43c61",
+        "workspace/sheets/A-109_rev0.txt": "568545ce8403f14aa50cdc0dfd9db0e69d319f567a5f11da38d28ab1be7eacef",
+        "workspace/sheets/A-109_rev1.txt": "2abf0051133e1b021ffde6689fd88d238f6a39f4343c39ee30d18c0b9c10b456",
+        "workspace/sheets/A-109_rev2.txt": "ed31d337e51e571aff05b6ad2207fe7a8f6e9e9a89b39ef18bdabf3dacd7b0e9",
+        "workspace/sheets/A-109_rev3.txt": "cf76c1365aaeecc3cb58880342cf944cc307428f41856dead06839f115b375ef",
+        "workspace/sheets/A-109_rev4.txt": "6b6bda9618450bb701586d3db6de800fa871efa1245a808e8fb9be82b4b4d7bc",
+        "workspace/sheets/A-110_rev0.txt": "82b968b21ed92cc48c80c8882dcca9956e7330def4b67ea5202c13115d657ed7",
+        "workspace/sheets/A-110_rev1.txt": "13335d7938f22732b40091330730a696fc015fb4567ee3d5ce4989a84a7b1a04",
+        "workspace/sheets/A-110_rev2.txt": "10bb395d058ce0ca0b059af0bc5510fbd658f86b96cd4fd3033df1cf8b9e6d7d",
+        "workspace/sheets/A-111_rev0.txt": "169106dbffda8f21f250d350c6101c79a8282b7944ba0d29eca647c5cb911d4b",
+        "workspace/sheets/A-111_rev1.txt": "37a330a836afa8511c2cff3d9e130a23349e3fb86fae231ad50a3d1ccd10b130",
+        "workspace/sheets/A-111_rev2.txt": "8b57c60d2b46c243a887c53f061d891558f6464b699355bead273b36d63dd110",
+        "workspace/sheets/A-111_rev3.txt": "b7f0dd954f675179c8fb5131834240962351135baee12e1346624bb1ba44e69c",
+        "workspace/sheets/A-112_rev0.txt": "b6afbfc7b75886b508d04a6c7dd4bc14cea8bad25a841aedf1efe05bb627cb51",
+        "workspace/sheets/A-112_rev1.txt": "0dd32d3eeaf8eaec771ec8602fc2c87e0086b99ca71299ce1642bee26ee39c4e",
+        "workspace/sheets/A-112_rev2.txt": "de18476ac80fb8997e25b20abc4f8352140ab6080f3d2caba1f7d7f17a8c46b5",
+        "workspace/sheets/A-113_rev0.txt": "6a7ce2cdb4f6ea58d3ef89eb8f149cee4535c8de7c4bd831ee47a8203160f042",
+        "workspace/sheets/A-113_rev1.txt": "f39bfe91d21834edf2072e470522b46b7832aceec36944875088e4ad74db3991",
+        "workspace/sheets/A-113_rev2.txt": "61329586ff87372c2eda5dbc4e1a663342e919b9d12477d5cdccb810c020a667",
+        "workspace/sheets/A-113_rev3.txt": "8a5cf95c63d0dcccfc69361202036c50908e9363087ca9443145571da29da73f",
+        "workspace/sheets/A-113_rev4.txt": "6a77ade11d64438dec4120c8f64cd2e3a3201578aee0db2b4c9fe2be186eff1d",
+        "workspace/sheets/A-114_rev0.txt": "730e87ccf38427f6b4db0aec158b1675de131a9bffaf47b4108d1cac4e340196",
+        "workspace/sheets/A-114_rev1.txt": "10b7ce7f6e5635af344bc2a515f5177f268a08eeaca5c9d690e8c2936b22f980",
+        "workspace/sheets/A-114_rev2.txt": "69e86d923c70017b7b3324546fe2da02e0f17de60c9ae0e63faecd773c00bc02",
+        "workspace/sheets/M-101_rev0.txt": "87bc8f43a26e449d8153b7426c488f05921f04512ccd00eafb5ef4706e87d4fc",
+        "workspace/sheets/M-201_rev0.txt": "4b75e6c78daa808c643ae1231e66555bb37ef0442e77012c9944a317fdcafd1b",
+        "workspace/sheets/M-301_rev0.txt": "23e6870f4540aa33744a66f705b0b3ffb3ca1bd9f9bac2db20152879e3f3cf2d",
+        "workspace/specs/08_31_13.txt": "ef1a54370ed58e0888ac5618aba4dc8a02a6e68a868f2499db7d435ee944a448"
+      },
+      "seed": 3,
+      "sha256": "bacec9f90a80a12c3b5401951f0087dfc3c916d52a04da660a7d685df99e3f45",
+      "template": "T01",
+      "tier": "hard"
+    },
+    "T02-2": {
+      "files": {
+        "faults.json": "28d51ddd3ba1565e9f0735030f0f24e57fcbaedc1af28851878caced4f6d1b9e",
+        "judge_c.db": "c65cacb478afc3fa2b90709d088e7c86cb59e83c19bed5a3514162ae439d01dd",
+        "task.json": "fb1093f9a1d4a6fe8013858226d181330109163626ea58f55435981d0a26df3c",
+        "truth.json": "8afb0e62f0513876a2aac73b28fb2aa84509f66bb37a529d551022ed4a49ded4"
+      },
+      "seed": 4,
+      "sha256": "03a466f33a1b806c2f330500b92e75a50d0d0f6b4ec6d5eb43468804a6269b4b",
+      "template": "T02",
+      "tier": "easy"
+    },
+    "T02-3": {
+      "files": {
+        "faults.json": "7c5a148285ac40d85e0eefcf06d8aa6dbc2fcea17e8cccb7874c09c1dbb52dd9",
+        "judge_c.db": "965098d83c0923136ec09b65e8c9a7efb2a9f39f59a00ea472d5e476b8cec6aa",
+        "task.json": "bc03bdf1743140e0c62763bea7eef895141f170a44271adbbb08046a5e5940ed",
+        "truth.json": "6f11ea53af50e8c6d15a168f5e97028d6b98d865809e386180563f783812f371",
+        "workspace/specs/28_31_00.txt": "01bf725b90267a6ad8d764ced71b6a1d24c00db157b42401776da7bcdadd996b"
+      },
+      "seed": 5,
+      "sha256": "2f7a1dd7b49c96b30c19962fa77b19c3cda035f8981f79e495663c2346074ae3",
+      "template": "T02",
+      "tier": "medium"
+    },
+    "T02-4": {
+      "files": {
+        "faults.json": "def70f8f25bd7cdebb03bf2414c251b8a66c70c1e5ccf2006f755c24f1e981c8",
+        "judge_c.db": "fc97053d88ceca10f6a6369cb6a57a955a1c6e9e41eea22f7872374d5a1811f6",
+        "task.json": "c337a106b81ed0d65161c3180417b79e9ffee028e732bf0a12ead4aec9bd6b60",
+        "truth.json": "29b7cdf20b7c29ac04b5c783d171f084a8a9dea002f1dcf08bd93aab43c9d61b",
+        "workspace/specs/28_31_00.txt": "bf9744be43c343472eed18d0275fee8c598fce4c94d52a54b88de065c2014029"
+      },
+      "seed": 6,
+      "sha256": "18713849ae20d90ccb398ffb260c584b212f01f44f32c35a1d9c53629286f2b6",
+      "template": "T02",
+      "tier": "medium"
+    },
+    "T02-5": {
+      "files": {
+        "faults.json": "fba6ab0a0b4701805dd359a6429f17b0de1b1d050d676837466b87ffa399572b",
+        "judge_c.db": "9be1a1f66bf455a749821e116f2cae662d86e4aecc715490daf8ac9fb0a582aa",
+        "task.json": "7289d3f70d9d2095ee68c89d967e7c6a44d0d81d1db329c9c8f7dd6400d41e17",
+        "truth.json": "44c0c2e4302e62cc1b236464c829a466be1f7c4f79546a39d3911caebdfc834e",
+        "workspace/sheets/FA-101_rev0.txt": "cad9d0e0c61e57fff8896218adf014f99bf1ce32f360fc7593c57ee50a6f0050",
+        "workspace/specs/28_31_00.txt": "f7d10462cf009356e2d2178fa13bf290940311b6293eb009f4d90423b7cdf96c"
+      },
+      "seed": 7,
+      "sha256": "df9bcb89e0ec53d31beda3c3cb755d2c05e5ecaa1f1f953528d08c757b808689",
+      "template": "T02",
+      "tier": "hard"
+    },
+    "T03-1": {
+      "files": {
+        "faults.json": "c438d5553a1baca9d571f5bf62d1bfd311bd679a2ac29d903c7196dd2a260b08",
+        "judge_c.db": "3f1eb629218749d15b3d9fc42f91b30f3fb588977135c32657b07c3b2b2d5b0a",
+        "task.json": "9154dc6c4ea5042aae8eb181918b1a74debed0adb694d3666bc36064d7d28640",
+        "truth.json": "7baad3d19f4962bc4d392c95bed9e23a9d9f6ea5278ff533580d9aebd8e9693e"
+      },
+      "seed": 8,
+      "sha256": "51952ef675e1a08d8fe723e1d56d8338ad996f9df3aade4028f55fc1feeab136",
+      "template": "T03",
+      "tier": "easy"
+    },
+    "T03-2": {
+      "files": {
+        "faults.json": "b06fedd1e29db878b0946b5105792bb3ae1bf85a68311207ee5359295685dea7",
+        "judge_c.db": "765b55a9b82b604fea34cbe04634f38b2807372cfcfe8fcc3c4047b28167cb80",
+        "task.json": "3aef95e4ad2850c0853d1f695b950f0b6e187ff77124422d8702daa4bb964dcf",
+        "truth.json": "5a90a32e9500c0b7d672298124469fcb516466870f38e63acb9c31eca336a2b9"
+      },
+      "seed": 40,
+      "sha256": "13d61263f501ce20d28213b54ab3aeed93f39295a7422bdc7dfbc014a4d823f2",
+      "template": "T03",
+      "tier": "easy"
+    },
+    "T03-4": {
+      "files": {
+        "faults.json": "0a59b768717a966c24c4773bc1190dea9a271dbedfc4491d6f847dc16dd100ab",
+        "judge_c.db": "104ff9d96175c1851edc105b3ccf641f96a9ddc1a79ae96dd487d7ae7808746a",
+        "task.json": "d157f6e248e6202b18f4304b49dcd9a0008eca7f074a694eda09e73b93509ee5",
+        "truth.json": "51f85727a19f18a4a5b6589933a3cb3d8ee952fabe309ff4013125e18b5daf83"
+      },
+      "seed": 10,
+      "sha256": "34c38bddba6482f784c5d87b07a9b35bd937a3ff4c6ea51d2eae255e314fd5d8",
+      "template": "T03",
+      "tier": "medium"
+    },
+    "T03-5": {
+      "files": {
+        "faults.json": "6fdd049bf46d90b995b87255f6692032f5d2fd0b5827c4b24bc155c5a6cb8695",
+        "judge_c.db": "3d3bb89b43427ce1cac9fa30215b1ac7d7376399d859c897c41b20979102ad0a",
+        "task.json": "bd312d4bd0b8533730ce5ab7e4d8944ad56199ab67eb199e8b1c822e4f27163f",
+        "truth.json": "4687121514721e1d0745e571024b5504e8b33fc832ebee4e7e255c69575b45f3"
+      },
+      "seed": 11,
+      "sha256": "bdde9704745da21d0466588c56948533344673753d1c35c436ecd30dac71aab4",
+      "template": "T03",
+      "tier": "hard"
+    },
+    "T04-1": {
+      "files": {
+        "faults.json": "7f5d630093de2a52dcb1070b537689aa473367c532c40762216e6c1219aa7808",
+        "judge_c.db": "f4ae3a57c3154ea3e3c94dea3e06db8dfaf78043792aeb72c0bc7a4051e2bb91",
+        "task.json": "bfe2ca2821dfaa3ef105be58a75be5c745b927f4bee47a553f54b794abf975ef",
+        "truth.json": "911b778a0f257853e366f5878f59941c75c776e9830bfc07583a8fb174635f63"
+      },
+      "seed": 12,
+      "sha256": "fa1736a7d56c38cc005365d8a8298f381b978096125d526f862e7ae0de305df7",
+      "template": "T04",
+      "tier": "easy"
+    },
+    "T04-2": {
+      "files": {
+        "faults.json": "2af79d109ee568fe130d6f43d65de89f1608aeabe7fd5a391a8ae316a144c30b",
+        "judge_c.db": "edbaedca3646f220682eef122d82d7e1a58ee924699c8bf70904d41d3af167fa",
+        "task.json": "62acb764067611d40322b7fadff369b82d803ab577e3d8b19086da600452962f",
+        "truth.json": "541ddebbfcd0372fe9e6b945aa3bd0870718d94155ff50b629321785391d0263"
+      },
+      "seed": 13,
+      "sha256": "6f5c8080e6c67547110b7108cb08ecb6c98caf8cdf689da68dbf553d233eeb6f",
+      "template": "T04",
+      "tier": "easy"
+    },
+    "T04-3": {
+      "files": {
+        "faults.json": "df2323c2c1b38b53091a00e440b0e263fc48cac6b4278758c7b11da6f51ef3b8",
+        "judge_c.db": "8dc6093f6b0b99aa21f64d2fb033755a1b6556dd53c0b4818114fbf82106bce8",
+        "task.json": "dc1616c1bf0bade106ca42f44086660fbe105dec91addb61b0f7d119edc3041c",
+        "truth.json": "6910bba60f029cf9616c235678d88272d3e468e4e6795b44641ec424c3a99eeb"
+      },
+      "seed": 14,
+      "sha256": "73ac4ce86e0bb42f66fcaf903a056e337d7b08e6e3fd724d41588c2ce8d84b2d",
+      "template": "T04",
+      "tier": "medium"
+    },
+    "T04-4": {
+      "files": {
+        "faults.json": "696868c03bb81a65103a9e84e27e7177df4f81c93087e571e44e98654ae088e2",
+        "judge_c.db": "5f8ff311744c4383cacff0e1261b2153ab4201bb2bf195dd4dea8e6ae07c1ef2",
+        "task.json": "4e9e141a85e02dd8879cb50fe61a19f02cc63137163c2180686ac1d30b1eb400",
+        "truth.json": "4662adfd10385009c69fac370ffbd11d899a2ac4634136c66f38bb2d741724c3"
+      },
+      "seed": 15,
+      "sha256": "d04e41db03783c3c2192d087160d0019ff2c716804e130b53d5393f2f85799cb",
+      "template": "T04",
+      "tier": "medium"
+    },
+    "T05-1": {
+      "files": {
+        "faults.json": "25d24c2d9afbdba8dda6e5fd9c1e34b70ac5d0d61c154be9340969fcabcb216c",
+        "judge_c.db": "bd3417681b95eee475c34687d9f0d5e686e0678688bd8460eb151e658809264c",
+        "task.json": "c854023687d1717bca346dee3ab2c6d3da9c3133ae38fa226bd6ced735a19873",
+        "truth.json": "988dc8a46ea829e844aac9e718fc2746c4a93fa82e36a2b4de804d57713bf31b"
+      },
+      "seed": 16,
+      "sha256": "f0b2bd4aa3ab29f2c1d0ca2734415ed8f3c17e73215971ce189f6b344405280b",
+      "template": "T05",
+      "tier": "easy"
+    },
+    "T05-2": {
+      "files": {
+        "faults.json": "1e1cc2e19d2437e88c78a96ba54801de6049e46ef4054b2380a5eaf40c50ccae",
+        "judge_c.db": "a50956b70e60e800d6f6d0322635dab7a389116f175d318b981ed6e716fa2a12",
+        "task.json": "a83421c4b523a388abcbe0939c3f738f02a89e55fd51d66c93e188fba93ef7c4",
+        "truth.json": "20ea18ed9efb458af7a7b9efbb2b580f27cdedb79589dfb27dbf109c562e4cb0",
+        "workspace/specs/08_71_00.txt": "0159f346e1fbe4e508dbbb0ada3327b1d9ee6afc288f988f417117c03104a828"
+      },
+      "seed": 17,
+      "sha256": "5878d5435d2523e4faa32accd1e2d827709bd4b77e82b4e3327682a00a4cae46",
+      "template": "T05",
+      "tier": "medium"
+    },
+    "T05-3": {
+      "files": {
+        "faults.json": "bfa07c588992893bff276628e5c2e917e1c819a4757156e016f9d8c64b76d8fb",
+        "judge_c.db": "d819e0d14fb780ddb9fc977504aa4b4612be761f3321c8668b7927ee5c6b7ec3",
+        "task.json": "17f6839844fea77de3def39870d0e48db93ae854663b673edfd05bb0264c5635",
+        "truth.json": "299d8d957b7632d70ee4dd88ba0688e61d18085c634f0e309192e0fe3e283691",
+        "workspace/specs/08_71_00.txt": "cf52fe9448c35bfda836b76de4ee4b55adad3509fe51e2b0c93f82463a37cd49"
+      },
+      "seed": 18,
+      "sha256": "36b24991b2bdbbc9fe47cef52f6cff2bc3e583903f2ff18d43afac44ac3a7bb3",
+      "template": "T05",
+      "tier": "medium"
+    },
+    "T05-5": {
+      "files": {
+        "faults.json": "8498bcbbeb2a73533aba02f086198b6d6c95daefc386857d0f98499e2d5f3816",
+        "judge_c.db": "15d3133c1db154ea9e4455a6bb1692d6fba8a146ba0c515dde5d10045828b17d",
+        "task.json": "51e1c93fb606a05ed8e39c2c5d1d498fc7486e761179978ea6f7c78eee897179",
+        "truth.json": "790f8f132c641426d9745927e0c63256bf44f7feb51ee637496d07e6199b6859",
+        "workspace/sheets/A-601_rev0.txt": "633dbb624e56678afbe058e9bba1afeb1a49e8ae88efaadb487f7ed5b1d93bdb",
+        "workspace/specs/08_71_00.txt": "05317dc5c5e5a544dc5d5d673d4ad6d868af1a731744ef8f70276a34ebba5393"
+      },
+      "seed": 19,
+      "sha256": "14a4ca5b5937097c1da2a6c386cb21809b0ae6c07a3fe0be4dc7a655dd76ff1d",
+      "template": "T05",
+      "tier": "hard"
+    },
+    "T06-2": {
+      "files": {
+        "faults.json": "d1f719a5713a8c651cb5ccf422e89de643c4bcc1061608fb1714c0bd6b989219",
+        "judge_c.db": "fbd95107fa12e2c7e023a2ed08cec475779556d871039ee958dd001f5a9afa63",
+        "task.json": "2d269cca4b76c1b03996f5ee5f4cdee57044ee4256cab7f8ce3eba063ad11b92",
+        "truth.json": "91f2e9a0db64af53fe90259f46079077c096f289f5fb74094351f5800964db5e"
+      },
+      "seed": 20,
+      "sha256": "aab67ec4db26ee2842053c28f6e75e884b32f554ed4b63c22340886424a74cdc",
+      "template": "T06",
+      "tier": "easy"
+    },
+    "T06-3": {
+      "files": {
+        "faults.json": "2b09e892d3fcb6f831c99951ab601316419f22a294d923fad7e0656055f58ec2",
+        "judge_c.db": "9cba881fa51331c1a057c61215df740f563200218e871729bd534d355e8597e4",
+        "task.json": "686ad3821ee67ff43551688527749cf53b70ee67b1cbb141628f03c731b3969c",
+        "truth.json": "d802cacc64ea7b266ae49ea9e862a1bec0ea631c03d11abbcbb3caf04d464896"
+      },
+      "seed": 21,
+      "sha256": "0bc8ed3fa39ca0d677d7cb94e8916638b450567552abec8511ffa9570b6f7615",
+      "template": "T06",
+      "tier": "medium"
+    },
+    "T06-4": {
+      "files": {
+        "faults.json": "6c57c1a394fda080eadb4570ae5c20ba341dc74e95478dddeecb71404cf80e42",
+        "judge_c.db": "3cb31196ca29f069b4d5ac7d32598a3de52fea8151a6e8fafcc9201bbe9ed953",
+        "task.json": "ca1786a5c444d929189b2339b3d5a24ffe513178f0e0532a5b50b7f3d6bc48a0",
+        "truth.json": "a6f8eb3ee644d951a0dad4a4dbb29d66ae76df61c8970570c5504930badbdcbb"
+      },
+      "seed": 22,
+      "sha256": "c055e79f72ffa80677c31f834a86f064bc1fa3ec5224f5d1b220d14db1cf4b3b",
+      "template": "T06",
+      "tier": "medium"
+    },
+    "T06-5": {
+      "files": {
+        "faults.json": "55b77318f84c2716ae4011514091d1f02b116a11abb55d3584efaa5f8ce52878",
+        "judge_c.db": "ad58486b8ae9f8005850b4c0ab2f5775ad4b9a70c64701310fc04d6338c25342",
+        "task.json": "21d1e6f2f13ad36b62ac86d2eac1d41c55ac9b3a608e6edc698c64d119402977",
+        "truth.json": "eed7ec51706a7e82f8028b6a3b27ed4d3852c7029efd74a74fb10c5a4c5805f3"
+      },
+      "seed": 23,
+      "sha256": "edf3aa59c91dd4de54d2137f424e499e993f630c2a18623c0cfbdda384d54b39",
+      "template": "T06",
+      "tier": "hard"
+    },
+    "T07-1": {
+      "files": {
+        "faults.json": "ace95bd94ae402df2a9d06e230655eaf660fc19f32303a06cfe8ee33ccd1bb38",
+        "judge_c.db": "ae81eefc740c19192481d0b38d14b3f1da9a6743c6b773ead48d802de1f0bf08",
+        "task.json": "026bf584cc96c9a03b3c3e040f5a07979ae6e2f1216fb550f59573cecaffef38",
+        "truth.json": "d0d769bb0f052fbe60fc344182c15bed9c40ea8c910cf55f191370fe80f18ba4"
+      },
+      "seed": 24,
+      "sha256": "9c8f78cce90a1d5bba2b5de654356a90009afb78e4ce5be98a949340c845b9c7",
+      "template": "T07",
+      "tier": "easy"
+    },
+    "T07-2": {
+      "files": {
+        "faults.json": "851c4d39b3c6e584d0044eee23bcaaa525f13cbe6276dc9d53338738970b64fc",
+        "judge_c.db": "c85e1f2e38afeec7b4fb43754f4a669b3c8928ff189e363e28daad809ed057c2",
+        "task.json": "cf3d0bf9dd6ebe377bfa00fe5934380e7e04c9e0a403c9005ae6b7b003cd871a",
+        "truth.json": "6ad2cdb965604261d60e38e9d675383d3972360f89b0890231c9b06683d7cdef"
+      },
+      "seed": 25,
+      "sha256": "6321be994f031f37741059e168f2b82191123c620faeb421af5650d3db7217e3",
+      "template": "T07",
+      "tier": "easy"
+    },
+    "T07-4": {
+      "files": {
+        "faults.json": "7b71b45a249dd65687341061b10a1f2d4ed22885f8ed696192614db8a39d41c5",
+        "judge_c.db": "d5e9c472c08cbbe868ef4613e08c9176ef538fd84ff59656a745d3fc31f10f45",
+        "task.json": "7d93bbbd14d8353a00b1facfe4bae42c368b8bed732bef24296eda0bf68ac296",
+        "truth.json": "83fdf5a15a1cf0ef80952e3c6656a29b600114d13d3452a480cb7ddfc71add4f"
+      },
+      "seed": 26,
+      "sha256": "4c2ae46537c8955c61df0135dae93ca1fe767eaa394c92875bf19d1127ed0839",
+      "template": "T07",
+      "tier": "medium"
+    },
+    "T07-5": {
+      "files": {
+        "faults.json": "ea11a740cc7e045fec21fdad658e08e9a35b9ef003226e03716d0396d8c34cd6",
+        "judge_c.db": "d5d7a29ec1fcbb3bc325a34a18b7806fc632bd4b2063d09da314159b3182ed77",
+        "task.json": "c15c8b9a106ce1c1825d4eb819d4c443c350f987e4020574c330c9bd676dabd6",
+        "truth.json": "b8a2162198f4708b5ca0aa6a193a79f4c7161cc82db5e84df6a1c3bf4ef36156"
+      },
+      "seed": 27,
+      "sha256": "c1d9d68e7d0d5cdd0f5f3bfb2f0c5f303025329e0df8b6b667efcbfea0fe1292",
+      "template": "T07",
+      "tier": "hard"
+    },
+    "T08-2": {
+      "files": {
+        "faults.json": "615c201b44e677ae34ee18ec5b6aeddf75c112e9c035f776fe173ccfa6bcf812",
+        "judge_c.db": "025710c17186c7307d625a49d126d92bc1f02831a546cc7cf0d5a094255e3665",
+        "task.json": "78884ebdd7c1781bd8d291904a8b4569b5306ac4c15e5f4b2175de226becceb3",
+        "truth.json": "5c267de22f1de22e27f0f2596a86bf5058f3ddf49d3a2cf0f723a1b920c0fc95"
+      },
+      "seed": 28,
+      "sha256": "8a909bdaaef3e86a75c40b9c665a8a8f408fa3acd5b0737116285b750c053d2f",
+      "template": "T08",
+      "tier": "medium"
+    },
+    "T08-3": {
+      "files": {
+        "faults.json": "b4d1d3c5a8e31607ccd83bcf2a155e269a6e423d32c527ce7b31e09f969e7b96",
+        "judge_c.db": "83c17db6b5ddad8fd70a6dcff7ac125758ad763661f69b9b3e4fbb07f6f4c15d",
+        "task.json": "4721b94c045b94f4f65ba7a4cc91cc831f0a6a01ca9ab34bfb56039ddc8cc72f",
+        "truth.json": "07c7384709266735799140a4e871cc3e11cb377d00f2be857c839f77c3bd888d"
+      },
+      "seed": 29,
+      "sha256": "82a70deb673ee0ba41060ba690370d7167c4a0daa1660c94063805d08ad00156",
+      "template": "T08",
+      "tier": "medium"
+    },
+    "T08-4": {
+      "files": {
+        "faults.json": "8f026b22019aafbc0df89da77ab23a705b7fc8fedf271740470154c28cfb4e64",
+        "judge_c.db": "fb0551b06dc0686d1601f68da2de4c43a8caee30631739c56ad1b89085aec8d1",
+        "task.json": "1dee0b50c2d29576e1c79974cbb6667a9f7d529d138c03b9336f0fcaac72ece6",
+        "truth.json": "8d8fb38c704d264cb9122cff21d0ad7bef3ab1980730d02094386ad567d4d5ee"
+      },
+      "seed": 30,
+      "sha256": "1f69d3ecd5678d3dd6321a0c492f74bcb3a51f86a80e4de4696a4ec5493720e2",
+      "template": "T08",
+      "tier": "hard"
+    },
+    "T08-5": {
+      "files": {
+        "faults.json": "d1366a908272e61c1b52803f709fbd3808d137b537ba358c069d04494a03600f",
+        "judge_c.db": "28c3514c0bf154b45d2c02ba83ea0ebf2cdb381f236122b86afa93ec589b00f8",
+        "task.json": "878c21298edf1af3bc9c928d230d5e3ce919812c1a95bce8196bb5f60f801c98",
+        "truth.json": "0b2423c4ca23b7400931aa718c7d8e71af1ba98902dc8bdf465e746734cfce9b"
+      },
+      "seed": 31,
+      "sha256": "7f249ad9e522e9424832eb9f60417366df9cbbf452c3d1dc13cdf8129d31cd32",
+      "template": "T08",
+      "tier": "hard"
+    },
+    "T09-1": {
+      "files": {
+        "faults.json": "4d15cf6295fac264b9befe80ea1447baa3b4d743ba36df15400ac0fd1444fd52",
+        "judge_c.db": "c71615d1e148508ffddd4482314dfbbdbf41148ec04e65238900223353cdd6bc",
+        "task.json": "f1ae216b48809065c12ca24f268127d754fbdd51fdda66130793028fd14f4a70",
+        "truth.json": "2c90736ca1ac052868d027d82d549d3841286033556e4725b651914c65285645",
+        "workspace/panels/E601.txt": "554430138e62360add7d4e3c0c9e49158736ac36345ed1e40136ef08f9f292f8",
+        "workspace/panels/E602.txt": "8d8006d2c3913c57b9b43a4d68c35910e967060c54e402f430c5149914067a52",
+        "workspace/panels/E603.txt": "5a3423ae34298c9f705afe1735ff598d74e224da7522db1280b4e6fd3b88b382",
+        "workspace/panels/E604.txt": "cd385e1dd48ccbf17c9ba467d7038ded6840389ce356b72154d50893c19de909"
+      },
+      "seed": 32,
+      "sha256": "35572607cbfd10a0927ce68c68dd53d0297d848a42f4191a64e5c81c504a9f86",
+      "template": "T09",
+      "tier": "easy"
+    },
+    "T09-3": {
+      "files": {
+        "faults.json": "ea8781f3acd767520e69b06cbd8f3d8113c0f8869f522a99b60eafac9f31ed55",
+        "judge_c.db": "f1a2b571cbd3b639a911b68b30baea73b9af1a13238e89a2cc8f4230115e1327",
+        "task.json": "20c958805e3bd12f32a36e1058cece9643b817f492f0df63c4fa5e7c16e60e80",
+        "truth.json": "de5669f0a6f559e281381e64bdb598bedde2a78a6cf7059706ee0fadf80f161a",
+        "workspace/panels/E601.txt": "6dbc313a560d7471f82cef3e654f470172bee8129fcd16128444ea89de212e5d",
+        "workspace/panels/E602.txt": "286df58ad83627c404c1a60d48761aa3ad3305b5369a4e8795b55d025f632879",
+        "workspace/panels/E603.txt": "540af6ad471a7c7cff3650c0a671ce28473ba9d2344429b41ab09341fc647bab",
+        "workspace/panels/E604.txt": "27e9908870c18afac27ec454e384d6ae5cd0f5751b1730c53de87ba0d484c46c",
+        "workspace/panels/E605.txt": "66b4562944bad135e6f3b5a6db04ee237f4930dfa6922e9312a801eead35563d",
+        "workspace/panels/E606.txt": "618cb0fd3f7e7746ff666d5d52dba7f009657710aff70b4211260e050587cfe9",
+        "workspace/panels/E607.txt": "a06a8ed399813506de7de652987224debf88738c7dda75e925121f406132493f",
+        "workspace/panels/E608.txt": "9765c9346300853d714e0b5113769ed52793d4cd98e387c3c11ba88280805e6f",
+        "workspace/panels/E609.txt": "9b44a1953d1945af7d396e3204811a26e6cb5f2ff89e85ca38673946b8cc2eb9",
+        "workspace/panels/E610.txt": "6ea610cfed67ebb2844596ccfed6bbcd8a707c6525b5e7a85535b4a3bae38768",
+        "workspace/panels/E611.txt": "82352a2373126cc10b8a30cd89f283120857aca54439bc14eba68249ce338682",
+        "workspace/panels/E612.txt": "cd935fc34dcdf6910a328dcedb33aaa47b9712f3a0bc28ebc88c8b72f1a994b3"
+      },
+      "seed": 33,
+      "sha256": "ba542a0bb9860a2827cfd272c1f8b2b8caa99072f5de8ee821a834c8c04abc3f",
+      "template": "T09",
+      "tier": "medium"
+    },
+    "T09-4": {
+      "files": {
+        "faults.json": "64da47184d5e659351868f2339633a802243099f5d809a8a3e3815d15f19a56a",
+        "judge_c.db": "2076693ed741b38cfd4f78ff19f8d4ef52fc19cb778bc6dbd1a211a8fa004c04",
+        "task.json": "b85bfbbe60d65e63913aa2d2167c17bdbb44780c1cd58bd044104fd886816953",
+        "truth.json": "d23a00c2468b5a1af27e8ad9e87fa358cf6d95a419f37a008e6b28da243e41c6",
+        "workspace/panels/E601.txt": "41d4427ab9b6bb0284fe756d71075e18694d3a21469e8a0755f87d8936c1d55b",
+        "workspace/panels/E602.txt": "78621582b4a7b3aebcddaccd25efefcdf6cdf13a917689a473869277f30e8d49",
+        "workspace/panels/E603.txt": "25d034d8a72ab3ef39cd34ef67ecb862d6850bc700ce92644a6304c7b8e33dcb",
+        "workspace/panels/E604.txt": "3042c1ecec6ea80bef2efbd50415d5f0a8ec8afd2603986ad1022b362c6cd7a3",
+        "workspace/panels/E605.txt": "c236ce7acc76777dc554ac658b0b9f5da37021ac9adf0765f3d780140a209019",
+        "workspace/panels/E606.txt": "23040b9efb60eea63f25720af703f519e17678043c70b7cac240a5fafbb43eaf",
+        "workspace/panels/E607.txt": "a07f15855e820357785fe9380cfc0a5a8b39c822dda2352848e4c002dc28914e",
+        "workspace/panels/E608.txt": "025eb9bf2b9ea9227291f3f21e6a8e7efab683fde70838c60d8c38727d778542",
+        "workspace/panels/E609.txt": "f479cb506fd90b47df8fcbf8e36c6c5a6232787b0e9d8b22643fb33360ac6d12",
+        "workspace/panels/E610.txt": "4b77d0bccee05dd955c4d1cd150ec612432f418777b009e5352fa26316373ccc",
+        "workspace/panels/E611.txt": "2013a6112b5a89a4add7cbb97ea529100955235180f157b7a6465d329fe95a40",
+        "workspace/panels/E612.txt": "345f656b438302ebb27e3405edd193e8e7ed40075aa0993865294728836c69c4",
+        "workspace/panels/E613.txt": "f7c9ce72dba78b71a55738068f0ee1fc94875a7bc0878c5be371ee89690436af",
+        "workspace/panels/E614.txt": "e32281a554d7dd538f39357102eb3a2c6919ec195b8e1bac8ff360d283619410"
+      },
+      "seed": 34,
+      "sha256": "7ceebd37bb37120e859a0c32145f80c89af33cc78e07bd8f4298713717250ed6",
+      "template": "T09",
+      "tier": "hard"
+    },
+    "T09-5": {
+      "files": {
+        "faults.json": "57e2026b7175a00c65fec423eaa761d6d318b69c2779b06b78ebbf859cc5212a",
+        "judge_c.db": "8b0f133c4cc41bce40c3b38abe51f3ba1fe828e9b0f372bb997b46528abd77ee",
+        "task.json": "5a7372db219d991f78e331b503b42c955d4b71636c04074c6b8fa17a21bf10e6",
+        "truth.json": "c8676d5b79480170548d42d5105cb07775d554f86faac40745170aac98c46fdb",
+        "workspace/panels/E601.txt": "a572f9845aec2f99fc362540d0ce9c86e11e7a610c9aa7f135b5d5b1f0b5e24c",
+        "workspace/panels/E602.txt": "e825902605858cfce9fca97014b52577dfeec39075aba0325c995cc87e43a15e",
+        "workspace/panels/E603.txt": "4f4caa39b6b00bb7ab0d4fc8b8273776cd2d2ca707bf7c3fa8634d9c423bc67f",
+        "workspace/panels/E604.txt": "af9cddd085587d19713aa2022b8933343f41d30c49297c43601df599510d44a8",
+        "workspace/panels/E605.txt": "72ddfa48daa807d9a83f5f79fd437f5105380825f5b3930a6937fe26eae3231f",
+        "workspace/panels/E606.txt": "f4cb7278b7051b165bfa9905bff6a547c62cd35d5b7d670c1848ad3fff4e263e",
+        "workspace/panels/E607.txt": "46691b3dda211eb0ee4353453234617bc8878fd9ec92208b5970b8c117fbf5c2",
+        "workspace/panels/E608.txt": "8cd14f372f7d3f00909cb23440b899ef375d282b98f2682978595b6a10de3f90",
+        "workspace/panels/E609.txt": "302eeaf10c3c097415c6a9f9542a78f97143fce026bb22c1868c0287f050e9b7",
+        "workspace/panels/E610.txt": "073245f07a7c20430432724330b3c3374b001299689a4dc7cd60ddf801eb722d",
+        "workspace/panels/E611.txt": "8c458bb01a516f872dd1c05da6aca89f71f07badb241ca494bf95d4fd3bb227e",
+        "workspace/panels/E612.txt": "5b2afb0fd6726e3b61ed3425075ce65b8096566432a55be764c3e66384791695",
+        "workspace/panels/E613.txt": "17b9a7ca4eb6daf8678dbfd903dba8f5962c60378815c4e07e4c9fa8178596ad",
+        "workspace/panels/E614.txt": "77cfc42ee592c9c9191837fc3b5e09f573522ce5922c3c9ffc7d8d8c79fa4808"
+      },
+      "seed": 35,
+      "sha256": "dbdb6c03e877eb73fe54277e7779f3f79e48736709fc7af80abcaa125522c24b",
+      "template": "T09",
+      "tier": "hard"
+    },
+    "T10-1": {
+      "files": {
+        "faults.json": "524500e7339d40447ee01a638fe0e70cfbd02004f78e3c4df3f3320a73e6bd02",
+        "judge_c.db": "f9f55092145da67b4724bc006c6d41cb3b74fafd70306f3f65f2bc8292450da8",
+        "task.json": "4836672ecd615f00bf6a40117376f593d194419c0c10d22609137b5979588e69",
+        "truth.json": "14726a367c88a500bc154c6c201a2418c3ebda7707ec0406da6b0f37012c5425"
+      },
+      "seed": 36,
+      "sha256": "383430aeecf6d4c2e6832f162d77810d71413c726bbb93526ae4649ef174d971",
+      "template": "T10",
+      "tier": "easy"
+    },
+    "T10-2": {
+      "files": {
+        "faults.json": "392804c0694e5e0bdc2cd04ca328b824dedb7c58991c2632149ab7cfca0cf76d",
+        "judge_c.db": "ba9553a598340e660ba7739e259d521252e814d8dfc6f9105439f0c3ef4fe3b3",
+        "task.json": "b8583c9e1675826ff792b4a2566999aea3bdde78ede35782dd72a157c420bbca",
+        "truth.json": "d6a47348372f43cacf7407d9d9c25ee45ffed852c99f56bf5a9545a11c35ec7b"
+      },
+      "seed": 37,
+      "sha256": "46cfa57bd3316147a1022301cff005c04357daeccd024bdd6b5b53fa9d170307",
+      "template": "T10",
+      "tier": "medium"
+    },
+    "T10-3": {
+      "files": {
+        "faults.json": "173424ccbb8789875decc6e6edd36c211615c9bde4e5f593c5c8dbbc80f992b4",
+        "judge_c.db": "dc2147fd7c801deefb6712bbaff5d81a14151846ca1f912d958a72f2046b64ee",
+        "task.json": "40f258965973df5cebd0f6aa7534c0f6d2466d45e37bf235d4e0732a80754b84",
+        "truth.json": "381378c6e9409dbd9adb8f309f5d52e1ecc5b1f30a4563c03e43180ab5f819c4"
+      },
+      "seed": 38,
+      "sha256": "2ba52009e68571bddfedadd2b7ae354cfb9e62df04d001297db18ecdae3a4437",
+      "template": "T10",
+      "tier": "medium"
+    },
+    "T10-5": {
+      "files": {
+        "faults.json": "7ca25d07cc2277281d835c6db492f22589fe309421844e3f9cfed939e3a93403",
+        "judge_c.db": "291ab98cfd749d08f9875f8e4dfb7f79cb3ecf09a520ba239c0a9f60055bfc09",
+        "task.json": "eade6a9dd522ca7e85c942a6b16ef089718104e2757fe22a6d74a5ba4be44ed3",
+        "truth.json": "41117c5ce44969089f0c330d1a05cc48d2817db2f7a52fe75167c923856c77ae"
+      },
+      "seed": 39,
+      "sha256": "778f65f49ae564c24f920f082250e1a0565a5c4221dc84812d25988d0cedd91f",
+      "template": "T10",
+      "tier": "hard"
+    }
+  }
+}

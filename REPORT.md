@@ -123,6 +123,10 @@ The holdout results stay aggregate per model. On the 10 holdout tasks, Haiku pas
 
 The results cover Anthropic models only, because no other model family ran on v1. Preflight check 6, the difficulty band, never ran as a gate in v1, and [evals/preflight/report.md](evals/preflight/report.md) defers it.
 
+## v2 Stage A (v1.1.0)
+
+T11 fails the v2 kill gate, because Haiku, Sonnet and Opus scored 1.0 on all 18 rollouts ([spike-summary.json](evals/v2/spike-summary.json)). T11 documents its write contract strictly, and the result fits the field-name artifact explaining most of the v1 T08 gap. Of the 19 T08 rollouts below 1.0, 18 posted note fields the app dropped ([undeclared-body-fields.csv](evals/full/undeclared-body-fields.csv)). T11 is a different template, so its result supports that reading without proving it. [docs/v2-stage-a.md](docs/v2-stage-a.md) gives the method, the controls and the disclosed limits.
+
 ## The expert task case file
 
 The case file in `case-files/expert-task-01/` holds the expert task that came before Judge-C. In that task, a VA construction administrator reviews a contractor's ceiling access-panel proposal against a public bid set. The model has to place terminal units from the HVAC plans onto ceiling plans and catch schedule room conflicts.

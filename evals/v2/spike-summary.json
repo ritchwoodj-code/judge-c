@@ -1,0 +1,99 @@
+{
+  "plan": "v2-spike",
+  "pass_rule": "score == 1.0",
+  "rollouts_per_task": 3,
+  "inputs_sha256": "b027243f2bd6740ad2d2960251a84dd0cd53ae5ea35d92e2f389bd8793053cf1",
+  "inputs_files": 38,
+  "tasks": {
+    "T11-1": {
+      "tier": "medium",
+      "seed": 0
+    },
+    "T11-2": {
+      "tier": "hard",
+      "seed": 0
+    }
+  },
+  "rollouts": 18,
+  "passes": 18,
+  "voids": 0,
+  "retries": 0,
+  "list_price_usd_total": 3.23,
+  "models": {
+    "claude-haiku-5-5": {
+      "n": 6,
+      "passes": 6,
+      "mean_score": 1.0,
+      "list_price_usd": 0.08,
+      "tasks": {
+        "T11-1": {
+          "n": 3,
+          "passes": 3,
+          "mean_score": 1.0,
+          "turns_min": 31,
+          "turns_max": 32
+        },
+        "T11-2": {
+          "n": 3,
+          "passes": 3,
+          "mean_score": 1.0,
+          "turns_min": 38,
+          "turns_max": 41
+        }
+      }
+    },
+    "claude-sonnet-5-5": {
+      "n": 6,
+      "passes": 6,
+      "mean_score": 1.0,
+      "list_price_usd": 0.98,
+      "tasks": {
+        "T11-1": {
+          "n": 3,
+          "passes": 3,
+          "mean_score": 1.0,
+          "turns_min": 31,
+          "turns_max": 34
+        },
+        "T11-2": {
+          "n": 3,
+          "passes": 3,
+          "mean_score": 1.0,
+          "turns_min": 36,
+          "turns_max": 39
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "n": 6,
+      "passes": 6,
+      "mean_score": 1.0,
+      "list_price_usd": 2.17,
+      "tasks": {
+        "T11-1": {
+          "n": 3,
+          "passes": 3,
+          "mean_score": 1.0,
+          "turns_min": 29,
+          "turns_max": 33
+        },
+        "T11-2": {
+          "n": 3,
+          "passes": 3,
+          "mean_score": 1.0,
+          "turns_min": 39,
+          "turns_max": 43
+        }
+      }
+    }
+  },
+  "kill_gate": {
+    "opus_hard_max": 0.5,
+    "opus_hard_mean": 1.0,
+    "haiku_mean": 1.0,
+    "opus_mean": 1.0,
+    "opus_hard_ok": false,
+    "haiku_below_opus": false,
+    "pass": false
+  }
+}

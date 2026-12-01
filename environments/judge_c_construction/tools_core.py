@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from .app.db import API_ONLY_TABLES, api_only_authorizer, refusal_message
+from .app.db import API_ONLY_TABLES, api_only_authorizer, api_only_tables, load_contract, refusal_message
 
 READ_CAP = 256 * 1024
 WRITE_CAP = 1024 * 1024
@@ -181,11 +181,14 @@ def write_file(path: str, content: str) -> dict:
 def sql_query(sql: str, time_limit_s: float | None = None) -> dict:
     """Run sql read-only. time_limit_s of None means SQL_TIME_LIMIT_S, read at call time.
 
-    A read of any API_ONLY_TABLES table raises ValueError that names the table's list route. A read of
-    any other table outside app.db.EXPORT_TABLES raises ValueError too.
+    A read of any API-only table raises ValueError that names the table's list route. A v1 task's API-only
+    tables are API_ONLY_TABLES. A v2 task's come from the contract.json beside its DB. A read of any other
+    table outside the plan and app tables raises ValueError too.
     """
     limit = SQL_TIME_LIMIT_S if time_limit_s is None else time_limit_s
     db = os.environ.get("JUDGE_C_DB", DEFAULT_DB)
+    contract = load_contract(db)
+    blocked = API_ONLY_TABLES if contract is None else api_only_tables(contract)
     uri = "file:" + urllib.parse.quote(db) + "?mode=ro"
     try:
         con = sqlite3.connect(uri, uri=True, timeout=5)
@@ -194,7 +197,7 @@ def sql_query(sql: str, time_limit_s: float | None = None) -> dict:
     denied: list[str] = []
     try:
         con.execute("PRAGMA query_only=ON")
-        con.set_authorizer(api_only_authorizer(denied, API_ONLY_TABLES))
+        con.set_authorizer(api_only_authorizer(denied, blocked))
         deadline = time.monotonic() + limit
         con.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 10000)
         cur = con.execute(sql)
@@ -202,7 +205,7 @@ def sql_query(sql: str, time_limit_s: float | None = None) -> dict:
         rows = cur.fetchmany(ROW_CAP + 1)
     except (sqlite3.Error, sqlite3.Warning) as err:
         if denied:
-            raise ValueError(refusal_message(denied[0])) from err
+            raise ValueError(refusal_message(denied[0], blocked)) from err
         raise ValueError(f"sql error: {err}") from err
     finally:
         con.close()

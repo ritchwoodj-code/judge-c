@@ -4,7 +4,7 @@
 // stream-json transcript: an init event, one tool_use and one tool_result per call, and a result event
 // with zero usage.
 //
-// Knobs: JUDGE_C_REPLAY_MODE (oracle or noop) and JUDGE_C_REPLAY_TEMPLATE (T01 to T10).
+// Knobs: JUDGE_C_REPLAY_MODE (oracle or noop) and JUDGE_C_REPLAY_TEMPLATE (T01 to T10, or the built v2 template T11).
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -24,8 +24,8 @@ if (after('--output-format') === 'text') {
 
 const mode = process.env.JUDGE_C_REPLAY_MODE;
 const template = process.env.JUDGE_C_REPLAY_TEMPLATE || '';
-if (!['oracle', 'noop'].includes(mode) || !/^T(0[1-9]|10)$/.test(template)) {
-  console.error(`replay_claude: JUDGE_C_REPLAY_MODE must be oracle or noop and JUDGE_C_REPLAY_TEMPLATE T01 to T10, got ${mode} ${template}`);
+if (!['oracle', 'noop'].includes(mode) || !/^T(0[1-9]|1[01])$/.test(template)) {
+  console.error(`replay_claude: JUDGE_C_REPLAY_MODE must be oracle or noop and JUDGE_C_REPLAY_TEMPLATE T01 to T11, got ${mode} ${template}`);
   process.exit(64);
 }
 const dash = argv.indexOf('--');

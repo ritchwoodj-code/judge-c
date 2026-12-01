@@ -1,0 +1,13 @@
+{
+  "id": "v2-spike",
+  "out_root": "evals/runs",
+  "pricing": "evals/pricing.json",
+  "manifest": "evals/v2/task-manifest.csv",
+  "rollouts": 3,
+  "tasks": ["T11-1", "T11-2"],
+  "models": [
+    { "key": "claude-haiku-5-5", "model_id": "claude-haiku-5-5", "harness": "claude" },
+    { "key": "claude-sonnet-5-5", "model_id": "claude-sonnet-5-5", "harness": "claude" },
+    { "key": "claude-opus-5-5", "model_id": "claude-opus-5-5", "harness": "claude" }
+  ]
+}

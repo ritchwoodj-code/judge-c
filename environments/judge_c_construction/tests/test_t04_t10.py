@@ -19,6 +19,7 @@ from judge_c_construction.generator.canary import CANARY, MARKER
 from judge_c_construction.generator.difficulty import score as difficulty_score
 from judge_c_construction.generator.difficulty import tier_of
 from judge_c_construction.generator.knobs import TIER_KNOBS, TIERS
+from judge_c_construction.generator.knobs_v2 import TIER_KNOBS_V2, V2_TEMPLATES
 from judge_c_construction.generator.seeds import load_seeds
 from judge_c_construction.oracle import solve
 from judge_c_construction.oracle import manifest
@@ -284,7 +285,11 @@ def test_canary_and_marker_in_every_data_file(tmp_path, template):
 
 
 def test_knobs_cover_every_template_and_tier():
-    assert set(BUILDERS) == set(ALL_TEMPLATES)
+    assert set(ALL_TEMPLATES).isdisjoint(V2_TEMPLATES)
+    assert set(BUILDERS) == set(ALL_TEMPLATES) | set(V2_TEMPLATES)
+    assert set(TIER_KNOBS) == set(ALL_TEMPLATES)
+    assert set(TIER_KNOBS_V2) == set(V2_TEMPLATES)
+    assert all(TIER_KNOBS_V2[t] and set(TIER_KNOBS_V2[t]) <= set(TIERS) for t in V2_TEMPLATES)
     for template in ALL_TEMPLATES:
         tiers = TIER_KNOBS[template]
         assert set(tiers) == set(TIERS)

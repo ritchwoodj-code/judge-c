@@ -30,6 +30,8 @@ IMAGE = "judge-c-construction:dev"
 PACKAGE_DIR = Path(__file__).resolve().parent
 CONTAINER_DB = "/var/lib/judge-c/judge_c.db"
 CONTAINER_FAULTS = "/var/lib/judge-c/faults.json"
+# A v2 task's contract.json sits next to the DB, where app.db.load_contract and both SQL tools look for it.
+CONTAINER_CONTRACT = "/var/lib/judge-c/contract.json"
 CONTAINER_TASK = "/task.json"
 CONTAINER_WORKSPACE = "/workspace"
 CONTAINER_ANSWER = "/workspace/answer.json"
@@ -40,8 +42,11 @@ CONTAINER_ORACLE = f"{CONTAINER_PACKAGE}/oracle"
 ORACLE_DEPENDENCIES = (
     "tools_core.py",
     "grader.py",
-    *(f"generator/{m}.py" for m in ("__init__", "canary", "common", "difficulty", "knobs", "replacements")),
-    *(f"generator/t{i:02d}.py" for i in range(1, 11)),
+    "grader_v2.py",
+    "v2_templates.py",
+    *(f"generator/{m}.py" for m in ("__init__", "api_doc", "canary", "common", "difficulty", "knobs", "knobs_v2",
+                                    "replacements")),
+    *(f"generator/t{i:02d}.py" for i in range(1, 12)),
 )
 SERVER_LOG = "/var/lib/judge-c/uvicorn.log"
 SERVER_START_S = 60.0
@@ -128,7 +133,9 @@ def task_dir(template: str, seed: int, tier: str) -> Path:
 
 
 async def setup_task(runtime, host_dir: Path) -> None:
-    """Copy one task's DB, faults, task and workspace files into the container, then start the app.
+    """Copy one task's DB, faults, task, contract (v2 only) and workspace files into the container, then start it.
+
+    A v1 task also removes any contract.json an earlier task left in the container.
 
     The verifiers JudgeCTask and the sandbox CLI both call this, and truth.json never leaves host_dir.
     """
@@ -136,6 +143,13 @@ async def setup_task(runtime, host_dir: Path) -> None:
     await runtime.write(CONTAINER_DB, (host / "judge_c.db").read_bytes())
     await runtime.write(CONTAINER_FAULTS, (host / "faults.json").read_bytes())
     await runtime.write(CONTAINER_TASK, (host / "task.json").read_bytes())
+    if (host / "contract.json").is_file():
+        await runtime.write(CONTAINER_CONTRACT, (host / "contract.json").read_bytes())
+    else:
+        # A reused container can still hold an earlier v2 task's contract, which would run this v1 task as v2.
+        removed = await runtime.run(["rm", "-f", CONTAINER_CONTRACT], {})
+        if removed.exit_code != 0:
+            raise RuntimeError(f"rm of {CONTAINER_CONTRACT} failed: {removed.stderr.strip()}")
     workspace = host / "workspace"
     for path in sorted(workspace.rglob("*")):
         if path.is_file():

@@ -14,6 +14,7 @@ Cites gate hits but never hide mistakes: a wrong reminder or RFI counts even whe
 - T10: 0.5 times the Jaccard overlap of the listed ids, plus 0.5 times RFI hits over the missing count,
   times 1 minus wrong RFIs over the received count. Only RFIs with created_by = 'agent' count.
   A hit needs an RFI whose cites all exist. Any agent RFI whose cites parse can cite a wrong one.
+- T11 to T15 (v2): grader_v2 grades each unit at 1/N from the truth's grading block.
 """
 
 from __future__ import annotations
@@ -25,6 +26,8 @@ import urllib.parse
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
+
+from .v2_templates import V2_TEMPLATES_PLANNED
 
 CITE_RE = re.compile(r"([a-z_]+):([0-9]+)")
 # 1e-6 dollars, written in cents. It absorbs float noise such as 59.970000000000006 and still rejects 12.345.
@@ -266,6 +269,16 @@ GRADERS = {
     "T09": lambda task_dir, con, truth: grade_t09(task_dir, truth),
     "T10": grade_t10,
 }
+
+
+def _grade_v2(task_dir: Path, con: sqlite3.Connection, truth: dict) -> tuple[Fraction, dict]:
+    """Grade a v2 task. grader_v2 imports this module's cite helpers, so it is imported here, at call time."""
+    from . import grader_v2
+
+    return grader_v2.grade_units(con, truth["grading"])
+
+
+GRADERS.update({template: _grade_v2 for template in V2_TEMPLATES_PLANNED})
 
 
 def grade(task_dir) -> dict:

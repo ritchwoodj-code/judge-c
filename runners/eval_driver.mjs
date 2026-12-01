@@ -4,8 +4,10 @@
 // Usage: node runners/eval_driver.mjs --plan <plan.json> [--dry-run] [--list] [--fresh] [--unit <label>] [--concurrency N]
 //
 // A plan is {id, out_root, pricing, rollouts, tasks:[ids], models:[{key, harness, model_id, base_url, api_key_env}],
-// holdout_manifest?, mem_min_gib?}. Traces go to <out_root>/<id>/<key>/<task>/<rollout>/, and the queue state goes to
-// <out_root>/<id>/status.json.
+// holdout_manifest?, mem_min_gib?, manifest?}. manifest is a repo-relative csv of public tasks that replaces
+// evals/task-manifest.csv for the plan, such as the v2 spike's evals/v2/task-manifest.csv. A manifest plan runs on
+// the claude harness only, with local sandboxes. Traces go to <out_root>/<id>/<key>/<task>/<rollout>/, and the
+// queue state goes to <out_root>/<id>/status.json.
 // A rollout is done only when its folder holds done.json. The driver writes that marker after a clean exit whose
 // trace is complete: score.json, usage.json with every token count set, the planned task id, and no VOID line.
 // A rerun skips done rollouts and gives every other one up to 3 attempts in total, kept across reruns.
@@ -150,8 +152,23 @@ export function loadPlan(raw, pricing, { dryRun = false, manifestCsv = null, rep
   }
   const outRoot = path.resolve(raw.out_root);
   const root = path.resolve(outRoot, raw.id);
-  const splits = manifestSplits(manifestCsv ?? fs.readFileSync(MANIFEST, 'utf8'));
-  for (const t of raw.tasks) if (!splits.has(t)) throw new Error(`unknown task ${t}: evals/task-manifest.csv has no row for it`);
+  // V2-06: an optional repo-relative manifest names tasks outside the frozen v1 manifest, such as the v2 spike.
+  let manifest = null;
+  if (raw.manifest !== undefined) {
+    const rel = String(raw.manifest);
+    const abs = path.resolve(repo, rel);
+    if (!rel.endsWith('.csv') || path.isAbsolute(rel) || !insideDir(abs, repo)) throw new Error(`plan manifest must be a csv inside the repo, got ${rel}`);
+    if (raw.sandbox_host !== undefined) throw new Error('a manifest plan runs its sandboxes locally, so it takes no sandbox_host');
+    const openai = models.find(m => m.harness === 'openai');
+    if (openai) throw new Error(`a manifest plan can't use the openai harness of ${openai.key}, since vf-run loads only the v1 manifest`);
+    manifest = abs;
+  }
+  const manifestName = manifest ? String(raw.manifest).replace(/\\/g, '/') : 'evals/task-manifest.csv';
+  const splits = manifestSplits(manifest ? fs.readFileSync(manifest, 'utf8') : manifestCsv ?? fs.readFileSync(MANIFEST, 'utf8'));
+  for (const t of raw.tasks) if (!splits.has(t)) throw new Error(`unknown task ${t}: ${manifestName} has no row for it`);
+  if (manifest) {
+    for (const t of raw.tasks) if (splits.get(t) !== 'public') throw new Error(`plan manifest task ${t} is holdout; a manifest plan runs public tasks only`);
+  }
   const holdout = new Set(raw.tasks.filter(t => splits.get(t) === 'holdout'));
   let holdoutManifest = null;
   if (holdout.size) {
@@ -171,7 +188,7 @@ export function loadPlan(raw, pricing, { dryRun = false, manifestCsv = null, rep
   // R44: an optional ssh host alias that runs public sandboxes remotely (run_one --sandbox-host); holdout never goes.
   const sandboxHost = raw.sandbox_host ?? null;
   if (sandboxHost !== null && !/^[A-Za-z0-9][A-Za-z0-9_.@-]*$/.test(String(sandboxHost))) throw new Error(`plan sandbox_host must be a plain ssh host alias, got ${sandboxHost}`);
-  return { id: raw.id, outRoot, root, rollouts: raw.rollouts, tasks: [...raw.tasks], models, pricing: prices, holdout, holdoutManifest, memMinGib, sandboxHost };
+  return { id: raw.id, outRoot, root, rollouts: raw.rollouts, tasks: [...raw.tasks], models, pricing: prices, holdout, holdoutManifest, memMinGib, sandboxHost, manifest };
 }
 
 export function expand(plan) {
@@ -353,7 +370,7 @@ export async function runPlan(plan, deps) {
     if (archived !== null) keyLog(`archived the earlier files of ${item.key} to attempts/${archived}`);
     let r;
     try {
-      r = await d.exec(item, { dir, root: plan.root, unit: d.unit, fresh: true, attempt: s.attempts + 1, now: d.now, sandboxHost: plan.sandboxHost });
+      r = await d.exec(item, { dir, root: plan.root, unit: d.unit, fresh: true, attempt: s.attempts + 1, now: d.now, sandboxHost: plan.sandboxHost, manifest: plan.manifest });
     } catch (err) {
       r = { code: 1, error: err.message };
     }
@@ -571,7 +588,8 @@ export function rateLimitFromTranscript(text) {
   return null;
 }
 
-// The run_one.mjs argv for one claude rollout. A holdout item adds --holdout-manifest with its absolute path.
+// The run_one.mjs argv for one claude rollout. A holdout item adds --holdout-manifest with its absolute path, and a
+// manifest plan adds --manifest with the absolute path of its manifest.
 export function runOneArgs(item, ctx) {
   const m = item.model;
   const args = [path.join(HERE, 'run_one.mjs'), '--model', m.model_id, '--task', item.task, '--rollout', String(item.idx),
@@ -579,6 +597,7 @@ export function runOneArgs(item, ctx) {
   if (m.replay) args.push('--replay', m.replay, '--claude-bin', path.join(HERE, 'test', 'replay_claude.mjs'));
   if (item.holdout) args.push('--holdout-manifest', item.holdoutManifest);
   else if (ctx.sandboxHost) args.push('--sandbox-host', ctx.sandboxHost);
+  if (ctx.manifest) args.push('--manifest', ctx.manifest);
   return args;
 }
 

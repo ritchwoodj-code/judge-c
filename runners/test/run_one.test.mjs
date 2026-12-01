@@ -23,7 +23,7 @@ const BASE = ['--model', 'stub-oracle', '--task', 'auto-long-horizon', '--rollou
 test('parseArgs reads every flag and applies defaults', () => {
   const a = parseArgs([...BASE, '--claude-bin', 'runners/test/replay_claude.mjs', '--replay', 'oracle', '--unit', 'U22', '--fresh']);
   assert.deepEqual(a, { model: 'stub-oracle', task: 'auto-long-horizon', rollout: '1', out: 'ops/proof/U22/traces',
-    claudeBin: 'runners/test/replay_claude.mjs', replay: 'oracle', unit: 'U22', fresh: true, holdoutManifest: null, sandboxHost: null });
+    claudeBin: 'runners/test/replay_claude.mjs', replay: 'oracle', unit: 'U22', fresh: true, holdoutManifest: null, sandboxHost: null, manifest: null });
   const d = parseArgs(BASE);
   assert.equal(d.claudeBin, 'claude');
   assert.equal(d.replay, null);
@@ -171,4 +171,10 @@ test('bashBin prefers JUDGE_C_BASH, then the config git_bash path', () => {
     if (saved === undefined) delete process.env.JUDGE_C_BASH;
     else process.env.JUDGE_C_BASH = saved;
   }
+});
+
+test('V2-06: parseArgs reads --manifest and needs an absolute path', () => {
+  assert.throws(() => parseArgs([...BASE, '--manifest', 'evals/v2/task-manifest.csv']), /--manifest must be an absolute path/);
+  const abs = path.resolve('evals', 'v2', 'task-manifest.csv');
+  assert.equal(parseArgs([...BASE, '--manifest', abs]).manifest, abs);
 });

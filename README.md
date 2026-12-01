@@ -135,6 +135,8 @@ The holdout results stay aggregate per model. On the 10 holdout tasks, Haiku pas
 
 The results cover Anthropic models only, because no other model family ran on v1. Preflight check 6, the difficulty band, never ran as a gate in v1, and [evals/preflight/report.md](evals/preflight/report.md) defers it.
 
+Version 1.1.0 adds the v2 Stage A finding, which [docs/v2-stage-a.md](docs/v2-stage-a.md) reports. T11 documents its write contract strictly and sets no field-name trap. Haiku, Sonnet and Opus all scored 1.0 on all 18 T11 rollouts, as [spike-summary.json](evals/v2/spike-summary.json) records. So T11 fails its kill gate. That result fits the field-name artifact explaining most of the v1 T08 gap. Of the 19 T08 rollouts below 1.0, 18 posted note fields the app dropped, as [undeclared-body-fields.csv](evals/full/undeclared-body-fields.csv) shows.
+
 ## Preflight
 
 Preflight scores every task before it ships. The private `judgec_preflight` package ran checks 1 to 5 on every public task. Check 1 runs the oracle on a copy of the task and needs a score of exactly 1.0. Check 2 grades an untouched copy and needs a score under 0.2. Check 3 runs 4 shortcut solvers plus 3 lever shortcuts, and each one that applies must score under 1.0. Check 4 applies known-bad answers, and the grader must reject every one of them. Check 5 lints the transmittal-note rubric and needs zero violations. The report in [evals/preflight/report.md](evals/preflight/report.md) states each of these rules.

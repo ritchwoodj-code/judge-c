@@ -3,7 +3,11 @@
 //
 // Usage: node runners/run_one.mjs --model <m> --task <id|auto-long-horizon> --rollout <n> --out <dir>
 //          [--unit <label>] [--claude-bin <path>] [--replay oracle|noop] [--fresh] [--holdout-manifest <abs csv>]
-//          [--sandbox-host <ssh host alias>]
+//          [--sandbox-host <ssh host alias>] [--manifest <abs csv>]
+//
+// --manifest names a public-task csv that replaces evals/task-manifest.csv, such as the v2 spike's
+// evals/v2/task-manifest.csv. run_one resolves the task from it and sandbox up reads its seed and tier from it.
+// It runs the sandbox locally, so --sandbox-host with --manifest is refused.
 //
 // --sandbox-host runs the sandbox on that host through `node ops/remote.mjs sandbox --task`, with the same job id
 // as the local sandbox name. The runner reaches the remote MCP server through the ssh tunnel's local URL and the
@@ -52,12 +56,12 @@ const MANIFEST = path.join(REPO, 'evals', 'task-manifest.csv');
 const PKG_REL = 'environments/judge_c_construction';
 const CALL_LOG = '/tmp/judge-c-mcp-calls.jsonl';
 const SAFE = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,40}$/;
-const FLAGS = { '--model': 'model', '--task': 'task', '--rollout': 'rollout', '--out': 'out', '--unit': 'unit', '--claude-bin': 'claudeBin', '--replay': 'replay', '--holdout-manifest': 'holdoutManifest', '--sandbox-host': 'sandboxHost' };
+const FLAGS = { '--model': 'model', '--task': 'task', '--rollout': 'rollout', '--out': 'out', '--unit': 'unit', '--claude-bin': 'claudeBin', '--replay': 'replay', '--holdout-manifest': 'holdoutManifest', '--sandbox-host': 'sandboxHost', '--manifest': 'manifest' };
 const REMOTE = path.join(REPO, 'ops', 'remote.mjs');
 const REMOTE_TTL_S = 7200;
 
 export function parseArgs(argv) {
-  const a = { model: null, task: null, rollout: null, out: null, claudeBin: 'claude', replay: null, unit: 'judge-c-manual', fresh: false, holdoutManifest: null, sandboxHost: null };
+  const a = { model: null, task: null, rollout: null, out: null, claudeBin: 'claude', replay: null, unit: 'judge-c-manual', fresh: false, holdoutManifest: null, sandboxHost: null, manifest: null };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     if (flag === '--fresh') { a.fresh = true; continue; }
@@ -73,6 +77,7 @@ export function parseArgs(argv) {
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(a.unit)) throw new Error(`--unit must be letters, digits, _ or -, got ${a.unit}`);
   if (a.replay !== null && !['oracle', 'noop'].includes(a.replay)) throw new Error(`--replay must be oracle or noop, got ${a.replay}`);
   if (a.holdoutManifest !== null && !path.isAbsolute(a.holdoutManifest)) throw new Error(`--holdout-manifest must be an absolute path, got ${a.holdoutManifest}`);
+  if (a.manifest !== null && !path.isAbsolute(a.manifest)) throw new Error(`--manifest must be an absolute path, got ${a.manifest}`);
   if (a.sandboxHost !== null && !/^[A-Za-z0-9][A-Za-z0-9_.@-]*$/.test(a.sandboxHost)) throw new Error(`--sandbox-host must be a plain ssh host alias, got ${a.sandboxHost}`);
   return a;
 }
@@ -208,8 +213,9 @@ const UP_SCRIPT = `
 import contextlib, io, json, sys
 from judge_c_construction import sandbox, taskset
 task, name = sys.argv[1], sys.argv[2]
-holdout = sys.argv[3] if len(sys.argv) > 3 else None
-extra = ["--holdout-manifest", holdout] if holdout else []
+holdout = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "-" else None
+manifest = sys.argv[4] if len(sys.argv) > 4 else None
+extra = (["--holdout-manifest", holdout] if holdout else []) + (["--manifest", manifest] if manifest else [])
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     rc = sandbox.main(["up", "--task", task, "--name", name, *extra])
@@ -217,7 +223,7 @@ if rc != 0:
     sys.stdout.write(buf.getvalue())
     sys.exit(rc)
 up = json.loads(buf.getvalue().strip().splitlines()[-1])
-up["prompt"] = json.loads((taskset.task_dir(*sandbox.resolve_task(task, holdout)) / "task.json").read_text(encoding="utf-8"))["prompt"]
+up["prompt"] = json.loads((taskset.task_dir(*sandbox.resolve_task(task, holdout, manifest)) / "task.json").read_text(encoding="utf-8"))["prompt"]
 print(json.dumps(up))
 `;
 
@@ -253,8 +259,9 @@ export function defaultIo() {
     log: console.log,
     signals: process,
     exit: code => process.exit(code),
-    sandboxUp: ({ task, name, holdoutManifest, unit, env }) => {
-      const holdArg = holdoutManifest ? ` ${shq(toWsl(holdoutManifest))}` : '';
+    sandboxUp: ({ task, name, holdoutManifest, unit, env, manifest = null }) => {
+      const holdArg = (holdoutManifest ? ` ${shq(toWsl(holdoutManifest))}` : manifest ? ' -' : '')
+        + (manifest ? ` ${shq(toWsl(manifest))}` : '');
       return exec('wsl', wslArgs(`JUDGE_C_UNIT=${unit} ${uvPython} - ${task} ${name}${holdArg}`), { input: UP_SCRIPT, env, timeoutMs: STAGE_TIMEOUTS_MS.sandboxUp });
     },
     runner: (argv, { env }) => exec(bashBin(), argv, { env, timeoutMs: STAGE_TIMEOUTS_MS.runner }),
@@ -325,7 +332,8 @@ export async function runRollout(args, over = {}) {
   const io = { ...defaultIo(), ...over };
   const log = io.log;
   const holdout = args.holdoutManifest !== null;
-  const manifestText = fs.readFileSync(MANIFEST, 'utf8');
+  if (args.manifest && args.sandboxHost) throw new Error('--manifest runs the sandbox locally, so it takes no --sandbox-host');
+  const manifestText = fs.readFileSync(args.manifest ?? MANIFEST, 'utf8');
   const host = args.sandboxHost;
   // The holdout rule comes before any io call: no holdout task, seed or manifest goes to a remote host.
   if (host && (holdout || csvRows(manifestText).find(r => r.task_id === args.task)?.split === 'holdout')) {
@@ -414,7 +422,7 @@ export async function runRollout(args, over = {}) {
         log(`remote sandbox up: ${name} on ${host} for ${task} (${template}) at ${up.url}`);
       }
     } else {
-      up = await io.sandboxUp({ task, name, holdoutManifest: split === 'holdout' ? args.holdoutManifest : null, unit: args.unit, env: wslEnv });
+      up = await io.sandboxUp({ task, name, holdoutManifest: split === 'holdout' ? args.holdoutManifest : null, unit: args.unit, env: wslEnv, ...(args.manifest ? { manifest: args.manifest } : {}) });
       if (up.code === 0) {
         try { info = lastJson(up.stdout); } catch { info = null; }
       }

@@ -2,6 +2,26 @@
 
 This file follows the Keep a Changelog format, and Judge-C uses semantic versioning.
 
+## [1.1.0] - 2026-11-30
+
+### Added
+
+- The v2 Stage A report in `docs/v2-stage-a.md`.
+- The v2 code: the strict write contract layer in the app, `grader_v2.py`, the T11 generator, the T11 oracle and the `api.md` renderer.
+- The spike traces in `evals/runs/v2-spike/` and their summary in `evals/v2/spike-summary.json` and `evals/v2/spike-summary.md`, written by `evals/v2/spike_summary.py`.
+- The T11 control and shortcut scores in `evals/v2/preflight/t11-shortcuts.json`.
+
+### Changed
+
+- The env tests `tests/test_v1_frozen.py` and `tests/test_t11.py` skip their preflight parts when the `judgec_preflight` package is absent.
+
+### Known issues
+
+- T11 saturates: Haiku, Sonnet and Opus scored 1.0 on all 18 spike rollouts, as [spike-summary.json](evals/v2/spike-summary.json) records.
+- Two shortcuts score above their caps on T11, as [t11-shortcuts.json](evals/v2/preflight/t11-shortcuts.json) records, and the preflight gate checks neither one.
+- The function `taskset._generator_hash` hashes only `generator/*.py`. It misses `grader_v2.py`, `oracle/naive_t11.py` and the app models behind `api.md`.
+- The script `runners/analyze.mjs` reads only the v1 manifest, so it can't read a v2 run.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

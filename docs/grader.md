@@ -57,3 +57,5 @@ The audit in [undeclared-body-fields.csv](../evals/full/undeclared-body-fields.c
 The CSV shows 19 T08 rollouts below 1.0, and 18 of them posted undeclared note fields. The 9 Sonnet failures sent `to`. Of the 10 Haiku failures, 8 sent `cites_json`, 1 sent `project_id` and `to`, and 1 sent only declared fields. 2 more T08 rollouts sent undeclared fields and still scored 1.0. Across all templates, 50 rollouts sent undeclared fields in 560 posts.
 
 The v1 grader, app and generator stay frozen, so the published v1 numbers keep this artifact. Version 2 fixes the field-name gap.
+
+[docs/v2-stage-a.md](v2-stage-a.md) reports how the models scored once v2 documented its write contract strictly.
