@@ -1,5 +1,7 @@
 # Judge-C
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24735717.svg)](https://doi.org/10.5281/zenodo.24735717)
+
 Judge-C is a public AI-evaluation environment for construction document control. An agent works inside a Dockerized document-control app through 5 tools: `read_file`, `write_file`, `sql_query`, `api_get` and `api_post`. The agent completes 50 procedurally generated tasks from 10 templates, T01 to T10. A deterministic Python grader scores each result. A task passes only when its outcome score equals 1.0. The files [evals/task-manifest.csv](evals/task-manifest.csv) and [evals/preflight/report.md](evals/preflight/report.md) list those tasks and that pass rule. The manifest [evals/task-manifest.csv](evals/task-manifest.csv) labels 15 tasks easy, 20 medium and 15 hard. A formula over knobs sets the tier labels, and [the difficulty probe](docs/difficulty-probe.md) does not support them as a difficulty ranking for Opus. The name comes from C, the interrogator in Turing's imitation game.
 
 ## Author
