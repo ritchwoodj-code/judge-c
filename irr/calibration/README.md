@@ -11,14 +11,15 @@ The files split into 3 layers, and no layer reads another layer's answers.
 - `simulate_trainee.py` labels the notes with fixed rules. It reads only `outputs/` and `facts/`, then writes `trainee.csv`.
 - `score_trainee.py` compares any 2 label CSVs and prints Cohen's kappa per criterion, plus the missed rows.
 - `guide_examples.json` holds bad and fixed rubric rows, one pair per lint rule.
-- `demo.log` holds the score of the simulated trainee against `intended.csv`.
+- `gold.csv` holds rule-set gold, pending Joseph spot-check: Joseph's rule set applied to each note, with each call's rule and evidence in `gold-basis.md`.
+- `demo.log` holds the score of the simulated trainee against `gold.csv`.
 
 A flaw text takes one of 2 forms. The form `quote: "<verbatim>" <why>` quotes text that appears in the note. The form `omits: <label>` names a conflict label or cite from the facts that the note leaves out.
 
-`intended.csv` stands in as the reference until Joseph grades the notes into `gold.csv`. The scorer's first output line names the reference it used. You run the demo from the repo root:
+`gold.csv` differs from `intended.csv` on 4 calls, and `gold-basis.md` lists them for Joseph's spot-check. The scorer's first output line names the reference it used. You run the demo from the repo root:
 
 ```
-uv run --project irr python irr/calibration/score_trainee.py --gold irr/calibration/intended.csv --trainee irr/calibration/trainee.csv
+uv run --project irr python irr/calibration/score_trainee.py --gold irr/calibration/gold.csv --trainee irr/calibration/trainee.csv
 ```
 
-The simulated trainee can't check prose claims, such as a wrong day count. The demo shows that limit as a missed row on T08 criterion 4.
+The simulated trainee can't check prose claims, such as a wrong day count. Scored against `intended.csv`, it misses T08 criterion 4 for that reason. Against `gold.csv`, it misses criterion 2 on T07, T09 and T10, since it counts a missing or wrong cite where the rule set doesn't.

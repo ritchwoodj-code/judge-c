@@ -1,5 +1,6 @@
 {
   "id": "pilot",
+  "note": "Historical: the v1 pilot ran its 3 Claude models from this plan. Its gemini row predates the pin, and evals/pricing.json no longer keys gemini, so the driver refuses this plan. The Gemini pilot runs from evals/pilot/gemini-pilot.json.",
   "out_root": "evals/runs",
   "pricing": "evals/pricing.json",
   "rollouts": 5,

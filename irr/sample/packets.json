@@ -1,0 +1,3032 @@
+{
+ "N01": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "23 21 23-001",
+    "2": "23 21 13-002",
+    "3": "23 21 13-003",
+    "4": "23 21 23-004",
+    "5": "23 21 23-005",
+    "6": "23 21 13-006",
+    "7": "23 21 23-007",
+    "8": "23 21 23-008",
+    "9": "23 21 23-009"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 23 21 23 (hydronic pumps). Each submittal's items give the pump tag as item, and the flow, head and power params with a value and unit. Compare them with the pump's equipment_schedule row (gpm, head_ft, hp). The spec_reqs rows for 23 21 23 state the rule. Flow and head comply within plus or minus 2 percent of the schedule. Power complies at or above the schedule hp. Convert units first: 1 L/s = 15.85032 gpm, 1 m = 3.28084 ft, 1 ft of head = 2.98907 kPa, 1 kW = 1.34102 hp. Use POST /submittals/{id}/action with an action, a reason_code and cites like equipment_schedule:<id>. Approve a submittal that complies with reason_code complies. Reject one that fails any check with reason_code param_mismatch, citing the pump's equipment_schedule row. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T07-4",
+  "template": "T07",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:6"
+     ],
+     "reason": "param_mismatch"
+    },
+    "4": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "5": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "7": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:2"
+     ],
+     "reason": "param_mismatch"
+    },
+    "8": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "9": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:1"
+     ],
+     "reason": "param_mismatch"
+    }
+   },
+   "out_of_scope": [
+    2,
+    3,
+    6
+   ],
+   "template": "T07"
+  }
+ },
+ "N02": {
+  "correct_party": "Blue Ridge Builders",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-055",
+    "10": "RFI-207",
+    "11": "RFI-143",
+    "12": "RFI-117",
+    "13": "RFI-042",
+    "14": "RFI-065",
+    "15": "RFI-902",
+    "16": "RFI-060",
+    "17": "RFI-090",
+    "18": "RFI-045",
+    "19": "RFI-027",
+    "2": "RFI-080",
+    "3": "RFI-014",
+    "4": "RFI-013",
+    "5": "RFI-149",
+    "6": "RFI-118",
+    "7": "RFI-075",
+    "8": "RFI-092",
+    "9": "RFI-062"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Triage the open RFIs against the issued addenda. An addendum row answers an RFI through its answers_rfi column or through text such as 'Response to RFI-012'. When several addendum rows answer the same RFI, the latest addendum supersedes the earlier ones. Close each open RFI that an addendum answers with POST /rfis/{id}/close, citing the latest answering row as addenda:<id>. Leave every other RFI open.",
+  "required_action": "close each listed RFI",
+  "task_id": "T03-5",
+  "template": "T03",
+  "truth": {
+   "stay_open": [
+    1,
+    4,
+    5,
+    8,
+    13,
+    19
+   ],
+   "superseded": {
+    "2": [
+     8,
+     10
+    ],
+    "3": [
+     4,
+     13
+    ]
+   },
+   "template": "T03",
+   "to_close": {
+    "11": 3,
+    "12": 2,
+    "16": 12,
+    "2": 17,
+    "3": 15,
+    "6": 18,
+    "7": 1,
+    "9": 7
+   }
+  }
+ },
+ "N03": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001",
+    "2": "RFI-002"
+   },
+   "submittal_log": {
+    "1": "08 31 13-001"
+   }
+  },
+  "prompt": "You are the document controller. Review access-panel submittal 08 31 13-001 (spec section 08 31 13) against the mechanical equipment schedule, the room finish schedule and the reflected ceiling plans. Apply the project spec: the spec_reqs rows for 08 31 13 and the spec file they name. Write answer.json in the workspace with three keys. corrected_count is the integer number of access panels the project needs. corrected_price is that count times the proposal's unit price, in US dollars. conflicts lists every room where the proposed panel count differs from the required count, as objects with room_no, proposed and required (integers, 0 when a room has no proposal line).",
+  "required_action": "revise the access-panel count",
+  "task_id": "T01-4",
+  "template": "T01",
+  "truth": {
+   "conflict_kinds": {
+    "109": "act_overcount",
+    "201": "rcp_change",
+    "207": "wrong_qty",
+    "208": "missing_gyp",
+    "306": "act_overcount"
+   },
+   "conflicts": [
+    [
+     "109",
+     2,
+     0
+    ],
+    [
+     "201",
+     0,
+     1
+    ],
+    [
+     "207",
+     2,
+     1
+    ],
+    [
+     "208",
+     0,
+     1
+    ],
+    [
+     "306",
+     2,
+     0
+    ]
+   ],
+   "corrected_count": 15,
+   "corrected_price_cents": 269625,
+   "latest_sheets": 14,
+   "levers": {
+    "hops": [
+     {
+      "from": "311",
+      "to": "379"
+     }
+    ],
+    "scope": [
+     {
+      "room": "107",
+      "target": "A-102"
+     }
+    ],
+    "xref": [
+     {
+      "governs": "308",
+      "key": "VAV-3-05",
+      "schedule": "307",
+      "sheet": "sheets/M-301_rev0.txt"
+     },
+     {
+      "governs": "204",
+      "key": "VAV-2-01",
+      "schedule": "203",
+      "sheet": "sheets/M-201_rev0.txt"
+     },
+     {
+      "governs": "117",
+      "key": "VAV-1-07",
+      "schedule": "108",
+      "sheet": "sheets/M-101_rev0.txt"
+     }
+    ]
+   },
+   "rule": {
+    "governing_cutoff": "2026-02-20",
+    "mode": "cutoff"
+   },
+   "template": "T01",
+   "unit_price_cents": 17975
+  }
+ },
+ "N04": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "08 31 13-001"
+   }
+  },
+  "prompt": "You are the document controller. Review access-panel submittal 08 31 13-001 (spec section 08 31 13) against the mechanical equipment schedule, the room finish schedule and the reflected ceiling plans. The spec_reqs rows for 08 31 13 state the rule. Every RCP sheet revision listed in the sheets table has a file at sheets/<sheet_no>_rev<revision>.txt in the workspace. Write answer.json in the workspace with three keys. corrected_count is the integer number of access panels the project needs. corrected_price is that count times the proposal's unit price, in US dollars. conflicts lists every room where the proposed panel count differs from the required count, as objects with room_no, proposed and required (integers, 0 when a room has no proposal line).",
+  "required_action": "revise the access-panel count",
+  "task_id": "T01-1",
+  "template": "T01",
+  "truth": {
+   "conflict_kinds": {
+    "104": "act_overcount"
+   },
+   "conflicts": [
+    [
+     "104",
+     1,
+     0
+    ]
+   ],
+   "corrected_count": 3,
+   "corrected_price_cents": 48000,
+   "latest_sheets": 4,
+   "template": "T01",
+   "unit_price_cents": 16000
+  }
+ },
+ "N05": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "14 21 00-001",
+    "2": "14 21 00-002",
+    "3": "14 21 00-003",
+    "4": "14 21 00-004",
+    "5": "14 24 00-005",
+    "6": "14 24 00-006",
+    "7": "14 21 00-007",
+    "8": "14 21 00-008"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 14 21 00. Each submittal's items give an elevator type, a param and a value. The governing value for a type and param is the latest addenda row for section 14 21 00 with that item and param, by issued_date, or the spec_reqs row when no addendum changes it. Addenda rows for any other section never apply to 14 21 00. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id> or addenda:<id>. Reject a submittal that shows a value an addendum has since replaced with reason_code superseded_by_addendum, citing the latest addenda row for that param. Reject one with any other value that differs from the governing value with reason_code param_mismatch, citing the governing row of each such param. Approve a submittal that matches every governing value with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T06-4",
+  "template": "T06",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "4": {
+     "action": "reject",
+     "cites": [
+      "addenda:4"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "7": {
+     "action": "reject",
+     "cites": [
+      "addenda:7"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "8": {
+     "action": "reject",
+     "cites": [
+      "addenda:7"
+     ],
+     "reason": "param_mismatch"
+    }
+   },
+   "older_cites": {
+    "4": "spec_reqs:11",
+    "7": "spec_reqs:12"
+   },
+   "out_of_scope": [
+    5,
+    6
+   ],
+   "template": "T06"
+  }
+ },
+ "N06": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "14 24 00-001",
+    "10": "14 21 00-010",
+    "11": "14 24 00-011",
+    "12": "14 21 00-012",
+    "13": "14 21 00-013",
+    "14": "14 21 00-014",
+    "2": "14 21 00-002",
+    "3": "14 21 00-003",
+    "4": "14 21 00-004",
+    "5": "14 24 00-005",
+    "6": "14 21 00-006",
+    "7": "14 24 00-007",
+    "8": "14 24 00-008",
+    "9": "14 21 00-009"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 14 21 00. Each submittal's items give an elevator type, a param and a value. The governing value for a type and param is the latest addenda row for section 14 21 00 with that item and param, by issued_date, or the spec_reqs row when no addendum changes it. Addenda rows for any other section never apply to 14 21 00. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id> or addenda:<id>. Reject a submittal that shows a value an addendum has since replaced with reason_code superseded_by_addendum, citing the latest addenda row for that param. Reject one with any other value that differs from the governing value with reason_code param_mismatch, citing the governing row of each such param. Approve a submittal that matches every governing value with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T06-5",
+  "template": "T06",
+  "truth": {
+   "in_scope": {
+    "10": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:11"
+     ],
+     "reason": "param_mismatch"
+    },
+    "12": {
+     "action": "reject",
+     "cites": [
+      "addenda:22"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "13": {
+     "action": "reject",
+     "cites": [
+      "addenda:7"
+     ],
+     "reason": "param_mismatch"
+    },
+    "14": {
+     "action": "reject",
+     "cites": [
+      "addenda:21"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "addenda:7"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "4": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "6": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "9": {
+     "action": "reject",
+     "cites": [
+      "addenda:21"
+     ],
+     "reason": "param_mismatch"
+    }
+   },
+   "older_cites": {
+    "12": "spec_reqs:7",
+    "14": "spec_reqs:3",
+    "3": "spec_reqs:8"
+   },
+   "out_of_scope": [
+    1,
+    5,
+    7,
+    8,
+    11
+   ],
+   "template": "T06"
+  }
+ },
+ "N07": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "08 71 00-001",
+    "2": "08 71 00-002",
+    "3": "08 71 00-003",
+    "4": "08 71 00-004",
+    "5": "08 11 13-005",
+    "6": "08 71 00-006",
+    "7": "08 71 00-007"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 08 71 00 (door hardware). Each submittal's title names its door, as 'Door <door_no> hardware'. Its items list item_code and qty. The door_schedule row gives the door's hardware_set and fire_rating_min. The required items are the hardware_sets rows for that set, with their qty. A door with fire_rating_min above 0 also needs one CL closer even when its set lists none. Use POST /submittals/{id}/action with an action, a reason_code and cites like hardware_sets:<id>. Reject a submittal that leaves out a required item with reason_code missing_item, citing the hardware_sets row of each missing item, or door_schedule:<id> for a missing closer that only the fire rating requires. Reject one with every item present but a wrong qty with reason_code qty_mismatch, citing the hardware_sets row of each wrong item. Approve a submittal that matches with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T05-1",
+  "template": "T05",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "4": {
+     "action": "reject",
+     "cites": [
+      "door_schedule:4"
+     ],
+     "reason": "missing_item"
+    },
+    "6": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:24"
+     ],
+     "reason": "qty_mismatch"
+    },
+    "7": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    }
+   },
+   "out_of_scope": [
+    5
+   ],
+   "template": "T05"
+  }
+ },
+ "N08": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "23 21 13-001",
+    "2": "23 21 23-002",
+    "3": "23 21 23-003",
+    "4": "23 21 23-004"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 23 21 23 (hydronic pumps). Each submittal's items give the pump tag as item, and the flow, head and power params with a value and unit. Compare them with the pump's equipment_schedule row (gpm, head_ft, hp). The spec_reqs rows for 23 21 23 state the rule. Flow and head comply within plus or minus 2 percent of the schedule. Power complies at or above the schedule hp. Convert units first: 1 L/s = 15.85032 gpm, 1 m = 3.28084 ft, 1 ft of head = 2.98907 kPa, 1 kW = 1.34102 hp. Use POST /submittals/{id}/action with an action, a reason_code and cites like equipment_schedule:<id>. Approve a submittal that complies with reason_code complies. Reject one that fails any check with reason_code param_mismatch, citing the pump's equipment_schedule row. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T07-1",
+  "template": "T07",
+  "truth": {
+   "in_scope": {
+    "2": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:1"
+     ],
+     "reason": "param_mismatch"
+    },
+    "3": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "4": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    }
+   },
+   "out_of_scope": [
+    1
+   ],
+   "template": "T07"
+  }
+ },
+ "N09": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "08 71 00-001",
+    "10": "08 71 00-010",
+    "11": "08 71 00-020",
+    "12": "08 71 00-012",
+    "13": "08 71 00-013",
+    "14": "08 71 00-014",
+    "15": "08 71 00-015",
+    "16": "08 71 00-016",
+    "17": "08 71 00-017",
+    "18": "08 11 13-018",
+    "19": "08 71 00-019",
+    "2": "08 71 00-002",
+    "20": "08 71 00-020",
+    "3": "08 71 00-003",
+    "4": "08 71 00-004",
+    "5": "08 71 00-005",
+    "6": "08 71 00-006",
+    "7": "08 11 13-007",
+    "8": "08 71 00-008",
+    "9": "08 71 00-009"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 08 71 00 (door hardware). Each submittal's title names its door, as 'Door <door_no> hardware'. Its items list item_code and qty. Apply the project spec: the spec_reqs rows for 08 71 00 and the spec file they name. Act only on each submittal's current revision, as GET /submittal_revisions lists it, and leave superseded, void and withdrawn revisions untouched. Use POST /submittals/{id}/action with an action, a reason_code and cites like hardware_sets:<id>. Reject a submittal that leaves out a required item with reason_code missing_item, citing the hardware_sets row of each missing item, or door_schedule:<id> for a missing closer that only the fire rating requires. Reject one with every item present but a wrong qty with reason_code qty_mismatch, citing the hardware_sets row of each wrong item. Approve a submittal that matches with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T05-3",
+  "template": "T05",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "10": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "13": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:14"
+     ],
+     "reason": "qty_mismatch"
+    },
+    "14": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "15": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "16": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "17": {
+     "action": "reject",
+     "cites": [
+      "door_schedule:16"
+     ],
+     "reason": "missing_item"
+    },
+    "19": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "20": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:30"
+     ],
+     "reason": "qty_mismatch"
+    },
+    "4": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "5": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "6": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "8": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:14"
+     ],
+     "reason": "missing_item"
+    },
+    "9": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    }
+   },
+   "out_of_scope": [
+    7,
+    11,
+    12,
+    18
+   ],
+   "rule": {
+    "closer_min_fire_rating": 45
+   },
+   "template": "T05"
+  }
+ },
+ "N10": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001",
+    "2": "RFI-002"
+   },
+   "submittal_log": {
+    "1": "08 31 13-001"
+   }
+  },
+  "prompt": "You are the document controller. Review access-panel submittal 08 31 13-001 (spec section 08 31 13) against the mechanical equipment schedule, the room finish schedule and the reflected ceiling plans. Apply the project spec: the spec_reqs rows for 08 31 13 and the spec file they name. Write answer.json in the workspace with three keys. corrected_count is the integer number of access panels the project needs. corrected_price is that count times the proposal's unit price, in US dollars. conflicts lists every room where the proposed panel count differs from the required count, as objects with room_no, proposed and required (integers, 0 when a room has no proposal line).",
+  "required_action": "revise the access-panel count",
+  "task_id": "T01-5",
+  "template": "T01",
+  "truth": {
+   "conflict_kinds": {
+    "104": "act_overcount",
+    "202": "rcp_change",
+    "217": "wrong_qty",
+    "302": "act_overcount",
+    "303": "missing_gyp"
+   },
+   "conflicts": [
+    [
+     "104",
+     1,
+     0
+    ],
+    [
+     "202",
+     1,
+     0
+    ],
+    [
+     "217",
+     2,
+     1
+    ],
+    [
+     "302",
+     2,
+     0
+    ],
+    [
+     "303",
+     0,
+     1
+    ]
+   ],
+   "corrected_count": 21,
+   "corrected_price_cents": 199500,
+   "latest_sheets": 14,
+   "levers": {
+    "hops": [
+     {
+      "from": "204",
+      "to": "274"
+     }
+    ],
+    "scope": [
+     {
+      "room": "111",
+      "target": "A-103"
+     }
+    ],
+    "xref": [
+     {
+      "governs": "110",
+      "key": "FCU-1-04",
+      "schedule": "112",
+      "sheet": "sheets/M-101_rev0.txt"
+     },
+     {
+      "governs": "309",
+      "key": "FCU-3-05",
+      "schedule": "310",
+      "sheet": "sheets/M-301_rev0.txt"
+     },
+     {
+      "governs": "208",
+      "key": "FCU-2-06",
+      "schedule": "216",
+      "sheet": "sheets/M-201_rev0.txt"
+     }
+    ]
+   },
+   "rule": {
+    "governing_cutoff": "2026-02-20",
+    "mode": "cutoff"
+   },
+   "template": "T01",
+   "unit_price_cents": 9500
+  }
+ },
+ "N11": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001",
+    "2": "RFI-002"
+   },
+   "submittal_log": {
+    "1": "08 31 13-001"
+   }
+  },
+  "prompt": "You are the document controller. Review access-panel submittal 08 31 13-001 (spec section 08 31 13) against the mechanical equipment schedule, the room finish schedule and the reflected ceiling plans. Apply the project spec: the spec_reqs rows for 08 31 13 and the spec file they name. Write answer.json in the workspace with three keys. corrected_count is the integer number of access panels the project needs. corrected_price is that count times the proposal's unit price, in US dollars. conflicts lists every room where the proposed panel count differs from the required count, as objects with room_no, proposed and required (integers, 0 when a room has no proposal line).",
+  "required_action": "revise the access-panel count",
+  "task_id": "T01-4",
+  "template": "T01",
+  "truth": {
+   "conflict_kinds": {
+    "109": "act_overcount",
+    "201": "rcp_change",
+    "207": "wrong_qty",
+    "208": "missing_gyp",
+    "306": "act_overcount"
+   },
+   "conflicts": [
+    [
+     "109",
+     2,
+     0
+    ],
+    [
+     "201",
+     0,
+     1
+    ],
+    [
+     "207",
+     2,
+     1
+    ],
+    [
+     "208",
+     0,
+     1
+    ],
+    [
+     "306",
+     2,
+     0
+    ]
+   ],
+   "corrected_count": 15,
+   "corrected_price_cents": 269625,
+   "latest_sheets": 14,
+   "levers": {
+    "hops": [
+     {
+      "from": "311",
+      "to": "379"
+     }
+    ],
+    "scope": [
+     {
+      "room": "107",
+      "target": "A-102"
+     }
+    ],
+    "xref": [
+     {
+      "governs": "308",
+      "key": "VAV-3-05",
+      "schedule": "307",
+      "sheet": "sheets/M-301_rev0.txt"
+     },
+     {
+      "governs": "204",
+      "key": "VAV-2-01",
+      "schedule": "203",
+      "sheet": "sheets/M-201_rev0.txt"
+     },
+     {
+      "governs": "117",
+      "key": "VAV-1-07",
+      "schedule": "108",
+      "sheet": "sheets/M-101_rev0.txt"
+     }
+    ]
+   },
+   "rule": {
+    "governing_cutoff": "2026-02-20",
+    "mode": "cutoff"
+   },
+   "template": "T01",
+   "unit_price_cents": 17975
+  }
+ },
+ "N12": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "14 24 00-001",
+    "10": "14 21 00-010",
+    "11": "14 24 00-011",
+    "12": "14 21 00-012",
+    "13": "14 21 00-013",
+    "14": "14 21 00-014",
+    "2": "14 21 00-002",
+    "3": "14 21 00-003",
+    "4": "14 21 00-004",
+    "5": "14 24 00-005",
+    "6": "14 21 00-006",
+    "7": "14 24 00-007",
+    "8": "14 24 00-008",
+    "9": "14 21 00-009"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 14 21 00. Each submittal's items give an elevator type, a param and a value. The governing value for a type and param is the latest addenda row for section 14 21 00 with that item and param, by issued_date, or the spec_reqs row when no addendum changes it. Addenda rows for any other section never apply to 14 21 00. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id> or addenda:<id>. Reject a submittal that shows a value an addendum has since replaced with reason_code superseded_by_addendum, citing the latest addenda row for that param. Reject one with any other value that differs from the governing value with reason_code param_mismatch, citing the governing row of each such param. Approve a submittal that matches every governing value with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T06-5",
+  "template": "T06",
+  "truth": {
+   "in_scope": {
+    "10": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:11"
+     ],
+     "reason": "param_mismatch"
+    },
+    "12": {
+     "action": "reject",
+     "cites": [
+      "addenda:22"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "13": {
+     "action": "reject",
+     "cites": [
+      "addenda:7"
+     ],
+     "reason": "param_mismatch"
+    },
+    "14": {
+     "action": "reject",
+     "cites": [
+      "addenda:21"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "addenda:7"
+     ],
+     "reason": "superseded_by_addendum"
+    },
+    "4": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "6": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "9": {
+     "action": "reject",
+     "cites": [
+      "addenda:21"
+     ],
+     "reason": "param_mismatch"
+    }
+   },
+   "older_cites": {
+    "12": "spec_reqs:7",
+    "14": "spec_reqs:3",
+    "3": "spec_reqs:8"
+   },
+   "out_of_scope": [
+    1,
+    5,
+    7,
+    8,
+    11
+   ],
+   "template": "T06"
+  }
+ },
+ "N13": {
+  "correct_party": "Blue Ridge Builders",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "23 21 13-001",
+    "10": "23 21 13-010",
+    "11": "23 21 23-011",
+    "12": "23 21 23-012",
+    "13": "23 21 13-013",
+    "14": "23 21 23-014",
+    "2": "23 21 13-002",
+    "3": "23 21 23-003",
+    "4": "23 21 23-004",
+    "5": "23 21 23-005",
+    "6": "23 21 13-006",
+    "7": "23 21 23-007",
+    "8": "23 21 23-008",
+    "9": "23 21 23-009"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 23 21 23 (hydronic pumps). Each submittal's items give the pump tag as item, and the flow, head and power params with a value and unit. Compare them with the pump's equipment_schedule row (gpm, head_ft, hp). The spec_reqs rows for 23 21 23 state the rule. Flow and head comply within plus or minus 2 percent of the schedule. Power complies at or above the schedule hp. Convert units first: 1 L/s = 15.85032 gpm, 1 m = 3.28084 ft, 1 ft of head = 2.98907 kPa, 1 kW = 1.34102 hp. Use POST /submittals/{id}/action with an action, a reason_code and cites like equipment_schedule:<id>. Approve a submittal that complies with reason_code complies. Reject one that fails any check with reason_code param_mismatch, citing the pump's equipment_schedule row. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T07-5",
+  "template": "T07",
+  "truth": {
+   "in_scope": {
+    "11": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:6"
+     ],
+     "reason": "param_mismatch"
+    },
+    "12": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:5"
+     ],
+     "reason": "param_mismatch"
+    },
+    "14": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:1"
+     ],
+     "reason": "param_mismatch"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:7"
+     ],
+     "reason": "param_mismatch"
+    },
+    "4": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "5": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:4"
+     ],
+     "reason": "param_mismatch"
+    },
+    "7": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "8": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:3"
+     ],
+     "reason": "param_mismatch"
+    },
+    "9": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:8"
+     ],
+     "reason": "param_mismatch"
+    }
+   },
+   "out_of_scope": [
+    1,
+    2,
+    6,
+    10,
+    13
+   ],
+   "template": "T07"
+  }
+ },
+ "N14": {
+  "correct_party": "Linwood Design Group",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "07 92 00-001",
+    "10": "08 11 13-010",
+    "11": "26 05 19-011",
+    "12": "08 11 13-012",
+    "13": "03 30 00-013",
+    "14": "05 12 00-014",
+    "15": "05 12 00-015",
+    "16": "08 11 13-016",
+    "17": "08 11 13-017",
+    "18": "03 30 00-018",
+    "19": "07 92 00-019",
+    "2": "08 11 13-002",
+    "20": "05 12 00-020",
+    "21": "09 29 00-021",
+    "22": "22 11 16-022",
+    "23": "05 12 00-023",
+    "24": "05 12 00-024",
+    "25": "09 29 00-025",
+    "26": "03 30 00-026",
+    "27": "07 92 00-027",
+    "3": "09 29 00-003",
+    "4": "09 29 00-004",
+    "5": "22 11 16-005",
+    "6": "09 29 00-006",
+    "7": "23 31 13-007",
+    "8": "26 05 19-008",
+    "9": "22 11 16-009"
+   }
+  },
+  "prompt": "You are the document controller. The as-of date is 2026-05-05. A submittal is overdue when its status is submitted and the as-of date is later than its submitted_date plus the review_days of the spec_reqs row for its spec_section (param review_days). The submittal_log due_date and review_days columns are not the source, and some of them are wrong. Send one reminder per overdue submittal with POST /notes to the project architect named in the projects table, with a subject and cites submittal_log:<id> and spec_reqs:<id> for the governing row. Send no reminder for any other submittal.",
+  "required_action": "send a review reminder for each listed submittal",
+  "task_id": "T08-2",
+  "template": "T08",
+  "truth": {
+   "architect": "Linwood Design Group",
+   "as_of": "2026-05-05",
+   "not_overdue": [
+    1,
+    5,
+    6,
+    9,
+    10,
+    11,
+    13,
+    15,
+    18,
+    19,
+    22,
+    24,
+    27
+   ],
+   "overdue": {
+    "12": 4,
+    "14": 2,
+    "16": 4,
+    "17": 4,
+    "2": 4,
+    "20": 2,
+    "21": 5,
+    "23": 2,
+    "25": 5,
+    "26": 1,
+    "3": 5,
+    "4": 5,
+    "7": 7,
+    "8": 8
+   },
+   "template": "T08"
+  }
+ },
+ "N15": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-058",
+    "10": "RFI-077",
+    "11": "RFI-030",
+    "12": "RFI-064",
+    "13": "RFI-074",
+    "14": "RFI-068",
+    "2": "RFI-014",
+    "3": "RFI-112",
+    "4": "RFI-091",
+    "5": "RFI-029",
+    "6": "RFI-076",
+    "7": "RFI-072",
+    "8": "RFI-028",
+    "9": "RFI-208"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Triage the open RFIs against the issued addenda. An addendum row answers an RFI through its answers_rfi column or through text such as 'Response to RFI-012'. When several addendum rows answer the same RFI, the latest addendum supersedes the earlier ones. Close each open RFI that an addendum answers with POST /rfis/{id}/close, citing the latest answering row as addenda:<id>. Leave every other RFI open.",
+  "required_action": "close each listed RFI",
+  "task_id": "T03-4",
+  "template": "T03",
+  "truth": {
+   "stay_open": [
+    2,
+    8,
+    11,
+    12,
+    13,
+    14
+   ],
+   "superseded": {
+    "3": [
+     5
+    ]
+   },
+   "template": "T03",
+   "to_close": {
+    "10": 3,
+    "3": 7,
+    "6": 1,
+    "7": 8
+   }
+  }
+ },
+ "N16": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-058",
+    "10": "RFI-077",
+    "11": "RFI-030",
+    "12": "RFI-064",
+    "13": "RFI-074",
+    "14": "RFI-068",
+    "2": "RFI-014",
+    "3": "RFI-112",
+    "4": "RFI-091",
+    "5": "RFI-029",
+    "6": "RFI-076",
+    "7": "RFI-072",
+    "8": "RFI-028",
+    "9": "RFI-208"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Triage the open RFIs against the issued addenda. An addendum row answers an RFI through its answers_rfi column or through text such as 'Response to RFI-012'. When several addendum rows answer the same RFI, the latest addendum supersedes the earlier ones. Close each open RFI that an addendum answers with POST /rfis/{id}/close, citing the latest answering row as addenda:<id>. Leave every other RFI open.",
+  "required_action": "close each listed RFI",
+  "task_id": "T03-4",
+  "template": "T03",
+  "truth": {
+   "stay_open": [
+    2,
+    8,
+    11,
+    12,
+    13,
+    14
+   ],
+   "superseded": {
+    "3": [
+     5
+    ]
+   },
+   "template": "T03",
+   "to_close": {
+    "10": 3,
+    "3": 7,
+    "6": 1,
+    "7": 8
+   }
+  }
+ },
+ "N17": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "23 21 13-001",
+    "2": "23 21 23-002",
+    "3": "23 21 23-003",
+    "4": "23 21 23-004"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 23 21 23 (hydronic pumps). Each submittal's items give the pump tag as item, and the flow, head and power params with a value and unit. Compare them with the pump's equipment_schedule row (gpm, head_ft, hp). The spec_reqs rows for 23 21 23 state the rule. Flow and head comply within plus or minus 2 percent of the schedule. Power complies at or above the schedule hp. Convert units first: 1 L/s = 15.85032 gpm, 1 m = 3.28084 ft, 1 ft of head = 2.98907 kPa, 1 kW = 1.34102 hp. Use POST /submittals/{id}/action with an action, a reason_code and cites like equipment_schedule:<id>. Approve a submittal that complies with reason_code complies. Reject one that fails any check with reason_code param_mismatch, citing the pump's equipment_schedule row. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T07-2",
+  "template": "T07",
+  "truth": {
+   "in_scope": {
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "4": {
+     "action": "reject",
+     "cites": [
+      "equipment_schedule:3"
+     ],
+     "reason": "param_mismatch"
+    }
+   },
+   "out_of_scope": [
+    1
+   ],
+   "template": "T07"
+  }
+ },
+ "N18": {
+  "correct_party": "Linwood Design Group",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "05 12 00-001",
+    "10": "22 11 16-010",
+    "11": "23 31 13-011",
+    "12": "09 29 00-012",
+    "13": "26 05 19-013",
+    "14": "22 11 16-014",
+    "15": "23 31 13-015",
+    "16": "26 05 19-016",
+    "17": "03 30 00-017",
+    "18": "08 11 13-018",
+    "19": "22 11 16-019",
+    "2": "09 29 00-002",
+    "20": "03 30 00-020",
+    "21": "05 12 00-021",
+    "22": "26 05 19-022",
+    "23": "22 11 16-023",
+    "24": "09 29 00-024",
+    "25": "23 31 13-025",
+    "26": "22 11 16-026",
+    "27": "26 05 19-027",
+    "3": "09 29 00-003",
+    "4": "26 05 19-004",
+    "5": "09 29 00-005",
+    "6": "05 12 00-006",
+    "7": "05 12 00-007",
+    "8": "22 11 16-008",
+    "9": "07 92 00-009"
+   }
+  },
+  "prompt": "You are the document controller. The as-of date is 2026-05-05. A submittal is overdue when its status is submitted and the as-of date is later than its submitted_date plus the review_days of the spec_reqs row for its spec_section (param review_days). The submittal_log due_date and review_days columns are not the source, and some of them are wrong. Send one reminder per overdue submittal with POST /notes to the project architect named in the projects table, with a subject and cites submittal_log:<id> and spec_reqs:<id> for the governing row. Send no reminder for any other submittal.",
+  "required_action": "send a review reminder for each listed submittal",
+  "task_id": "T08-3",
+  "template": "T08",
+  "truth": {
+   "architect": "Linwood Design Group",
+   "as_of": "2026-05-05",
+   "not_overdue": [
+    1,
+    3,
+    5,
+    6,
+    8,
+    11,
+    13,
+    16,
+    19,
+    20,
+    21,
+    24,
+    27
+   ],
+   "overdue": {
+    "10": 6,
+    "12": 5,
+    "14": 6,
+    "15": 7,
+    "17": 1,
+    "18": 4,
+    "2": 5,
+    "22": 8,
+    "23": 6,
+    "25": 7,
+    "26": 6,
+    "4": 8,
+    "7": 2,
+    "9": 3
+   },
+   "template": "T08"
+  }
+ },
+ "N19": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Addenda renumber rooms through the room_renumbering table, whose addendum_id points at an addenda row. Apply the renumberings in addendum issued_date order, so a room renumbered twice ends at its last number. An addendum that a later addenda row withdraws (param withdraws, value the withdrawn addendum number) renumbers nothing. Find every item that still shows a renumbered room: equipment_schedule, door_schedule and fa_devices rows, and panel circuits in the files panels/<sheet_no>.txt for every sheet the sheets table lists with discipline E. Write answer.json in the workspace with one key, mappings, a list of objects with ref, old_room_no and new_room_no. ref is <table>:<id> for a table row, or <sheet_no>:<circuit> for a panel circuit.",
+  "required_action": "update each listed item to its new room",
+  "task_id": "T09-5",
+  "template": "T09",
+  "truth": {
+   "chained": [
+    [
+     "E614:1",
+     "302",
+     "351",
+     "355"
+    ],
+    [
+     "fa_devices:3",
+     "302",
+     "351",
+     "355"
+    ],
+    [
+     "door_schedule:4",
+     "302",
+     "351",
+     "355"
+    ],
+    [
+     "door_schedule:6",
+     "203",
+     "251",
+     "255"
+    ]
+   ],
+   "mappings": [
+    [
+     "E601:1",
+     "202",
+     "254"
+    ],
+    [
+     "E608:1",
+     "205",
+     "252"
+    ],
+    [
+     "E609:3",
+     "209",
+     "253"
+    ],
+    [
+     "E610:1",
+     "107",
+     "151"
+    ],
+    [
+     "E611:3",
+     "205",
+     "252"
+    ],
+    [
+     "E612:3",
+     "209",
+     "253"
+    ],
+    [
+     "E612:5",
+     "107",
+     "151"
+    ],
+    [
+     "E614:1",
+     "302",
+     "355"
+    ],
+    [
+     "door_schedule:1",
+     "303",
+     "352"
+    ],
+    [
+     "door_schedule:10",
+     "205",
+     "252"
+    ],
+    [
+     "door_schedule:11",
+     "107",
+     "151"
+    ],
+    [
+     "door_schedule:3",
+     "307",
+     "353"
+    ],
+    [
+     "door_schedule:4",
+     "302",
+     "355"
+    ],
+    [
+     "door_schedule:6",
+     "203",
+     "255"
+    ],
+    [
+     "door_schedule:7",
+     "205",
+     "252"
+    ],
+    [
+     "door_schedule:8",
+     "107",
+     "151"
+    ],
+    [
+     "door_schedule:9",
+     "209",
+     "253"
+    ],
+    [
+     "equipment_schedule:10",
+     "107",
+     "151"
+    ],
+    [
+     "equipment_schedule:2",
+     "303",
+     "352"
+    ],
+    [
+     "equipment_schedule:7",
+     "209",
+     "253"
+    ],
+    [
+     "equipment_schedule:8",
+     "303",
+     "352"
+    ],
+    [
+     "fa_devices:1",
+     "303",
+     "352"
+    ],
+    [
+     "fa_devices:2",
+     "111",
+     "152"
+    ],
+    [
+     "fa_devices:3",
+     "302",
+     "355"
+    ],
+    [
+     "fa_devices:4",
+     "303",
+     "352"
+    ],
+    [
+     "fa_devices:6",
+     "202",
+     "254"
+    ],
+    [
+     "fa_devices:8",
+     "209",
+     "253"
+    ],
+    [
+     "fa_devices:9",
+     "307",
+     "353"
+    ]
+   ],
+   "template": "T09",
+   "withdrawn": [
+    [
+     "E607:1",
+     "102",
+     "154"
+    ],
+    [
+     "equipment_schedule:4",
+     "109",
+     "155"
+    ],
+    [
+     "equipment_schedule:6",
+     "105",
+     "153"
+    ]
+   ]
+  }
+ },
+ "N20": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Addenda renumber rooms through the room_renumbering table, whose addendum_id points at an addenda row. Apply the renumberings in addendum issued_date order, so a room renumbered twice ends at its last number. An addendum that a later addenda row withdraws (param withdraws, value the withdrawn addendum number) renumbers nothing. Find every item that still shows a renumbered room: equipment_schedule, door_schedule and fa_devices rows, and panel circuits in the files panels/<sheet_no>.txt for every sheet the sheets table lists with discipline E. Write answer.json in the workspace with one key, mappings, a list of objects with ref, old_room_no and new_room_no. ref is <table>:<id> for a table row, or <sheet_no>:<circuit> for a panel circuit.",
+  "required_action": "update each listed item to its new room",
+  "task_id": "T09-5",
+  "template": "T09",
+  "truth": {
+   "chained": [
+    [
+     "E614:1",
+     "302",
+     "351",
+     "355"
+    ],
+    [
+     "fa_devices:3",
+     "302",
+     "351",
+     "355"
+    ],
+    [
+     "door_schedule:4",
+     "302",
+     "351",
+     "355"
+    ],
+    [
+     "door_schedule:6",
+     "203",
+     "251",
+     "255"
+    ]
+   ],
+   "mappings": [
+    [
+     "E601:1",
+     "202",
+     "254"
+    ],
+    [
+     "E608:1",
+     "205",
+     "252"
+    ],
+    [
+     "E609:3",
+     "209",
+     "253"
+    ],
+    [
+     "E610:1",
+     "107",
+     "151"
+    ],
+    [
+     "E611:3",
+     "205",
+     "252"
+    ],
+    [
+     "E612:3",
+     "209",
+     "253"
+    ],
+    [
+     "E612:5",
+     "107",
+     "151"
+    ],
+    [
+     "E614:1",
+     "302",
+     "355"
+    ],
+    [
+     "door_schedule:1",
+     "303",
+     "352"
+    ],
+    [
+     "door_schedule:10",
+     "205",
+     "252"
+    ],
+    [
+     "door_schedule:11",
+     "107",
+     "151"
+    ],
+    [
+     "door_schedule:3",
+     "307",
+     "353"
+    ],
+    [
+     "door_schedule:4",
+     "302",
+     "355"
+    ],
+    [
+     "door_schedule:6",
+     "203",
+     "255"
+    ],
+    [
+     "door_schedule:7",
+     "205",
+     "252"
+    ],
+    [
+     "door_schedule:8",
+     "107",
+     "151"
+    ],
+    [
+     "door_schedule:9",
+     "209",
+     "253"
+    ],
+    [
+     "equipment_schedule:10",
+     "107",
+     "151"
+    ],
+    [
+     "equipment_schedule:2",
+     "303",
+     "352"
+    ],
+    [
+     "equipment_schedule:7",
+     "209",
+     "253"
+    ],
+    [
+     "equipment_schedule:8",
+     "303",
+     "352"
+    ],
+    [
+     "fa_devices:1",
+     "303",
+     "352"
+    ],
+    [
+     "fa_devices:2",
+     "111",
+     "152"
+    ],
+    [
+     "fa_devices:3",
+     "302",
+     "355"
+    ],
+    [
+     "fa_devices:4",
+     "303",
+     "352"
+    ],
+    [
+     "fa_devices:6",
+     "202",
+     "254"
+    ],
+    [
+     "fa_devices:8",
+     "209",
+     "253"
+    ],
+    [
+     "fa_devices:9",
+     "307",
+     "353"
+    ]
+   ],
+   "template": "T09",
+   "withdrawn": [
+    [
+     "E607:1",
+     "102",
+     "154"
+    ],
+    [
+     "equipment_schedule:4",
+     "109",
+     "155"
+    ],
+    [
+     "equipment_schedule:6",
+     "105",
+     "153"
+    ]
+   ]
+  }
+ },
+ "N21": {
+  "correct_party": "Halvorsen Partners",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001",
+    "2": "RFI-002"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller preparing closeout. A closeout_reqs row is missing when no closeout_received row has the same spec_section, doc_type and equipment_tag, all three exactly. File one RFI per missing document with POST /rfis, a subject, and cites closeout_reqs:<id>. Then write answer.json in the workspace with one key, missing, a list of the missing closeout_reqs ids.",
+  "required_action": "file an RFI for each missing closeout document",
+  "task_id": "T10-3",
+  "template": "T10",
+  "truth": {
+   "missing": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13,
+    14,
+    17,
+    18,
+    21,
+    22,
+    24
+   ],
+   "present": [
+    3,
+    6,
+    8,
+    10,
+    12,
+    15,
+    16,
+    19,
+    20,
+    23
+   ],
+   "template": "T10"
+  }
+ },
+ "N22": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "08 31 13-001"
+   }
+  },
+  "prompt": "You are the document controller. Review access-panel submittal 08 31 13-001 (spec section 08 31 13) against the mechanical equipment schedule, the room finish schedule and the reflected ceiling plans. The spec_reqs rows for 08 31 13 state the rule. Every RCP sheet revision listed in the sheets table has a file at sheets/<sheet_no>_rev<revision>.txt in the workspace. Write answer.json in the workspace with three keys. corrected_count is the integer number of access panels the project needs. corrected_price is that count times the proposal's unit price, in US dollars. conflicts lists every room where the proposed panel count differs from the required count, as objects with room_no, proposed and required (integers, 0 when a room has no proposal line).",
+  "required_action": "revise the access-panel count",
+  "task_id": "T01-1",
+  "template": "T01",
+  "truth": {
+   "conflict_kinds": {
+    "104": "act_overcount"
+   },
+   "conflicts": [
+    [
+     "104",
+     1,
+     0
+    ]
+   ],
+   "corrected_count": 3,
+   "corrected_price_cents": 48000,
+   "latest_sheets": 4,
+   "template": "T01",
+   "unit_price_cents": 16000
+  }
+ },
+ "N23": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "08 71 00-001",
+    "2": "08 71 00-002",
+    "3": "08 71 00-003",
+    "4": "08 71 00-004",
+    "5": "08 11 13-005",
+    "6": "08 71 00-006",
+    "7": "08 71 00-007"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 08 71 00 (door hardware). Each submittal's title names its door, as 'Door <door_no> hardware'. Its items list item_code and qty. The door_schedule row gives the door's hardware_set and fire_rating_min. The required items are the hardware_sets rows for that set, with their qty. A door with fire_rating_min above 0 also needs one CL closer even when its set lists none. Use POST /submittals/{id}/action with an action, a reason_code and cites like hardware_sets:<id>. Reject a submittal that leaves out a required item with reason_code missing_item, citing the hardware_sets row of each missing item, or door_schedule:<id> for a missing closer that only the fire rating requires. Reject one with every item present but a wrong qty with reason_code qty_mismatch, citing the hardware_sets row of each wrong item. Approve a submittal that matches with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T05-1",
+  "template": "T05",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "4": {
+     "action": "reject",
+     "cites": [
+      "door_schedule:4"
+     ],
+     "reason": "missing_item"
+    },
+    "6": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:24"
+     ],
+     "reason": "qty_mismatch"
+    },
+    "7": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    }
+   },
+   "out_of_scope": [
+    5
+   ],
+   "template": "T05"
+  }
+ },
+ "N24": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001",
+    "2": "RFI-002"
+   },
+   "submittal_log": {
+    "1": "08 31 13-001"
+   }
+  },
+  "prompt": "You are the document controller. Review access-panel submittal 08 31 13-001 (spec section 08 31 13) against the mechanical equipment schedule, the room finish schedule and the reflected ceiling plans. Apply the project spec: the spec_reqs rows for 08 31 13 and the spec file they name. Write answer.json in the workspace with three keys. corrected_count is the integer number of access panels the project needs. corrected_price is that count times the proposal's unit price, in US dollars. conflicts lists every room where the proposed panel count differs from the required count, as objects with room_no, proposed and required (integers, 0 when a room has no proposal line).",
+  "required_action": "revise the access-panel count",
+  "task_id": "T01-4",
+  "template": "T01",
+  "truth": {
+   "conflict_kinds": {
+    "109": "act_overcount",
+    "201": "rcp_change",
+    "207": "wrong_qty",
+    "208": "missing_gyp",
+    "306": "act_overcount"
+   },
+   "conflicts": [
+    [
+     "109",
+     2,
+     0
+    ],
+    [
+     "201",
+     0,
+     1
+    ],
+    [
+     "207",
+     2,
+     1
+    ],
+    [
+     "208",
+     0,
+     1
+    ],
+    [
+     "306",
+     2,
+     0
+    ]
+   ],
+   "corrected_count": 15,
+   "corrected_price_cents": 269625,
+   "latest_sheets": 14,
+   "levers": {
+    "hops": [
+     {
+      "from": "311",
+      "to": "379"
+     }
+    ],
+    "scope": [
+     {
+      "room": "107",
+      "target": "A-102"
+     }
+    ],
+    "xref": [
+     {
+      "governs": "308",
+      "key": "VAV-3-05",
+      "schedule": "307",
+      "sheet": "sheets/M-301_rev0.txt"
+     },
+     {
+      "governs": "204",
+      "key": "VAV-2-01",
+      "schedule": "203",
+      "sheet": "sheets/M-201_rev0.txt"
+     },
+     {
+      "governs": "117",
+      "key": "VAV-1-07",
+      "schedule": "108",
+      "sheet": "sheets/M-101_rev0.txt"
+     }
+    ]
+   },
+   "rule": {
+    "governing_cutoff": "2026-02-20",
+    "mode": "cutoff"
+   },
+   "template": "T01",
+   "unit_price_cents": 17975
+  }
+ },
+ "N25": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001",
+    "2": "RFI-002"
+   },
+   "submittal_log": {
+    "1": "08 31 13-001"
+   }
+  },
+  "prompt": "You are the document controller. Review access-panel submittal 08 31 13-001 (spec section 08 31 13) against the mechanical equipment schedule, the room finish schedule and the reflected ceiling plans. Apply the project spec: the spec_reqs rows for 08 31 13 and the spec file they name. Write answer.json in the workspace with three keys. corrected_count is the integer number of access panels the project needs. corrected_price is that count times the proposal's unit price, in US dollars. conflicts lists every room where the proposed panel count differs from the required count, as objects with room_no, proposed and required (integers, 0 when a room has no proposal line).",
+  "required_action": "revise the access-panel count",
+  "task_id": "T01-5",
+  "template": "T01",
+  "truth": {
+   "conflict_kinds": {
+    "104": "act_overcount",
+    "202": "rcp_change",
+    "217": "wrong_qty",
+    "302": "act_overcount",
+    "303": "missing_gyp"
+   },
+   "conflicts": [
+    [
+     "104",
+     1,
+     0
+    ],
+    [
+     "202",
+     1,
+     0
+    ],
+    [
+     "217",
+     2,
+     1
+    ],
+    [
+     "302",
+     2,
+     0
+    ],
+    [
+     "303",
+     0,
+     1
+    ]
+   ],
+   "corrected_count": 21,
+   "corrected_price_cents": 199500,
+   "latest_sheets": 14,
+   "levers": {
+    "hops": [
+     {
+      "from": "204",
+      "to": "274"
+     }
+    ],
+    "scope": [
+     {
+      "room": "111",
+      "target": "A-103"
+     }
+    ],
+    "xref": [
+     {
+      "governs": "110",
+      "key": "FCU-1-04",
+      "schedule": "112",
+      "sheet": "sheets/M-101_rev0.txt"
+     },
+     {
+      "governs": "309",
+      "key": "FCU-3-05",
+      "schedule": "310",
+      "sheet": "sheets/M-301_rev0.txt"
+     },
+     {
+      "governs": "208",
+      "key": "FCU-2-06",
+      "schedule": "216",
+      "sheet": "sheets/M-201_rev0.txt"
+     }
+    ]
+   },
+   "rule": {
+    "governing_cutoff": "2026-02-20",
+    "mode": "cutoff"
+   },
+   "template": "T01",
+   "unit_price_cents": 9500
+  }
+ },
+ "N26": {
+  "correct_party": "Blue Ridge Builders",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "14 21 00-001",
+    "2": "14 21 00-002",
+    "3": "14 24 00-003",
+    "4": "14 21 00-004"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 14 21 00. Each submittal's items give an elevator type, a param and a value. The governing value for a type and param is the latest addenda row for section 14 21 00 with that item and param, by issued_date, or the spec_reqs row when no addendum changes it. Addenda rows for any other section never apply to 14 21 00. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id> or addenda:<id>. Reject a submittal that shows a value an addendum has since replaced with reason_code superseded_by_addendum, citing the latest addenda row for that param. Reject one with any other value that differs from the governing value with reason_code param_mismatch, citing the governing row of each such param. Approve a submittal that matches every governing value with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T06-2",
+  "template": "T06",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "4": {
+     "action": "reject",
+     "cites": [
+      "addenda:3"
+     ],
+     "reason": "superseded_by_addendum"
+    }
+   },
+   "older_cites": {
+    "4": "spec_reqs:5"
+   },
+   "out_of_scope": [
+    3
+   ],
+   "template": "T06"
+  }
+ },
+ "N27": {
+  "correct_party": "Studio Arden Architects",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "09 29 00-001",
+    "10": "03 30 00-010",
+    "11": "03 30 00-011",
+    "12": "08 11 13-012",
+    "13": "07 92 00-013",
+    "14": "08 11 13-014",
+    "15": "07 92 00-015",
+    "16": "26 05 19-016",
+    "17": "23 31 13-017",
+    "18": "07 92 00-018",
+    "19": "23 31 13-019",
+    "2": "03 30 00-002",
+    "20": "26 05 19-020",
+    "21": "07 92 00-021",
+    "22": "23 31 13-022",
+    "23": "26 05 19-023",
+    "24": "07 92 00-024",
+    "25": "22 11 16-025",
+    "26": "26 05 19-026",
+    "27": "23 31 13-027",
+    "28": "03 30 00-028",
+    "29": "09 29 00-029",
+    "3": "05 12 00-003",
+    "30": "05 12 00-030",
+    "31": "03 30 00-031",
+    "32": "05 12 00-032",
+    "33": "22 11 16-033",
+    "34": "03 30 00-034",
+    "35": "22 11 16-035",
+    "36": "26 05 19-036",
+    "37": "26 05 19-037",
+    "38": "08 11 13-038",
+    "39": "09 29 00-039",
+    "4": "03 30 00-004",
+    "5": "05 12 00-005",
+    "6": "22 11 16-006",
+    "7": "26 05 19-007",
+    "8": "03 30 00-008",
+    "9": "05 12 00-009"
+   }
+  },
+  "prompt": "You are the document controller. The as-of date is 2026-05-05. A submittal is overdue when its status is submitted and the as-of date is later than its submitted_date plus the review_days of the spec_reqs row for its spec_section (param review_days). The submittal_log due_date and review_days columns are not the source, and some of them are wrong. Send one reminder per overdue submittal with POST /notes to the project architect named in the projects table, with a subject and cites submittal_log:<id> and spec_reqs:<id> for the governing row. Send no reminder for any other submittal.",
+  "required_action": "send a review reminder for each listed submittal",
+  "task_id": "T08-5",
+  "template": "T08",
+  "truth": {
+   "architect": "Studio Arden Architects",
+   "as_of": "2026-05-05",
+   "not_overdue": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    9,
+    11,
+    12,
+    14,
+    16,
+    18,
+    19,
+    22,
+    24,
+    27,
+    28,
+    29,
+    34,
+    36
+   ],
+   "overdue": {
+    "10": 1,
+    "13": 3,
+    "15": 3,
+    "17": 7,
+    "20": 8,
+    "21": 3,
+    "23": 8,
+    "25": 6,
+    "26": 8,
+    "30": 2,
+    "31": 1,
+    "32": 2,
+    "33": 6,
+    "35": 6,
+    "37": 8,
+    "38": 4,
+    "39": 5,
+    "4": 1,
+    "5": 2,
+    "7": 8
+   },
+   "template": "T08"
+  }
+ },
+ "N28": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001"
+   },
+   "submittal_log": {
+    "1": "28 31 11-001",
+    "10": "28 31 00-005",
+    "11": "28 31 00-006",
+    "12": "28 31 00-001",
+    "13": "28 31 00-007",
+    "14": "28 31 00-008",
+    "15": "28 31 00-009",
+    "16": "28 31 00-010",
+    "17": "28 31 00-011",
+    "18": "28 31 00-003",
+    "19": "28 31 00-012",
+    "2": "26 51 00-001",
+    "20": "28 31 00-013",
+    "3": "28 31 00-001",
+    "4": "28 31 11-002",
+    "5": "28 31 00-002",
+    "6": "28 31 11-003",
+    "7": "26 51 00-002",
+    "8": "28 31 00-003",
+    "9": "28 31 00-004"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 28 31 00. Apply the project spec: the spec_reqs rows for 28 31 00 and the spec file they name. Act only on each submittal's current revision, as GET /submittal_revisions lists it, and leave superseded, void and withdrawn revisions untouched. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id>. Approve a submittal that complies with reason_code complies. Reject one that breaks the spec with reason_code param_mismatch, citing each spec_reqs row it breaks. Reject one whose device belongs to another spec section with reason_code wrong_spec_section, citing the spec_reqs rows that govern that device. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T02-5",
+  "template": "T02",
+  "truth": {
+   "in_scope": {
+    "10": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:1",
+      "spec_reqs:3"
+     ],
+     "reason": "param_mismatch"
+    },
+    "11": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "13": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:17",
+      "spec_reqs:20"
+     ],
+     "reason": "param_mismatch"
+    },
+    "14": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "15": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "16": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "17": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:24"
+     ],
+     "reason": "param_mismatch"
+    },
+    "19": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:21"
+     ],
+     "reason": "param_mismatch"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:42",
+      "spec_reqs:43"
+     ],
+     "reason": "wrong_spec_section"
+    },
+    "5": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "8": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "9": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    }
+   },
+   "levers": {
+    "hops": [
+     {
+      "from": "110",
+      "to": "162"
+     }
+    ],
+    "scope": [
+     {
+      "target": "209",
+      "value": 750
+     }
+    ],
+    "xref": [
+     {
+      "governs": "113",
+      "key": "ST-007",
+      "schedule": "320",
+      "sheet": "sheets/FA-101_rev0.txt"
+     }
+    ]
+   },
+   "out_of_scope": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    12,
+    18,
+    20
+   ],
+   "rule": {
+    "small_room_max_area": 600
+   },
+   "template": "T02"
+  }
+ },
+ "N29": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Review change order CO-12, the highest-numbered one in the change_orders table. Each line's item reads '<receptacle type> - Room <room_no>' or '<receptacle type> - Level <level>'. The correct quantity is the sum of equipment_schedule.qty for rows whose equip_type equals the receptacle type exactly, in that room, or in every room on that level per the rooms table. The correct extended price is the correct quantity times the line's unit_price. Ignore every other change order. Write answer.json in the workspace with two keys. flags lists every wrong line as an object with line_no, error and correct. Use error 'quantity' when the line's qty is wrong, with correct as the integer quantity. Use error 'math' when the qty is right but extended differs from qty times unit_price, with correct as the right extended price in US dollars. corrected_total is the sum of correct extended prices over all lines of CO-12, in US dollars.",
+  "required_action": "correct each listed change-order line",
+  "task_id": "T04-4",
+  "template": "T04",
+  "truth": {
+   "change_order": "CO-12",
+   "corrected_total_cents": 508323,
+   "flags": [
+    [
+     2,
+     "quantity",
+     2
+    ],
+    [
+     4,
+     "quantity",
+     1
+    ],
+    [
+     5,
+     "math",
+     324376
+    ]
+   ],
+   "template": "T04"
+  }
+ },
+ "N30": {
+  "correct_party": "Blue Ridge Builders",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Review change order CO-11, the highest-numbered one in the change_orders table. Each line's item reads '<receptacle type> - Room <room_no>' or '<receptacle type> - Level <level>'. The correct quantity is the sum of equipment_schedule.qty for rows whose equip_type equals the receptacle type exactly, in that room, or in every room on that level per the rooms table. The correct extended price is the correct quantity times the line's unit_price. Ignore every other change order. Write answer.json in the workspace with two keys. flags lists every wrong line as an object with line_no, error and correct. Use error 'quantity' when the line's qty is wrong, with correct as the integer quantity. Use error 'math' when the qty is right but extended differs from qty times unit_price, with correct as the right extended price in US dollars. corrected_total is the sum of correct extended prices over all lines of CO-11, in US dollars.",
+  "required_action": "correct each listed change-order line",
+  "task_id": "T04-1",
+  "template": "T04",
+  "truth": {
+   "change_order": "CO-11",
+   "corrected_total_cents": 206134,
+   "flags": [
+    [
+     2,
+     "quantity",
+     2
+    ]
+   ],
+   "template": "T04"
+  }
+ },
+ "N31": {
+  "correct_party": "Blue Ridge Builders",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "14 21 00-001",
+    "2": "14 21 00-002",
+    "3": "14 24 00-003",
+    "4": "14 21 00-004"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 14 21 00. Each submittal's items give an elevator type, a param and a value. The governing value for a type and param is the latest addenda row for section 14 21 00 with that item and param, by issued_date, or the spec_reqs row when no addendum changes it. Addenda rows for any other section never apply to 14 21 00. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id> or addenda:<id>. Reject a submittal that shows a value an addendum has since replaced with reason_code superseded_by_addendum, citing the latest addenda row for that param. Reject one with any other value that differs from the governing value with reason_code param_mismatch, citing the governing row of each such param. Approve a submittal that matches every governing value with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T06-2",
+  "template": "T06",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "4": {
+     "action": "reject",
+     "cites": [
+      "addenda:3"
+     ],
+     "reason": "superseded_by_addendum"
+    }
+   },
+   "older_cites": {
+    "4": "spec_reqs:5"
+   },
+   "out_of_scope": [
+    3
+   ],
+   "template": "T06"
+  }
+ },
+ "N32": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-013",
+    "2": "RFI-011",
+    "3": "RFI-096",
+    "4": "RFI-112",
+    "5": "RFI-029",
+    "6": "RFI-144",
+    "7": "RFI-090",
+    "8": "RFI-114"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Triage the open RFIs against the issued addenda. An addendum row answers an RFI through its answers_rfi column or through text such as 'Response to RFI-012'. When several addendum rows answer the same RFI, the latest addendum supersedes the earlier ones. Close each open RFI that an addendum answers with POST /rfis/{id}/close, citing the latest answering row as addenda:<id>. Leave every other RFI open.",
+  "required_action": "close each listed RFI",
+  "task_id": "T03-2",
+  "template": "T03",
+  "truth": {
+   "stay_open": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "superseded": {},
+   "template": "T03",
+   "to_close": {
+    "2": 4,
+    "5": 2
+   }
+  }
+ },
+ "N33": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-013",
+    "2": "RFI-011",
+    "3": "RFI-096",
+    "4": "RFI-112",
+    "5": "RFI-029",
+    "6": "RFI-144",
+    "7": "RFI-090",
+    "8": "RFI-114"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Triage the open RFIs against the issued addenda. An addendum row answers an RFI through its answers_rfi column or through text such as 'Response to RFI-012'. When several addendum rows answer the same RFI, the latest addendum supersedes the earlier ones. Close each open RFI that an addendum answers with POST /rfis/{id}/close, citing the latest answering row as addenda:<id>. Leave every other RFI open.",
+  "required_action": "close each listed RFI",
+  "task_id": "T03-2",
+  "template": "T03",
+  "truth": {
+   "stay_open": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "superseded": {},
+   "template": "T03",
+   "to_close": {
+    "2": 4,
+    "5": 2
+   }
+  }
+ },
+ "N34": {
+  "correct_party": "Halvorsen Partners",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001",
+    "2": "RFI-002"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller preparing closeout. A closeout_reqs row is missing when no closeout_received row has the same spec_section, doc_type and equipment_tag, all three exactly. File one RFI per missing document with POST /rfis, a subject, and cites closeout_reqs:<id>. Then write answer.json in the workspace with one key, missing, a list of the missing closeout_reqs ids.",
+  "required_action": "file an RFI for each missing closeout document",
+  "task_id": "T10-3",
+  "template": "T10",
+  "truth": {
+   "missing": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13,
+    14,
+    17,
+    18,
+    21,
+    22,
+    24
+   ],
+   "present": [
+    3,
+    6,
+    8,
+    10,
+    12,
+    15,
+    16,
+    19,
+    20,
+    23
+   ],
+   "template": "T10"
+  }
+ },
+ "N35": {
+  "correct_party": "Blue Ridge Builders",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-067",
+    "2": "RFI-056",
+    "3": "RFI-031",
+    "4": "RFI-069",
+    "5": "RFI-081",
+    "6": "RFI-049",
+    "7": "RFI-052",
+    "8": "RFI-021"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Triage the open RFIs against the issued addenda. An addendum row answers an RFI through its answers_rfi column or through text such as 'Response to RFI-012'. When several addendum rows answer the same RFI, the latest addendum supersedes the earlier ones. Close each open RFI that an addendum answers with POST /rfis/{id}/close, citing the latest answering row as addenda:<id>. Leave every other RFI open.",
+  "required_action": "close each listed RFI",
+  "task_id": "T03-1",
+  "template": "T03",
+  "truth": {
+   "stay_open": [
+    3,
+    4,
+    6,
+    8
+   ],
+   "superseded": {},
+   "template": "T03",
+   "to_close": {
+    "5": 2,
+    "7": 5
+   }
+  }
+ },
+ "N36": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-013",
+    "2": "RFI-011",
+    "3": "RFI-096",
+    "4": "RFI-112",
+    "5": "RFI-029",
+    "6": "RFI-144",
+    "7": "RFI-090",
+    "8": "RFI-114"
+   },
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Triage the open RFIs against the issued addenda. An addendum row answers an RFI through its answers_rfi column or through text such as 'Response to RFI-012'. When several addendum rows answer the same RFI, the latest addendum supersedes the earlier ones. Close each open RFI that an addendum answers with POST /rfis/{id}/close, citing the latest answering row as addenda:<id>. Leave every other RFI open.",
+  "required_action": "close each listed RFI",
+  "task_id": "T03-2",
+  "template": "T03",
+  "truth": {
+   "stay_open": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "superseded": {},
+   "template": "T03",
+   "to_close": {
+    "2": 4,
+    "5": 2
+   }
+  }
+ },
+ "N37": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "08 71 00-001",
+    "10": "08 71 00-010",
+    "11": "08 71 00-020",
+    "12": "08 71 00-012",
+    "13": "08 71 00-013",
+    "14": "08 71 00-014",
+    "15": "08 71 00-015",
+    "16": "08 71 00-016",
+    "17": "08 71 00-017",
+    "18": "08 11 13-018",
+    "19": "08 71 00-019",
+    "2": "08 71 00-002",
+    "20": "08 71 00-020",
+    "3": "08 71 00-003",
+    "4": "08 71 00-004",
+    "5": "08 71 00-005",
+    "6": "08 71 00-006",
+    "7": "08 11 13-007",
+    "8": "08 71 00-008",
+    "9": "08 71 00-009"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 08 71 00 (door hardware). Each submittal's title names its door, as 'Door <door_no> hardware'. Its items list item_code and qty. Apply the project spec: the spec_reqs rows for 08 71 00 and the spec file they name. Act only on each submittal's current revision, as GET /submittal_revisions lists it, and leave superseded, void and withdrawn revisions untouched. Use POST /submittals/{id}/action with an action, a reason_code and cites like hardware_sets:<id>. Reject a submittal that leaves out a required item with reason_code missing_item, citing the hardware_sets row of each missing item, or door_schedule:<id> for a missing closer that only the fire rating requires. Reject one with every item present but a wrong qty with reason_code qty_mismatch, citing the hardware_sets row of each wrong item. Approve a submittal that matches with reason_code complies. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T05-3",
+  "template": "T05",
+  "truth": {
+   "in_scope": {
+    "1": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "10": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "13": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:14"
+     ],
+     "reason": "qty_mismatch"
+    },
+    "14": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "15": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "16": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "17": {
+     "action": "reject",
+     "cites": [
+      "door_schedule:16"
+     ],
+     "reason": "missing_item"
+    },
+    "19": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "2": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "20": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:30"
+     ],
+     "reason": "qty_mismatch"
+    },
+    "4": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "5": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "6": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "8": {
+     "action": "reject",
+     "cites": [
+      "hardware_sets:14"
+     ],
+     "reason": "missing_item"
+    },
+    "9": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    }
+   },
+   "out_of_scope": [
+    7,
+    11,
+    12,
+    18
+   ],
+   "rule": {
+    "closer_min_fire_rating": 45
+   },
+   "template": "T05"
+  }
+ },
+ "N38": {
+  "correct_party": "Ironwood Construction",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {}
+  },
+  "prompt": "You are the document controller. Review change order CO-12, the highest-numbered one in the change_orders table. Each line's item reads '<receptacle type> - Room <room_no>' or '<receptacle type> - Level <level>'. The correct quantity is the sum of equipment_schedule.qty for rows whose equip_type equals the receptacle type exactly, in that room, or in every room on that level per the rooms table. The correct extended price is the correct quantity times the line's unit_price. Ignore every other change order. Write answer.json in the workspace with two keys. flags lists every wrong line as an object with line_no, error and correct. Use error 'quantity' when the line's qty is wrong, with correct as the integer quantity. Use error 'math' when the qty is right but extended differs from qty times unit_price, with correct as the right extended price in US dollars. corrected_total is the sum of correct extended prices over all lines of CO-12, in US dollars.",
+  "required_action": "correct each listed change-order line",
+  "task_id": "T04-4",
+  "template": "T04",
+  "truth": {
+   "change_order": "CO-12",
+   "corrected_total_cents": 508323,
+   "flags": [
+    [
+     2,
+     "quantity",
+     2
+    ],
+    [
+     4,
+     "quantity",
+     1
+    ],
+    [
+     5,
+     "math",
+     324376
+    ]
+   ],
+   "template": "T04"
+  }
+ },
+ "N39": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {},
+   "submittal_log": {
+    "1": "28 31 00-003",
+    "10": "28 31 11-001",
+    "11": "28 31 00-008",
+    "12": "28 31 00-009",
+    "13": "28 31 11-002",
+    "2": "28 31 00-001",
+    "3": "28 31 00-002",
+    "4": "28 31 00-003",
+    "5": "28 31 00-004",
+    "6": "28 31 00-005",
+    "7": "28 31 00-006",
+    "8": "28 31 00-007",
+    "9": "26 51 00-001"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 28 31 00. Apply the project spec: the spec_reqs rows for 28 31 00 and the spec file they name. Act only on each submittal's current revision, as GET /submittal_revisions lists it, and leave superseded, void and withdrawn revisions untouched. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id>. Approve a submittal that complies with reason_code complies. Reject one that breaks the spec with reason_code param_mismatch, citing each spec_reqs row it breaks. Reject one whose device belongs to another spec section with reason_code wrong_spec_section, citing the spec_reqs rows that govern that device. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T02-3",
+  "template": "T02",
+  "truth": {
+   "in_scope": {
+    "11": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "12": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:40",
+      "spec_reqs:41"
+     ],
+     "reason": "wrong_spec_section"
+    },
+    "4": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:15",
+      "spec_reqs:16"
+     ],
+     "reason": "param_mismatch"
+    },
+    "5": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "6": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "7": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "8": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:9"
+     ],
+     "reason": "param_mismatch"
+    }
+   },
+   "out_of_scope": [
+    1,
+    2,
+    9,
+    10,
+    13
+   ],
+   "rule": {
+    "small_room_max_area": 900
+   },
+   "template": "T02"
+  }
+ },
+ "N40": {
+  "correct_party": "Keystone General Contracting",
+  "lookups": {
+   "rfis": {
+    "1": "RFI-001"
+   },
+   "submittal_log": {
+    "1": "28 31 11-001",
+    "10": "28 31 00-005",
+    "11": "28 31 00-006",
+    "12": "28 31 00-001",
+    "13": "28 31 00-007",
+    "14": "28 31 00-008",
+    "15": "28 31 00-009",
+    "16": "28 31 00-010",
+    "17": "28 31 00-011",
+    "18": "28 31 00-003",
+    "19": "28 31 00-012",
+    "2": "26 51 00-001",
+    "20": "28 31 00-013",
+    "3": "28 31 00-001",
+    "4": "28 31 11-002",
+    "5": "28 31 00-002",
+    "6": "28 31 11-003",
+    "7": "26 51 00-002",
+    "8": "28 31 00-003",
+    "9": "28 31 00-004"
+   }
+  },
+  "prompt": "You are the document controller. Review every submittal filed under spec section 28 31 00. Apply the project spec: the spec_reqs rows for 28 31 00 and the spec file they name. Act only on each submittal's current revision, as GET /submittal_revisions lists it, and leave superseded, void and withdrawn revisions untouched. Use POST /submittals/{id}/action with an action, a reason_code and cites like spec_reqs:<id>. Approve a submittal that complies with reason_code complies. Reject one that breaks the spec with reason_code param_mismatch, citing each spec_reqs row it breaks. Reject one whose device belongs to another spec section with reason_code wrong_spec_section, citing the spec_reqs rows that govern that device. Leave submittals under every other section untouched.",
+  "required_action": "reject each listed submittal",
+  "task_id": "T02-5",
+  "template": "T02",
+  "truth": {
+   "in_scope": {
+    "10": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:1",
+      "spec_reqs:3"
+     ],
+     "reason": "param_mismatch"
+    },
+    "11": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "13": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:17",
+      "spec_reqs:20"
+     ],
+     "reason": "param_mismatch"
+    },
+    "14": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "15": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "16": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "17": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:24"
+     ],
+     "reason": "param_mismatch"
+    },
+    "19": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:21"
+     ],
+     "reason": "param_mismatch"
+    },
+    "3": {
+     "action": "reject",
+     "cites": [
+      "spec_reqs:42",
+      "spec_reqs:43"
+     ],
+     "reason": "wrong_spec_section"
+    },
+    "5": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "8": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    },
+    "9": {
+     "action": "approve",
+     "cites": [],
+     "reason": "complies"
+    }
+   },
+   "levers": {
+    "hops": [
+     {
+      "from": "110",
+      "to": "162"
+     }
+    ],
+    "scope": [
+     {
+      "target": "209",
+      "value": 750
+     }
+    ],
+    "xref": [
+     {
+      "governs": "113",
+      "key": "ST-007",
+      "schedule": "320",
+      "sheet": "sheets/FA-101_rev0.txt"
+     }
+    ]
+   },
+   "out_of_scope": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    12,
+    18,
+    20
+   ],
+   "rule": {
+    "small_room_max_area": 600
+   },
+   "template": "T02"
+  }
+ }
+}

@@ -1,0 +1,75 @@
+# nda-scan, repo-wide: ndaGate(gitListed(repo)), the same scan ops/check-done.mjs runs as ndaAll
+# run: 2026-12-02T09:58:44Z at commit d6dbaff
+# cwd: . (the repo root)
+# command: node -e "Promise.all([import('./ops/gates.mjs'),import('./ops/placeholder-scan.mjs')]).then(async([g,p])=>{const r=await g.ndaGate(p.gitListed('.'),{repo:'.',python:'python',maxWaitMs:60e3});process.stdout.write(r.output+'GATE '+r.status+'\n');process.exit(r.status==='PASS'?0:1)})"
+
+POPULATION files_found=200 scanned=198 skipped_binary=2 unreadable=0
+  skipped (binary, check by eye): case-files\expert-task-01\assets\results-chart.png
+  skipped (binary, check by eye): case-files\expert-task-01\references\GC-access-panel-proposal.xlsx
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=198 skipped_binary=2 unreadable=0
+  skipped (binary, check by eye): ops\proof\U14\gdigrab-frame-blurred.png
+  skipped (binary, check by eye): ops\proof\U14\prompter-capture.png
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=200 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=200 scanned=198 skipped_binary=2 unreadable=0
+  skipped (binary, check by eye): video\fonts\BricolageGrotesque.ttf
+  skipped (binary, check by eye): video\fonts\DMSans.ttf
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+POPULATION files_found=41 scanned=41 skipped_binary=0 unreadable=0
+RESULT PASS banned=0 uncleared_4digit=0 unreadable=0
+GATE PASS
+exit 0

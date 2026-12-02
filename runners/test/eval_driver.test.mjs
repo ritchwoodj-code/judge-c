@@ -389,7 +389,7 @@ test('parseMemAvailable reads MemAvailable in GiB', () => {
 
 test('vfScript names the key variable only, labels the containers and selects one task', () => {
   process.env.JUDGE_C_TEST_SECRET = 'secret-value-never-in-argv';
-  const s = vfScript({ unit: 'U23', label: 'stub-openai.T01-1.1', model: 'stub/scripted', task: 'T01-1', baseUrl: 'http://127.0.0.1:1/v1', keyVar: 'JUDGE_C_TEST_SECRET', keptName: 'U23-stub-openai-T01-1-1-x' });
+  const s = vfScript({ unit: 'U23', label: 'stub-openai.T01-1.1', model: 'stub/scripted', task: 'T01-1', baseUrl: 'http://127.0.0.1:1/v1', keyVar: 'JUDGE_C_TEST_SECRET', keptName: 'U23-stub-openai-T01-1-1-x', requestsLog: '/mnt/c/x/requests.jsonl' });
   assert.doesNotMatch(s, /secret-value-never-in-argv/);
   assert.match(s, /--client\.api-key-var 'JUDGE_C_TEST_SECRET'/);
   assert.match(s, /--select\.include\.ids 'T01-1'/);
@@ -398,7 +398,7 @@ test('vfScript names the key variable only, labels the containers and selects on
   // The unquoted heredoc needs \$ so the shim forwards its own arguments instead of the script's.
   assert.ok(s.includes('\nexec "$REAL" "\\$@"\n'));
   assert.ok(s.includes('\nif [ "\\${1:-}" = "run" ]; then\n'));
-  assert.throws(() => vfScript({ unit: 'U23; rm', label: 'x', model: 'm', task: 't', baseUrl: 'u', keyVar: 'K', keptName: 'k' }), /unit must be/);
+  assert.throws(() => vfScript({ unit: 'U23; rm', label: 'x', model: 'm', task: 't', baseUrl: 'u', keyVar: 'K', keptName: 'k', requestsLog: '/mnt/c/x/requests.jsonl' }), /unit must be/);
   delete process.env.JUDGE_C_TEST_SECRET;
 });
 
@@ -474,9 +474,11 @@ test('D1 openai half: a 429 quota error with no retry-after on every call stops 
   let calls = 0;
   const io = {
     stubUrl: async () => 'http://127.0.0.1:9/v1',
+    proxyUrl: async () => 'http://127.0.0.1:8',
     wslBash: async (script, opts) => {
       calls += 1;
       opts.onLine("openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota', 'code': 'insufficient_quota'}}");
+      opts.onLine(`judge-c-proxy-state: ${JSON.stringify({ rollout: { requests: 1, statuses: { 429: 1 }, served_models: [] }, daily_exhausted: false })}`);
       return { code: 1, stdout: '', stderr: '' };
     },
   };
@@ -758,7 +760,7 @@ test('D1: an openai rollout whose api key variable is unset ends void_infra with
   const keyVar = 'JUDGE_C_U46_UNSET_KEY';
   delete process.env[keyVar];
   const model = { key: 'oa-test', harness: 'openai', model_id: 'test/model', base_url: 'http://127.0.0.1:9/v1', api_key_env: keyVar };
-  const { dir, planFile } = planFiles({ models: [model] }, { 'oa-test': STUB_PRICE });
+  const { dir, planFile } = planFiles({ models: [model], proxy: { rpm: 10, tpm: null } }, { 'oa-test': STUB_PRICE });
   let bashCalls = 0;
   const io = { wslBash: async () => { bashCalls += 1; return { code: 0, stdout: '', stderr: '' }; } };
   const lines = [];

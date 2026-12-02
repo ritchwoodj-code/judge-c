@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge-C Prompter</title>
+<style>
+  @font-face {
+    font-family: 'Bricolage Grotesque';
+    src: url('data:font/ttf;base64,%%FONT_BRICOLAGE%%') format('truetype');
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('data:font/ttf;base64,%%FONT_DMSANS%%') format('truetype');
+    font-weight: 100 1000;
+    font-display: swap;
+  }
+  :root {
+    --color-bg: #fdf8ee;
+    --color-text: #1a1a1a;
+    --color-text-muted: #8f877a;
+    --color-accent: #D4900A;
+    --color-border: #e8dfcc;
+    /* Sized so a 20-word current line takes 2 lines and the next line still fits in about 190 px
+       of app-window content under the title bar. */
+    --current-size: clamp(18px, min(4.2vw, 15vh), 56px);
+    --next-size: calc(var(--current-size) * 0.62);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'DM Sans', ui-sans-serif, sans-serif;
+    overflow: hidden;
+  }
+  .bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 28px;
+    padding: 2px 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .bar select {
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    min-width: 0;
+    max-width: 50%;
+  }
+  .bar select:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .bar b { color: var(--color-accent); font-weight: 500; }
+  .bar .count { margin-left: auto; color: var(--color-text-muted); }
+  main {
+    flex: 1;
+    min-height: 0;
+    padding: 8px 16px 8px 24px;
+    border-left: 6px solid var(--color-accent);
+    overflow: hidden;
+    transition: transform 400ms var(--ease);
+  }
+  main.mirror { transform: scaleX(-1); }
+  .scene { display: contents; }
+  .line { display: none; margin: 0; }
+  .line.current {
+    display: block;
+    font-family: 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+    font-size: var(--current-size);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+  }
+  .line.next {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin-top: 0.4em;
+    font-size: var(--next-size);
+    line-height: 1.25;
+    color: var(--color-text-muted);
+  }
+  .notice {
+    margin: 0;
+    font-size: var(--next-size);
+    color: var(--color-text-muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    main { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <select id="scene" aria-label="Scene, press S">
+        %%OPTIONS%%
+    </select>
+    <span>Auto <b id="speed">off</b></span>
+    <span>Mirror <b id="mirror">off</b></span>
+    <span class="count" id="count"></span>
+  </div>
+  <main id="text">
+    <p class="notice" id="notice" hidden></p>
+%%SECTIONS%%
+  </main>
+<script>
+(() => {
+  // Keys: Space, Right or Down advance; Left or Up go back; + and - set auto-advance in words per
+  // minute; M mirrors; S focuses the scene list and Enter jumps; #scene-NN jumps on load.
+  const lines = [...document.querySelectorAll('.line')];
+  const main = document.getElementById('text');
+  const select = document.getElementById('scene');
+  const speedOut = document.getElementById('speed');
+  const mirrorOut = document.getElementById('mirror');
+  const countOut = document.getElementById('count');
+  const notice = document.getElementById('notice');
+  const START_WPM = 140;
+  const STEP = 10;
+  const MIN_WPM = 80;
+  const MAX_WPM = 240;
+  let current = 0;
+  let wpm = 0;
+  let timer = 0;
+
+  const sceneOf = el => el.closest('.scene').id.slice(6);
+
+  // Show the current line large and the next line dimmed, then rearm auto-advance.
+  function setLine(i) {
+    if (!lines.length) return;
+    current = Math.max(0, Math.min(lines.length - 1, i));
+    notice.hidden = true;
+    lines.forEach((l, k) => {
+      l.classList.toggle('current', k === current);
+      l.classList.toggle('next', k === current + 1);
+    });
+    const scene = sceneOf(lines[current]);
+    if (select.value !== scene) select.value = scene;
+    const inScene = lines.filter(l => sceneOf(l) === scene);
+    countOut.textContent = (inScene.indexOf(lines[current]) + 1) + ' / ' + inScene.length;
+    arm();
+  }
+
+  function arm() {
+    clearTimeout(timer);
+    if (!wpm || current >= lines.length - 1) return;
+    const words = lines[current].textContent.split(/\s+/).filter(Boolean).length;
+    timer = setTimeout(() => setLine(current + 1), Math.max(1, words) * 60000 / wpm);
+  }
+
+  function setSpeed(v) {
+    wpm = v < MIN_WPM ? 0 : Math.min(MAX_WPM, v);
+    speedOut.textContent = wpm ? wpm + ' wpm' : 'off';
+    arm();
+  }
+
+  function jumpToScene(id) {
+    const first = document.querySelector('#scene-' + id + ' .line');
+    if (first) {
+      setLine(lines.indexOf(first));
+      return;
+    }
+    // A scene with no lines, or no such file: say so instead of showing the wrong text.
+    clearTimeout(timer);
+    lines.forEach(l => l.classList.remove('current', 'next'));
+    notice.textContent = 'No such scene: ' + id;
+    notice.hidden = false;
+    countOut.textContent = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.target === select) {
+      if (e.key === 'Enter' || e.key === 'Escape') {
+        if (e.key === 'Enter') jumpToScene(select.value);
+        select.blur();
+        e.preventDefault();
+      }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    switch (e.key) {
+      case ' ': case 'ArrowDown': case 'ArrowRight': case 'PageDown':
+        setLine(current + 1); break;
+      case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+        setLine(current - 1); break;
+      case 'Home':
+        jumpToScene(sceneOf(lines[current])); break;
+      case '+': case '=':
+        setSpeed(wpm ? wpm + STEP : START_WPM); break;
+      case '-': case '_':
+        setSpeed(wpm - STEP); break;
+      case 'm': case 'M':
+        mirrorOut.textContent = main.classList.toggle('mirror') ? 'on' : 'off'; break;
+      case 's': case 'S':
+        select.focus(); break;
+      default:
+        return;
+    }
+    e.preventDefault();
+  });
+
+  const hashScene = () => (location.hash.match(/^#scene-(\d{2})$/) || [])[1];
+  window.addEventListener('hashchange', () => {
+    if (hashScene()) jumpToScene(hashScene());
+  });
+
+  if (hashScene()) jumpToScene(hashScene()); else setLine(0);
+})();
+</script>
+</body>
+</html>

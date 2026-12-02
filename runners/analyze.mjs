@@ -403,7 +403,7 @@ function costMd(rows, unpriced, label, notes) {
       total('list_price_usd_equiv').toFixed(6), usd(total('actual_usd')), total('wall_min').toFixed(2)];
   });
   return `# Cost\n\nEach row sums the costs.csv rows of one model. The list price column is what the tokens would cost at the prices in evals/pricing.json, in US dollars. The subscription path pays 0.00.\n\n`
-    + 'Archived attempts and VOID rollouts stay in spend, since the model produced those tokens. Haiku prompts over 100,000 tokens are priced here at the lower rate, so the Haiku list price is a floor.\n\n'
+    + 'Archived attempts and VOID rollouts stay in spend, since the model produced those tokens. Haiku prompts over 100,000 tokens are priced here at the lower rate, so the Haiku list price is a floor. Holdout rollout spend is not included.\n\n'
     + `Attempts with a null token count, taken as 0: ${unpriced}\n\n${notes}\n\n`
     + mdTable(['model', 'harness', 'rollouts', 'input tokens', 'output tokens', 'cache tokens', 'list price usd', 'actual usd', 'wall minutes'], table);
 }

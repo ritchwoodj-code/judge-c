@@ -2,12 +2,19 @@ cff-version: 1.2.0
 message: "If you use Judge-C, please cite it with these details."
 type: software
 title: "Judge-C: an AI-evaluation environment for construction document control"
-version: 1.1.2
+version: 1.2.0
 doi: 10.5281/zenodo.24735717
-date-released: 2026-12-01
+date-released: 2026-12-02
 authors:
   - family-names: Ritchwood
     given-names: Joseph
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24735717
+    description: "Zenodo concept DOI; it resolves to the latest version."
+  - type: swh
+    value: "swh:1:snp:74ba98d00ec041ac7032dceced8a05e87d7c0b24"
+    description: "Software Heritage snapshot of the public repository, saved 2026-12-02, covering releases through 1.1.2."
 repository-code: "https://github.com/ritchwoodj-code/judge-c"
 license:
   - Apache-2.0

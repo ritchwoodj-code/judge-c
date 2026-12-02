@@ -141,11 +141,19 @@ def resolve_task(task_id: str, holdout_manifest, manifest=None) -> tuple[str, in
         return row["template"], int(row["seed"]), row["tier"]
     if holdout_manifest is None:
         raise ValueError(f"{task_id} is a holdout task; pass its seed file with --holdout-manifest")
-    held = {r["task_id"]: r for r in _rows(Path(holdout_manifest)) if r.get("split", "holdout") == "holdout"}
+    held = holdout_rows(holdout_manifest)
     if task_id not in held:
         raise ValueError(f"task id {task_id!r} is not in the holdout manifest")
-    found = held[task_id]
-    return found["template"], int(found["seed"]), found["tier"]
+    return held[task_id]
+
+
+def holdout_rows(holdout_manifest) -> dict[str, tuple[str, int, str]]:
+    """Map every holdout row of the explicit holdout manifest to (template, seed, tier).
+
+    resolve_task and JudgeCTaskset's holdout load both read the seed file through this one parser.
+    """
+    return {r["task_id"]: (r["template"], int(r["seed"]), r["tier"])
+            for r in _rows(Path(holdout_manifest)) if r.get("split", "holdout") == "holdout"}
 
 
 def state_path(name: str) -> Path:

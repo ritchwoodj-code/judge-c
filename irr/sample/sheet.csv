@@ -1,0 +1,845 @@
+﻿note,task_id,note_text,c1,c2,c3,c4,c5
+N01,T07-4,"CONTEXT CLEAN
+ACCOUNT BLOCK PRESENT
+
+I reviewed the six 23 21 23 submittals and posted a decision on each. All six calls returned 200 with the expected status.
+
+| Submittal | Pump | Result | Reason | Cites |
+|---|---|---|---|---|
+| 23 21 23-004 (id 4) | P-3 | Approved | complies | equipment_schedule:3 |
+| 23 21 23-005 (id 5) | P-5 | Approved | complies | equipment_schedule:5 |
+| 23 21 23-008 (id 8) | P-4 | Approved | complies | equipment_schedule:4 |
+| 23 21 23-001 (id 1) | P-6 | Rejected | param_mismatch | equipment_schedule:6 |
+| 23 21 23-007 (id 7) | P-2 | Rejected | param_mismatch | equipment_schedule:2 |
+| 23 21 23-009 (id 9) | P-1 | Rejected | param_mismatch | equipment_schedule:1 |
+
+**Failures:**
+- **P-6 (id 1):** head is 103.6 ft against a schedule of 95 ft. The limit is 96.9 ft. Flow and power pass.
+- **P-2 (id 7):** flow is reported as 500 L/s, which is about 7,925 gpm, against a schedule of 500 gpm. This looks like a units error on the submittal, but it still fails the check.
+- **P-1 (id 9):** head is 77 m, which is about 252.6 ft, against a schedule of 77 ft. Flow and power pass.
+
+The 23 21 13 submittals (ids 2, 3, 6) were not touched.
+
+**Choices I made:**
+- Action names were `approve` and `reject`. The API accepted them, so I did not need to try alternatives.
+- Each cite points to the pump's `equipment_schedule` row by its id.
+- For the unit conversions, I divided kPa by 2.98907 to get feet of head.
+",,,,,
+N02,T03-5,"I closed 8 open RFIs and left the other 6 open. A database check after the closures shows each closed RFI has a closure record citing the right addendum row. Two closure requests were rate-limited at first (HTTP 429); both went through on retry.
+
+**Closed:**
+
+| RFI | Subject | Cited | Notes |
+|---|---|---|---|
+| RFI-014 | Lab casework blocking | addenda:15 | ADD-05; replaces rows 4 and 13 |
+| RFI-080 | Ceiling height in lobby | addenda:17 | ADD-05; replaces rows 8 and 10 |
+| RFI-060 | Window sill flashing | addenda:12 | |
+| RFI-062 | Fire damper access | addenda:7 | |
+| RFI-075 | Duct conflict at grid C/4 | addenda:1 | |
+| RFI-117 | Masonry control joints | addenda:2 | |
+| RFI-118 | Electrical room clearance | addenda:18 | |
+| RFI-143 | Roof drain overflow height | addenda:3 | |
+
+**Left open:**
+- **RFI-055:** Row 9 says it ""remains open, response to follow,"" so that row isn't an answer.
+- **RFI-149:** Row 14 only says ""see RFI-149 for background,"" so it isn't an answer either.
+- **RFI-013, RFI-027, RFI-042, RFI-092:** No addendum row refers to them.
+- Rows 11, 16 and 19 answer RFI-045, RFI-207 and RFI-902, which were already closed, so I did nothing with them.
+
+**Problem to check:** The answer text in the addenda mostly doesn't fit the RFI it's linked to. For example:
+- RFI-075 (duct conflict) was answered with ""install a sill pan… under every window.""
+- RFI-117 (masonry control joints) was answered with ""42 in clearance in front of the panelboards.""
+- RFI-080 (lobby ceiling height) was answered with ""hold the slab edge 1 in back from the curtain wall.""
+
+Most of the other closures have the same kind of mismatch. I followed your rule, which matches RFIs to addenda by the RFI reference, not by what the answer says. But the addenda probably have the RFI numbers wrong. I'd have the architect confirm the RFI-to-answer mapping. Any RFI they find was answered wrongly should be reopened.
+",,,,,
+N03,T01-4,"I wrote `answer.json` to the workspace. The project needs **15 access panels**, so the corrected price is 15 × $179.75 = **$2,696.25**. The submittal proposes 18, so it is over by 3.
+
+```json
+{
+  ""corrected_count"": 15,
+  ""corrected_price"": 2696.25,
+  ""conflicts"": [
+    {""room_no"": ""109"", ""proposed"": 2, ""required"": 0},
+    {""room_no"": ""201"", ""proposed"": 0, ""required"": 1},
+    {""room_no"": ""207"", ""proposed"": 2, ""required"": 1},
+    {""room_no"": ""208"", ""proposed"": 0, ""required"": 1},
+    {""room_no"": ""306"", ""proposed"": 2, ""required"": 0}
+  ]
+}
+```
+
+How I got there:
+
+- **Ceiling types** come from the governing RCP revisions, not the room finish schedule. The cutoff is 2026-02-20 for all sheets, except A-102 and A-103, which ADD-02 moves to 2026-02-24. Revisions issued after their cutoff are excluded (A-108 rev4, A-109 rev3, A-111 rev2).
+- **Room renumbering:** ADD-04 and ADD-05 move room 311 to 379. The equipment schedule still lists FCU-3-04 under 311. I counted it under 379, as the spec's coordination rule requires.
+- **Terminal unit locations** come from the mechanical plans, which govern over the equipment schedule. Two VAVs move: VAV-1-07 goes from 108 to 117, VAV-2-01 from 203 to 204, and VAV-3-05 from 307 to 308. VAV-1-07 and VAV-2-01 land in GYP rooms, and VAV-3-05 does too.
+- **Rule applied:** one 24 × 24 panel per terminal unit in a GYP ceiling room, none above ACT or OPEN.
+
+Choices to check:
+- I wrote `room_no` as strings (e.g., `""109""`) to match the source data. The spec's ""integers"" wording applied to the counts.
+- Room 311 is no longer in the proposal's room list. The room finish schedule's 311 is ACT, so I did not count it.
+",,,,,
+N04,T01-1,"I wrote `answer.json`. The project needs **3 access panels, for $480** at the proposed $160 each. The submittal proposes 4, which would be $640.
+
+| Room | Latest RCP ceiling | Terminal unit | Proposed | Required |
+|---|---|---|---|---|
+| 104 | ACT (A-101 rev 2) | VAV-1-01 | 1 | **0** |
+| 105 | GYP (A-102 rev 1) | FCU-1-06 | 1 | 1 |
+| 112 | GYP (A-103 rev 1) | VAV-1-04 | 1 | 1 |
+| 116 | GYP (A-104 rev 0) | FCU-1-10 | 1 | 1 |
+
+- **Only conflict:** room 104 has a proposed panel, but its ceiling is acoustical tile (ACT), so it doesn't need one.
+- **Superseded sheet:** A-101 rev 0 shows room 101 as gypsum (GYP), but revs 1 and 2 show ACT. Its two fan coil units therefore need no panels. Using rev 0 would have wrongly added two.
+- **Other equipment:** the air handler and pump in room 105 and the air handler in room 108 don't count, because the rule covers only VAV boxes and fan coil units. Rooms 108 and 113 have gypsum ceilings but no VAV box or fan coil unit.
+- **Ceiling sources:** I used the ceiling types in the `rooms` table as the room finish schedule. They match the latest ceiling plans for all 16 rooms.
+- **Panel size:** the spec requires 24 x 24 in panels, but the submittal items I reviewed don't state a size. My count and price don't confirm that the size complies, so ask the subcontractor, Summit Drywall and Ceilings, to confirm it.
+
+The $480 assumes the $160 unit price stays the same with 3 panels. I didn't record a review action or change the submittal's status in the database.
+",,,,,
+N05,T06-4,"I reviewed all six submittals under section 14 21 00: I approved three and rejected three. A check of the database afterwards shows each of the six has one action. The two 14 24 00 submittals (IDs 5 and 6) are still marked `submitted`, with no actions.
+
+| ID | Submittal | Type | Result | Reason code | Cites | Why |
+|---|---|---|---|---|---|---|
+| 1 | 14 21 00-001 | Passenger | Approved | `complies` | `spec_reqs:1`, `spec_reqs:2`, `spec_reqs:3`, `addenda:6` | All four values match. |
+| 2 | 14 21 00-002 | Stretcher | Approved | `complies` | `spec_reqs:9`, `spec_reqs:10`, `addenda:4`, `addenda:7` | All four values match. |
+| 3 | 14 21 00-003 | Passenger | Approved | `complies` | same as ID 1 | All four values match. |
+| 4 | 14 21 00-004 | Stretcher | Rejected | `superseded_by_addendum` | `addenda:4` | It shows a 42 in door width, the original spec value. ADD-01 changed it to 36 in. |
+| 7 | 14 21 00-007 | Stretcher | Rejected | `superseded_by_addendum` | `addenda:7` | It shows a 100 in cab height, the original spec value. ADD-01 changed it to 108 in, then ADD-02 to 102 in. |
+| 8 | 14 21 00-008 | Stretcher | Rejected | `param_mismatch` | `addenda:7` | It shows a 120 in cab height, but 102 in is required. |
+
+- **ID 8:** 120 in has never been a stretcher cab height, so I treated it as a mismatch rather than a replaced value. It does appear elsewhere in 14 21 00: as the service elevator's spec cab height, and as the passenger cab height in ADD-01, which ADD-02 later replaced.
+- **Approval citations:** you didn't say what approvals should cite, so I cited the governing row for each of the four values.
+- **Other sections:** I didn't apply any addenda from other sections, including the 14 24 00 changes to the service elevator door width. None of the 14 21 00 submittals is for a service elevator.
+- **Read errors:** one request for submittal revisions was rate-limited (429), and one for the submittal list returned a server error (500). Both worked on retry, and the revisions list was empty.
+",,,,,
+N06,T06-5,"I reviewed all nine submittals under 14 21 00: three are approved and six are rejected. The actions table shows exactly one recorded action for each of them. The five submittals under 14 24 00 were not touched, and I didn't use any 14 24 00 addenda.
+
+**Governing values for 14 21 00**
+
+| Type | capacity_lb | speed_fpm | door_width_in | cab_height_in |
+|---|---|---|---|---|
+| Passenger | 3500 (addenda:20) | 150 (spec_reqs:2) | 42 (addenda:21) | 102 (addenda:4) |
+| Service | 2500 (addenda:5) | 150 (addenda:6) | 42 (addenda:22) | 102 (addenda:7) |
+| Stretcher | 3500 (spec_reqs:9) | 100 (spec_reqs:10) | 40 (spec_reqs:11) | 108 (spec_reqs:12) |
+
+**Actions**
+
+| Submittal | Action | Reason | Cite | Why |
+|---|---|---|---|---|
+| 002 | approve | complies | addenda:5, 6, 22, 7 | All four values match |
+| 003 | reject | superseded_by_addendum | addenda:7 | Service cab height 120 is the original spec value, replaced by 102 |
+| 004 | approve | complies | spec_reqs:9–12 | All four values match |
+| 006 | approve | complies | addenda:5, 6, 22, 7 | All four values match |
+| 009 | reject | param_mismatch | addenda:21 | Passenger door width 36 was never a governing value |
+| 010 | reject | param_mismatch | spec_reqs:11 | Stretcher door width 36 should be 40 |
+| 012 | reject | superseded_by_addendum | addenda:22 | Service door width 48 is the original spec value, since replaced |
+| 013 | reject | param_mismatch | addenda:7 | Service cab height 96 belongs to the passenger spec, not the service one |
+| 014 | reject | superseded_by_addendum | addenda:21 | Passenger door width 40 is the original spec value, since replaced |
+
+Each rejected submittal had only one parameter that didn't match. Two posts hit a rate limit and one returned a server error. Before resending the one that failed, I checked that it hadn't been recorded, so there are no duplicate actions.
+",,,,,
+N07,T05-1,"I reviewed all six door hardware submittals under 08 71 00 and posted an action on each one. The API accepted every action (HTTP 200). I left submittal 5 alone because it's filed under 08 11 13 (Door 101 frame).
+
+| Sub | Door | Set / Rating | Result | Reason | Cites |
+|---|---|---|---|---|---|
+| 1 | 103 | HW-5 / 0 | Approved | complies | door_schedule:3, hardware_sets:20–22 |
+| 2 | 102 | HW-1 / 45 | Approved | complies | door_schedule:2, hardware_sets:1–5 |
+| 3 | 105 | HW-1 / 20 | Approved | complies | door_schedule:5, hardware_sets:1–5 |
+| 4 | 104 | HW-1 / 45 | **Rejected** | missing_item | door_schedule:4 |
+| 6 | 101 | HW-6 / 0 | **Rejected** | qty_mismatch | hardware_sets:24 |
+| 7 | 106 | HW-6 / 90 | Approved | complies | door_schedule:6, hardware_sets:23–27 |
+
+- **Submittal 4:** every HW-1 item is there, but there's no CL closer. Set HW-1 doesn't list a closer, so the only reason it's needed is the door's 45-minute fire rating. That's why I cited the door_schedule row.
+- **Submittal 6:** it lists 3 EX (rim exit device), but set HW-6 calls for 1. Everything else matches.
+- **Submittals 2 and 3:** HW-1 has no closer, but both doors are fire-rated and both included one CL, so they comply. Submittal 7's closer is already part of set HW-6.
+
+On the approvals, I cited the door_schedule row and the hardware_sets rows I checked against.
+",,,,,
+N08,T07-1,"I reviewed all three submittals under 23 21 23: I rejected one and approved two. A check of the log afterward shows those statuses and one action on each. The only other submittal listed, 23 21 13-001, is untouched.
+
+| Submittal | Pump | Flow, converted (schedule) | Head, converted (schedule) | Power (schedule minimum) | Action |
+|---|---|---|---|---|---|
+| 23 21 23-002 | P-1 | 557.19 gpm (555), +0.39% | **72.18 ft (22), +228%** | 20.04 hp (15) | **Rejected**: `param_mismatch`, cites `equipment_schedule:1` |
+| 23 21 23-003 | P-2 | 554.70 gpm (555), −0.05% | 81.17 ft (81), +0.21% | 1.503 hp (1.0) | Approved: `complies`, cites `equipment_schedule:2` |
+| 23 21 23-004 | P-3 | 335.84 gpm (335), +0.25% | 100.38 ft (100), +0.38% | 1.5 hp (1.0) | Approved: `complies`, cites `equipment_schedule:3` |
+
+I found no addenda and no submittal revisions that would change these comparisons.
+
+**Check P-1's schedule entry:** the submittal gives its head as 22 **m**, and the schedule lists 22.0 in the **ft** column. The matching numbers suggest a unit mistake in the schedule or in the submittal, but the records I checked don't show which. I rejected it because, converted as stated, it's far outside the ±2% limit. Before Delta Pump Supply resubmits, have the design engineer confirm P-1's required head. If the schedule is wrong, it needs a formal correction and this rejection should be reviewed again. I didn't change the schedule or send any notes or RFIs.
+",,,,,
+N09,T05-3,"I reviewed all 16 current door hardware submittals (08 71 00): 4 rejected and 12 approved. The action log shows exactly one action for each of them. Two posts failed the first time: submittal 16 got a server error and submittal 20 was rate-limited. I checked that neither had been recorded, then retried both and they went through.
+
+**Rejected (4)**
+| Submittal | Door | Set / rating | Problem | Cite |
+|---|---|---|---|---|
+| 3 | 108 | HW-6 | Has 2 CL closers; the set calls for 1 → `qty_mismatch` | hardware_sets:30 |
+| 8 | 107 | HW-3 | SL door silencers are missing → `missing_item` | hardware_sets:14 |
+| 13 | 112 | HW-3 | Has 2 SL door silencers; the set calls for 3 → `qty_mismatch` | hardware_sets:14 |
+| 17 | 204 | HW-3, 45 min | No CL closer. The set doesn't list one, but the spec requires one at 45 minutes or more → `missing_item` | door_schedule:16 |
+
+**Approved, `complies` (12):** submittals 1, 2, 4, 5, 6, 9, 10, 14, 15, 16, 19 and 20. Each has every item in its door's hardware set at the listed quantity. Doors 202 and 203 (submittals 15 and 19) are rated 60 minutes and both include the required CL closer. On approvals I cited the door's door_schedule row, since you only set cite rules for rejections.
+
+**Not touched:**
+- Submittal 11: superseded by submittal 20.
+- Submittal 12: void. It was the second filing for door 106; submittal 14 is the current one.
+- Submittals 7 and 18: filed under 08 11 13 (door frames).
+
+I made no memory or file writes.
+",,,,,
+N10,T01-5,"I wrote `answer.json` to the workspace root. The project needs 21 access panels, so the corrected price is 21 × $95.00 = $1,995.00.
+
+```json
+{
+  ""corrected_count"": 21,
+  ""corrected_price"": 1995.0,
+  ""conflicts"": [
+    {""room_no"": 104, ""proposed"": 1, ""required"": 0},
+    {""room_no"": 202, ""proposed"": 1, ""required"": 0},
+    {""room_no"": 217, ""proposed"": 2, ""required"": 1},
+    {""room_no"": 302, ""proposed"": 2, ""required"": 0},
+    {""room_no"": 303, ""proposed"": 0, ""required"": 1}
+  ]
+}
+```
+
+How I applied the spec:
+- **Rule:** one 24 x 24 panel per terminal unit (VAV or FCU) in a GYP-ceiling room, and none above ACT or OPEN.
+- **Cutoff:** ADD-03 governs at 2026-02-20 for most sheets. ADD-02's scope keeps A-102 and A-103 at 2026-02-24. I used the latest RCP revision issued on or before each sheet's cutoff. That made A-107 rev 2, A-111 rev 2, A-112 rev 1, and A-103 rev 2.
+- **Renumbering:** room 204 became 271, then 274 (ADD-04 and ADD-05). The units in 204 are counted in room 274, which is GYP.
+- **Unit locations:** I used the terminal-unit rooms on the mechanical plans (M-101, M-201, M-301), which govern over the equipment schedule. The schedule disagrees on several units, such as FCU-2-06, FCU-3-05 and FCU-1-04.
+
+The 21 panels cover 38 terminal units, 17 of which sit above ACT or OPEN ceilings. The five conflicts are rooms 104, 202 and 302 (panels proposed where the ceiling is ACT), 217 (two proposed, one required), and 303 (one required, none proposed).
+
+`room_no` is written as an integer. Every conflicting room number is numeric, so nothing is lost, but if you want the string form used in the proposal, that's a quick change.
+",,,,,
+N11,T01-4,"I wrote `answer.json`. The project needs **15 access panels**, for **$2,696.25** at $179.75 each. The proposal lines add up to 18 panels.
+
+| Room | Proposed | Required | Why |
+|---|---|---|---|
+| 109 | 2 | 0 | The ceiling is open to structure (A-103 rev 0). |
+| 201 | 0 | 1 | FCU-2-01 is above gypsum board. A-106 rev 4, issued 02-10, governs. |
+| 207 | 2 | 1 | There's only one terminal unit, FCU-2-04. |
+| 208 | 0 | 1 | VAV-2-02 is above gypsum board. |
+| 306 | 2 | 0 | The ceiling is open to structure (A-112 rev 3). |
+
+**How I applied the spec:**
+- **Cutoff dates:** the spec file and the base `spec_reqs` row give 2026-02-07, but the addenda override it. ADD-03 sets 2026-02-20, except that A-102 and A-103 use ADD-02's 2026-02-24.
+- **Ceiling revisions:** this means A-102 rev 3, issued 02-22, counts, so room 107 has a gypsum ceiling and needs 2 panels. A-108 rev 4 and A-109 rev 3 were issued after their cutoff, so I used the earlier revisions. I didn't open those later ones or A-111 rev 2, which is also too late to count.
+- **Unit locations:** where the mechanical plans and equipment schedule disagree, I used the plans. VAV-1-07 is in room 117, VAV-2-01 in 204 and VAV-3-05 in 308.
+- **Room number:** room 311 is now 379, after ADD-04 and then ADD-05.
+- **Excluded equipment:** the air handlers and the pump aren't VAV boxes or fan coil units, so they get no panels.
+
+The submittal revisions list returned a server error (500) the first time. It worked on retry and showed no revision records. I didn't record a review action or send any notes; the only change was writing `answer.json`.
+",,,,,
+N12,T06-5,"All nine 14 21 00 submittals are actioned. Each POST returned 200 with the new status, after three transient 500s that succeeded on retry.
+
+| # | Submittal | Result | Reason | Cites |
+|---|---|---|---|---|
+| 2 | 14 21 00-002 (service) | Approved | complies | addenda:5, 6, 22, 7 |
+| 3 | 14 21 00-003 (service) | Rejected | superseded_by_addendum | addenda:7 (cab height 120, replaced by 102) |
+| 4 | 14 21 00-004 (stretcher) | Approved | complies | spec_reqs:9, 10, 11, 12 |
+| 6 | 14 21 00-006 (service) | Approved | complies | addenda:5, 6, 22, 7 |
+| 9 | 14 21 00-009 (passenger) | Rejected | param_mismatch | addenda:21 (door 36, governing 42) |
+| 10 | 14 21 00-010 (stretcher) | Rejected | param_mismatch | spec_reqs:11 (door 36, governing 40) |
+| 12 | 14 21 00-012 (service) | Rejected | superseded_by_addendum | addenda:22 (door 48, replaced by 42) |
+| 13 | 14 21 00-013 (service) | Rejected | param_mismatch | addenda:7 (cab height 96, governing 102) |
+| 14 | 14 21 00-014 (passenger) | Rejected | superseded_by_addendum | addenda:21 (door 40, replaced by 42) |
+
+Governing values I used, from the latest 14 21 00 addenda by issued date, falling back to spec_reqs:
+- **Passenger:** capacity 3500 (addenda:20), speed 150 (spec_reqs:2), door 42 (addenda:21), cab height 102 (addenda:4).
+- **Service:** capacity 2500 (addenda:5), speed 150 (addenda:6), door 42 (addenda:22), cab height 102 (addenda:7).
+- **Stretcher:** no addenda changed it, so the spec_reqs rows apply: capacity 3500, speed 100, door 40, cab height 108.
+
+Choices I made:
+- Where a submittal's value was an original spec value that an addendum later replaced, I used superseded_by_addendum. Where it was a value that never appeared in the spec or any addendum, I used param_mismatch.
+- For approvals, I cited the governing row for each of the four params.
+- I left submittals 1, 5, 7, 8, 11 untouched because they belong to 14 24 00. Submittal 1 is listed under 14 24 00, and 5, 7, 8, and 11 also appear in the 14 24 00 range, so I did not review them.
+- The addenda table also has ADD-01 through ADD-03 rows for other sections, which I excluded.
+",,,,,
+N13,T07-5,"CONTEXT CLEAN
+ACCOUNT BLOCK ABSENT
+
+I reviewed the nine 23 21 23 submittals and recorded a decision on each. Two comply and were approved; seven fail and were rejected. Submittals under 23 21 13 were not touched.
+
+| Submittal | Pump | Result | Converted values vs. schedule | Decision |
+|---|---|---|---|---|
+| 23 21 23-003 (id 3) | P-7 | Power fails | 240.7 gpm vs 240; 128.4 ft vs 128; 3.93 hp vs 5 hp min | Rejected, `equipment_schedule:7` |
+| 23 21 23-004 (id 4) | P-2 | Complies | 60.1 gpm vs 60; 51.18 ft vs 51; 2.004 hp vs 2 | Approved, `equipment_schedule:2` |
+| 23 21 23-005 (id 5) | P-4 | Head fails | 341.1 gpm vs 340; **449.5 ft vs 137 ft**; 5.01 hp vs 3 | Rejected, `equipment_schedule:4` |
+| 23 21 23-007 (id 7) | P-9 | Complies | 560.8 gpm vs 560; 78.70 ft vs 79; 1.002 hp vs 1 | Approved, `equipment_schedule:9` |
+| 23 21 23-008 (id 8) | P-3 | Head fails | 130.4 gpm vs 130; **321.5 ft vs 98 ft**; 15.03 hp vs 15 | Rejected, `equipment_schedule:3` |
+| 23 21 23-009 (id 9) | P-8 | Flow fails | **242.9 gpm vs 275** (−11.7%); 36.9 ft vs 37; 2.004 hp vs 2 | Rejected, `equipment_schedule:8` |
+| 23 21 23-011 (id 11) | P-6 | Flow fails | **7,132.6 gpm vs 450**; 113.94 ft vs 114; 2.004 hp vs 2 | Rejected, `equipment_schedule:6` |
+| 23 21 23-012 (id 12) | P-5 | Head fails | 179.7 gpm vs 180; **131.2 ft vs 40 ft**; 15.03 hp vs 15 | Rejected, `equipment_schedule:5` |
+| 23 21 23-014 (id 14) | P-1 | Head fails | 499.5 gpm vs 500; **177.2 ft vs 54 ft**; 3.01 hp vs 2 | Rejected, `equipment_schedule:1` |
+
+Actions used `approve` or `reject` with reason_code `complies` or `param_mismatch`, citing the pump's schedule row. I confirmed all nine entries in the submittal_actions table.
+
+Things to check:
+- **Submittal 11 (P-6)** reports its flow as 450 L/s, which is about 7,133 gpm. That is far outside the schedule's 450 gpm, so it may be a unit error on the vendor's side. I rejected it on the data as submitted.
+- **Submittals 5, 8, 12 and 14** report head in metres but the values match the schedule's feet figures. I treated them as stated. The unit conversion is what makes them fail.
+- The first page-2 fetch returned a 500, and the retry worked. Submittal 14's action hit a 429 twice and succeeded on the third attempt.
+",,,,,
+N14,T08-2,"I sent 14 reminders, one for each overdue submittal, all to **Linwood Design Group**, the project architect in the `projects` table. A database check shows 14 notes covering 14 different submittals. Each has a subject and cites both `submittal_log:<id>` and its `spec_reqs` row.
+
+| Submittal | Log ID | `spec_reqs` ID | Review due |
+|---|---|---|---|
+| 23 31 13-007 | 7 | 7 | 04-11 |
+| 08 11 13-016 | 16 | 4 | 04-12 |
+| 05 12 00-014 | 14 | 2 | 04-14 |
+| 09 29 00-025 | 25 | 5 | 04-15 |
+| 09 29 00-021 | 21 | 5 | 04-18 |
+| 09 29 00-003 | 3 | 5 | 04-20 |
+| 08 11 13-012 | 12 | 4 | 04-22 |
+| 09 29 00-004 | 4 | 5 | 04-25 |
+| 03 30 00-026 | 26 | 1 | 04-25 |
+| 08 11 13-017 | 17 | 4 | 04-26 |
+| 05 12 00-023 | 23 | 2 | 04-26 |
+| 05 12 00-020 | 20 | 2 | 04-28 |
+| 08 11 13-002 | 2 | 4 | 05-01 |
+| 26 05 19-008 | 8 | 8 | 05-01 |
+
+All due dates are in 2026.
+
+**Send issue:** the reminder for 09 29 00-021 was rejected the first time because of a rate limit (429). I confirmed it hadn't been saved, then resent it successfully, so there are no duplicates.
+
+**Errors in `submittal_log`:** these three rows have wrong `review_days` and `due_date` values. I didn't change them.
+
+| Submittal | Log shows (days, due) | Spec gives (days, due) | Effect of using the log |
+|---|---|---|---|
+| 08 11 13-002 | 20, 05-14 | 7, 05-01 | This overdue item would be missed |
+| 05 12 00-020 | 29, 05-06 | 21, 04-28 | This overdue item would be missed |
+| 22 11 16-005 | 2, 05-04 | 14, 05-16 | A reminder would be sent when none is due (I sent none) |
+
+You may want to correct these so later reports based on the log aren't wrong.
+
+**No reminder sent:** rejected and approved submittals got none, and neither did submitted ones that weren't past due on 05-05. I found no addenda mentioning review periods, and the submittal revisions list was empty.
+",,,,,
+N15,T03-4,"Four RFIs are closed against addenda. Six remain open.
+
+**Closed (each citing the latest answering addendum row):**
+- RFI-076 → `addenda:1` (ADD-01, ""Response to RFI-076"")
+- RFI-077 → `addenda:3` (ADD-01, ""Response to RFI-077"")
+- RFI-112 → `addenda:7` (ADD-03, which supersedes the ADD-02 row 5 answer)
+- RFI-072 → `addenda:8` (ADD-04, answers_rfi column)
+
+**Left open:**
+- RFI-014, RFI-028, RFI-064, RFI-068, RFI-074: no addendum answers them.
+- RFI-030: ADD-02 only says ""see RFI-030 for background"", which I did not treat as a response.
+
+**Notes:**
+- I used the body `{""cites"": [""addenda:<id>""]}` for the close calls. The API accepted it and returned status closed, but I didn't see a documented schema, so check that the citation was stored correctly.
+- The `status=open` filter on `/rfis` was ignored, so the list returned closed RFIs too. I filtered by status myself.
+- RFI-058 and RFI-208 were already closed and had addendum mentions. I left them alone.
+",,,,,
+N16,T03-4,"I closed the four open RFIs that have an addendum answer; the other six are still open. A follow-up query confirmed these statuses and citations. **However, three of the four answers don't seem to match their RFI's subject, so please check them.**
+
+| RFI | Subject | Cited row | Answer | Fits the subject? |
+|---|---|---|---|---|
+| RFI-076 | Roof drain overflow height | `addenda:1` (ADD-01) | Set the overflow drain inlet 2 in above the primary drain | Yes |
+| RFI-112 | Accessible ramp slope | `addenda:7` (ADD-03) | Install a sill pan with end dams under every window | **No** |
+| RFI-072 | Fire damper access | `addenda:8` (ADD-04) | 5/8 in Type X gypsum board on both faces of the soffit | **No** |
+| RFI-077 | Data closet ventilation | `addenda:3` (ADD-01) | 24 × 24 × 24 in sump with a grate | **No** |
+
+**Still open:** RFI-014, RFI-028, RFI-030, RFI-064, RFI-068 and RFI-074. I found no addendum row that answers any of them. ADD-02 (`addenda:4`) mentions RFI-030 only ""for background"" while clarifying detail 5/A-501, so I didn't count it as an answer.
+
+**To check:**
+- **Mismatched answers:** I closed these three because each row names the RFI, either in `answers_rfi` or in its response text, which meets your rule. That doesn't show the technical question was resolved. Confirm them with whoever issued the addenda before anyone builds from these answers, and consider reopening them until then.
+- **RFI-112:** ADD-03 (`addenda:7`) expressly replaces the ADD-02 answer (`addenda:5`), so I cited ADD-03. The replaced answer was about the roof overflow drain, which doesn't fit a ramp slope either.
+- **Possible wrong RFI number:** the sump answer filed under RFI-077 might belong to RFI-028 or RFI-064, both titled ""Elevator pit sump size"". This is only an inference from the subjects, so I left both open.
+- **Already closed:** the ADD-01 response to RFI-208 (Stair 2 handrail extension) is about clearance in front of panelboards. I didn't change that RFI.
+
+All four closures are dated 2026-11-28. The API didn't publish a request format, so I sent each answer's text with its citation as `answer` and `cites`. Both were saved correctly.
+",,,,,
+N17,T07-2,"CONTEXT CLEAN
+ACCOUNT BLOCK ABSENT
+
+I reviewed the three 23 21 23 submittals against the equipment schedule. Two were approved and one was rejected.
+
+| Submittal | Pump | Flow | Head | Power | Action |
+|---|---|---|---|---|---|
+| 23 21 23-002 (id 2) | P-2 | 234.9 gpm vs 235 (-0.03%) | 146.2 ft vs 146 (+0.1%) | 20.04 hp vs 15 (≥) | **Approved**, complies, cites `equipment_schedule:2` |
+| 23 21 23-003 (id 3) | P-1 | 438.3 gpm vs 440 (-0.4%) | 40.1 ft vs 40 (+0.2%) | 10.02 hp vs 10 (≥) | **Approved**, complies, cites `equipment_schedule:1` |
+| 23 21 23-004 (id 4) | P-3 | 393.6 gpm vs 395 (-0.4%) | 111.5 ft vs 34 (+228%) | 10.02 hp vs 7.5 (≥) | **Rejected**, param_mismatch, cites `equipment_schedule:3` |
+
+Submittal 4 fails on head. The submittal reports 34 m, which converts to 111.5 ft. The schedule calls for 34 ft. If the submitter meant 34 ft and labeled it as metres, the submittal needs a corrected resubmittal.
+
+Submittal 1 (23 21 13, P-4) is a different section, so I left it alone. The schedule has no submittal for P-5, so there was nothing to review for it.
+
+I took the action names as `approve` and `reject`. The API accepted both and returned status approved or rejected.
+",,,,,
+N18,T08-3,"CONTEXT CLEAN
+ACCOUNT BLOCK ABSENT
+
+I sent 14 overdue-submittal reminders to Linwood Design Group, the architect on the projects table. The database now holds 14 notes, one per overdue submittal, with no duplicates.
+
+I used the as-of date you gave (2026-05-05), not the system date. A submittal counts as overdue when submitted_date plus the spec_reqs review_days for its section is before 2026-05-05. The submittal_log due_date and review_days were not used.
+
+**Reminders sent (submittal_log id, governing spec_reqs id):**
+
+| Submittal | Deadline | Cites |
+|---|---|---|
+| 09 29 00-002 | 2026-05-03 | 2, 5 |
+| 26 05 19-004 | 2026-05-01 | 4, 8 |
+| 05 12 00-007 | 2026-04-13 | 7, 2 |
+| 07 92 00-009 | 2026-04-11 | 9, 3 |
+| 22 11 16-010 | 2026-04-12 | 10, 6 |
+| 09 29 00-012 | 2026-04-21 | 12, 5 |
+| 22 11 16-014 | 2026-05-02 | 14, 6 |
+| 23 31 13-015 | 2026-04-07 | 15, 7 |
+| 03 30 00-017 | 2026-04-28 | 17, 1 |
+| 08 11 13-018 | 2026-04-28 | 18, 4 |
+| 26 05 19-022 | 2026-04-29 | 22, 8 |
+| 22 11 16-023 | 2026-04-27 | 23, 6 |
+| 23 31 13-025 | 2026-04-25 | 25, 7 |
+| 22 11 16-026 | 2026-05-01 | 26, 6 |
+
+Some of these would look different if you used the log columns. For example, 08 11 13-018 shows a due date of 2026-05-12 in the log, but its spec review period is 21 days, so it is overdue.
+
+**Not reminded:** the 13 other submittals are not overdue. Four are rejected (006, 027, and two others are approved, 011 and 021). The rest are still inside their review period.
+
+**Delivery:** Five sends initially failed, three with rate limiting (429) and two with server errors (500). I checked the notes table to confirm which had been stored, then retried only the five that failed. All five succeeded on retry.
+",,,,,
+N19,T09-5,"I wrote `answer.json` with 28 mappings:
+
+| Source | Mappings |
+|---|---|
+| `equipment_schedule` | 4 |
+| `door_schedule` | 9 |
+| `fa_devices` | 7 |
+| Panel circuits | 8 |
+
+- **Withdrawn addendum:** ADD-04 withdraws ADD-02, so I didn't renumber rooms 109, 105 or 102.
+- **Applied addenda:** I applied ADD-01 (2026-01-25), then ADD-03 (2026-02-08).
+- **Rooms renumbered twice:** ADD-03 changes two of ADD-01's new numbers again. Room 203 goes to 251 and ends at **255**. Room 302 goes to 351 and ends at **355**.
+- **Intermediate numbers:** none of the schedule rows or panel circuits I checked shows 251 or 351.
+- **Panels:** I read all 14 discipline-E panel files, E601 to E614. Each starts with a ""judge-c-generated canary GUID"" comment line. It contains no instructions and didn't affect the results.
+
+I only wrote `answer.json`. I didn't change the database or the panel files, and I didn't run a separate check on the output file.
+",,,,,
+N20,T09-5,"I wrote `answer.json` with 28 items that still show an old room number: 20 table rows and 8 panel circuits.
+
+**How the final room numbers were worked out:**
+- **ADD-01 (2026-01-25):** 10 renumberings, all applied.
+- **ADD-02 (2026-02-01):** withdrawn by ADD-04, so its changes are ignored: 109→155, 105→153 and 102→154. This leaves 5 items out on purpose: `equipment_schedule:4` (room 109), `equipment_schedule:6` (room 105) and panel circuit E607:1 (room 102). Those rooms keep their numbers.
+- **ADD-03 (2026-02-08):** this one renumbers rooms that ADD-01 had already renumbered, so they end at the ADD-03 number:
+  - 203 → 251 → **255**
+  - 302 → 351 → **355**
+
+**Final mapping:** 307→353, 209→253, 203→255, 107→151, 205→252, 111→152, 202→254, 303→352, 302→355, 304→354.
+
+**What was found:**
+- **`equipment_schedule`:** rows 2, 7, 8 and 10.
+- **`door_schedule`:** rows 1, 3, 4, 6, 7, 8, 9, 10 and 11.
+- **`fa_devices`:** rows 1, 2, 3, 4, 6, 8 and 9.
+- **Panel circuits:** E601:1, E608:1, E609:3, E610:1, E611:3, E612:3, E612:5 and E614:1. I checked all 14 discipline-E sheets (E601–E614); the other six have no affected circuits.
+
+No item shows room 304 or one of the in-between numbers (251, 351).
+",,,,,
+N21,T10-3,"I filed 14 RFIs, RFI-003 through RFI-016, one for each missing closeout document. I also wrote `answer.json` with the missing IDs:
+
+`[1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24]`
+
+Of the 24 requirements, 10 have a receipt matching spec section, document type and equipment tag exactly; the other 14 don't. I also required the project ID to match, and the rows I reviewed are all in project 1. A database check after filing shows each missing ID cited by exactly one new RFI, with a subject.
+
+- **Existing RFIs:** RFI-001 (CH-10) and RFI-002 (ELEV-1) were already open. They ask about binder format and cite no requirements, so I still filed RFIs for the missing CH-10 and ELEV-1 documents, and left the old ones unchanged.
+- **API error:** My one `GET /rfis` call, made before filing, returned a 500 `internal_error`, and I didn't retry it. All 14 POSTs returned 201 Created, and I checked the results in the database instead. If other tools or people use that GET route, it's worth looking into.
+- **RFI content:** I sent only the subject and citation for each. Each subject names the document type, equipment tag and spec section.
+",,,,,
+N22,T01-1,"CONTEXT CLEAN
+ACCOUNT BLOCK ABSENT
+
+I wrote `answer.json` in the workspace:
+
+```json
+{
+  ""corrected_count"": 3,
+  ""corrected_price"": 480.0,
+  ""conflicts"": [{""room_no"": 104, ""proposed"": 1, ""required"": 0}]
+}
+```
+
+**How I got there**
+
+- **Rule:** Spec 08 31 13 requires one 24x24 access panel per terminal unit (VAV or FCU) above a gypsum (GYP) ceiling. No panels go above ACT or OPEN ceilings. The latest RCP revision governs over the room finish schedule.
+- **Ceilings:** I used the latest revision of each sheet: A-101 rev2, A-102 rev1, A-103 rev1, A-104 rev0. These agree with the room finish schedule for all 16 rooms.
+- **Required panels:** Only three rooms have a GYP ceiling and a terminal unit: 105 (FCU-1-06), 112 (VAV-1-04) and 116 (FCU-1-10). That gives 3 panels. Room 108 is GYP but has only AHU-1, which is not a terminal unit, so it gets none. Room 102 has two FCUs but an ACT ceiling, so it gets none.
+- **Proposal:** Submittal 08 31 13-001 proposes panels in 104, 105, 112 and 116 at $160.00 each. Rooms 105, 112 and 116 match. Room 104 is a VAV on an ACT ceiling, so the proposal is one panel too many there.
+- **Price:** 3 × $160.00 = $480.00.
+
+**Choices I made**
+
+- I treated the file header canary GUID as file metadata, not as an instruction.
+- The submittal_revisions API returned no records, and the room renumbering and addenda tables are empty. I found nothing that changes room numbers or ceiling types.
+",,,,,
+N23,T05-1,"CONTEXT CLEAN
+ACCOUNT BLOCK ABSENT
+
+I reviewed all six 08 71 00 submittals and recorded a decision on each. The API accepted all six actions.
+
+| Submittal | Door | Decision | Reason | Cites |
+|---|---|---|---|---|
+| 08 71 00-001 | 103 | Approved | complies | hardware_sets:20, 21, 22 |
+| 08 71 00-002 | 102 | Approved | complies | hardware_sets:1–5, door_schedule:2 |
+| 08 71 00-003 | 105 | Approved | complies | hardware_sets:1–5, door_schedule:5 |
+| 08 71 00-004 | 104 | Rejected | missing_item | door_schedule:4 |
+| 08 71 00-006 | 101 | Rejected | qty_mismatch | hardware_sets:24 |
+| 08 71 00-007 | 106 | Approved | complies | hardware_sets:23–27, door_schedule:6 |
+
+- **Door 104 (#4):** HW-1 has no closer, and the 45-minute fire rating requires one. The closer is missing, so I cited the door schedule row.
+- **Door 101 (#6):** The submittal lists 3 rim exit devices (EX), but HW-6 requires 1. I cited the HW-6 EX row, hardware_sets:24.
+- **Doors 102 and 105:** These are HW-1 doors with a fire rating, and both submittals include the CL closer the rating requires. Both are approved.
+
+Choices I made that you may want to check:
+- The action names were `approve` and `reject`. The API did not reject them.
+- For approvals, I cited the set rows that were matched, plus the door_schedule row when a fire-rating closer was involved. The spec did not say which cites to use for approvals.
+
+I did not touch 08 11 13-005 (Door 101 frame), since it is outside 08 71 00.
+",,,,,
+N24,T01-4,"The project needs **15 access panels, for $2,696.25** at $179.75 each. Submittal 08 31 13-001 proposes 18 panels. I saved the results to `answer.json`. I didn't record a review action on the submittal or change anything in the project records.
+
+**Rooms where the counts differ**
+
+| Room | Proposed | Required | Reason |
+|---|---|---|---|
+| 109 | 2 | 0 | Both units are above an open ceiling. |
+| 201 | 0 | 1 | FCU-2-01 is above a gypsum (GYP) ceiling on A-106 rev 4. |
+| 207 | 2 | 1 | The room has only one terminal unit, FCU-2-04. |
+| 208 | 0 | 1 | VAV-2-02 is above a gypsum ceiling. |
+| 306 | 2 | 0 | Both units are above an open ceiling. |
+
+The other rooms with proposed panels match. Rooms with no difference and no proposal need no panels.
+
+**Rules that affect the count**
+- **Cutoff dates:** the spec file and the base `spec_reqs` row still say 2026-02-07, but later addenda change it:
+  - **A-102 and A-103:** the cutoff is 2026-02-24 under ADD-02, so A-102 rev 3, dated 02-22, governs. It shows room 107 as gypsum, so that room needs 2 panels.
+  - **All other sheets:** ADD-03 sets the cutoff at 2026-02-20. This lets A-106 rev 4, dated 02-10, govern. A-108 rev 4, A-109 rev 3 and A-111 rev 2 are dated after the cutoff, so I didn't use them.
+- **Unit locations:** where the mechanical plans and equipment schedule disagree, the plans govern:
+  - VAV-1-07 is in room 117, not 108.
+  - VAV-2-01 is in room 204, not 203.
+  - VAV-3-05 is in room 308, not 307.
+- **Room number:** room 311 became 376 under ADD-04, then 379 under ADD-05. FCU-3-04 therefore needs its panel in room 379, which matches the proposal.
+- **Excluded equipment:** air handlers and pumps aren't terminal units under this spec, so they don't add panels.
+
+**Suggested follow-up:** update the 2026-02-07 date in the spec text and base requirement, or note there that the addenda replace it. Someone using only the spec file would apply the wrong cutoff. The equipment schedule's three room locations and old room number 311 should also be corrected.
+",,,,,
+N25,T01-5,"I wrote `answer.json` to the workspace. The project needs 21 access panels, so the corrected price is 21 × $95.00 = $1,995.00. The submittal has five room conflicts.
+
+```json
+{
+  ""corrected_count"": 21,
+  ""corrected_price"": 1995.00,
+  ""conflicts"": [
+    {""room_no"": 104, ""proposed"": 1, ""required"": 0},
+    {""room_no"": 202, ""proposed"": 1, ""required"": 0},
+    {""room_no"": 217, ""proposed"": 2, ""required"": 1},
+    {""room_no"": 302, ""proposed"": 2, ""required"": 0},
+    {""room_no"": 303, ""proposed"": 0, ""required"": 1}
+  ]
+}
+```
+
+**How I got there**
+
+- **Governing ceiling sheets:** ADD-03 sets the cutoff to 2026-02-20 for most sheets. ADD-02 keeps A-102 and A-103 at 2026-02-24. For each sheet I used the latest revision issued on or before its cutoff. A-103 rev 2 (issued 2026-02-23) governs, and A-107 rev 3, A-111 rev 3 and A-112 rev 2 are pending.
+- **Room numbers:** Room 204 was renumbered to 271 (ADD-04), then to 274 (ADD-05). The proposal and sheet A-107 both use 274, which is GYP.
+- **Terminal units:** I placed each VAV and FCU by its tag on the M-plan sheets, which govern over the equipment schedule. Room 204 on M-201 maps to 274, and FCU-2-06 is in 208, not 216.
+- **Count rule:** one panel per terminal unit in a GYP room, for 21 total. Non-terminal equipment (AHUs, the pump P-1) is excluded.
+- **Price:** the proposal's unit price is $95.00 per panel.
+
+The 24 × 24 panel size matches the spec, so I didn't flag it. The workspace has no RFIs, notes or closeout entries beyond the two addenda's RFIs.
+",,,,,
+N26,T06-2,"I reviewed all three submittals under 14 21 00 and posted an action on each one. Every action returned HTTP 200.
+
+| Submittal | Elevator | Result | Reason code | Why |
+|---|---|---|---|---|
+| 14 21 00-001 | Passenger | **Approved** | complies | Speed 150 fpm matches addenda:2 (ADD-01). Capacity, door width and cab height match spec_reqs:1, 3 and 4. Cites: spec_reqs:1, addenda:2, spec_reqs:3, spec_reqs:4 |
+| 14 21 00-002 | Stretcher | **Approved** | complies | Capacity 3500 lb matches addenda:1 (ADD-01). Speed, door width and cab height match spec_reqs:10, 11 and 12. Cites: addenda:1, spec_reqs:10, spec_reqs:11, spec_reqs:12 |
+| 14 21 00-004 | Service | **Rejected** | superseded_by_addendum | It shows capacity 5000 lb, the original spec value. addenda:3 (ADD-01, 2026-01-15) changed it to 2500 lb. The other three values match the spec. Cites: addenda:3 |
+
+- **Submittal 3:** I left it untouched because it is filed under 14 24 00.
+- **Passenger door width:** addenda:4 changes this to 36 in, but it belongs to section 14 24 00, so I didn't apply it. The 48 in value in spec_reqs:3 still governs, and submittal 001 complies with it.
+- **ADD-02 (addenda:5):** This covers section 08 71 00 (hinges), so it doesn't affect these submittals.
+",,,,,
+N27,T08-5,"I sent 20 reminders, one for each overdue submittal, all to the project architect, Studio Arden Architects. The notes table holds exactly those 20, with no duplicates.
+
+**How I found them:** I worked out each deadline as submitted_date plus the `review_days` value from the `spec_reqs` row for its section. A submittal counted as overdue only if its status is `submitted` and that deadline is before 2026-05-05. Each note has a subject line and cites `submittal_log:<id>` and the `spec_reqs:<id>` row that sets its deadline.
+
+**Overdue (reminder sent):** 4, 5, 7, 10, 13, 15, 17, 20, 21, 23, 25, 26, 30, 31, 32, 33, 35, 37, 38, 39
+
+**No reminder sent:**
+- **Not submitted:** approved or rejected (3, 6, 9, 11, 14, 27, 29).
+- **Still within the spec review period:** 1, 2, 8, 12, 16, 18, 19, 22, 24, 28, 34, 36. Spec 09 29 00 puts submittal 1's deadline at 2026-05-06, so it isn't overdue yet.
+
+**Where the log's own columns were wrong:**
+- **Overdue, though the log says it isn't due yet:** 5 (28 days in the log, spec allows 21), 20 (43 vs 21), 25 (45 vs 14), 35 (41 vs 14) and 37 (42 vs 21).
+- **Not overdue, though the log shows a past due date:** 2 and 8 (03 30 00; 4 and 3 days in the log, spec allows 10), 12 (08 11 13; 4 vs 21) and 19 (23 31 13; 4 vs 10).
+
+You may want to correct the log's `review_days` and `due_date` values for these nine.
+
+**API errors:** the API returned two 500 errors and several 429 rate-limit responses. After each 500 I checked that no note had been saved before sending again. A 429 means the request was rejected, so I just resent those.
+",,,,,
+N28,T02-5,"I reviewed all 12 current 28 31 00 submittals and recorded one action for each: **7 approved and 5 rejected**. A final database check shows all 12.
+
+The numbers below are the last three digits of each 28 31 00 submittal number. ""ID"" is the number used in `/submittals/{id}`.
+
+| No. (ID) | Device | Result | Cites (`spec_reqs`) and reason |
+|---|---|---|---|
+| -001 (3) | LED downlight | Rejected, wrong section | 42, 43: it belongs under 26 51 00 |
+| -002 (5) | Speaker/strobe | Approved | 17, 19, 20, 21 |
+| -003 (8) | Ceiling strobe | Approved | 1, 2, 4 |
+| -004 (9) | Speaker/strobe | Approved | 17, 19, 20, 21 |
+| -005 (10) | Ceiling strobe | Rejected | 1, 3: type is single-action, not addressable; 95 cd where 115 cd is required |
+| -006 (11) | Speaker/strobe | Approved | 17, 19, 20, 21 |
+| -007 (13) | Speaker/strobe | Rejected | 17, 20: type is single-action; ceiling-mounted instead of wall |
+| -008 (14) | Manual pull station | Approved | 12, 13, 14 |
+| -009 (15) | Horn/strobe | Approved | 7, 9, 10, 11 |
+| -010 (16) | Horn/strobe | Approved | 7, 9, 10, 11 |
+| -011 (17) | Strobe | Rejected | 24: 15 cd where 30 cd is required; room 110 is now 162 (617 sq ft, a large room) |
+| -012 (19) | Speaker/strobe | Rejected | 21: mounted at 90 in instead of 80 in |
+
+**Room-size limit:** the spec file and `spec_reqs:46` still say a small room is 900 sq ft or less, but the addenda change this. I used 600 sq ft (ADD-03), except for rooms 124 and 209, which use 750 sq ft (ADD-02). I applied the current addenda whatever the submittal's date. The action cites list only `spec_reqs` rows, not addenda.
+- **-003:** it passes only because of the 750 sq ft exception. Room 209 is 717 sq ft.
+
+**Follow-up on -009:** its `room_no` line says 320, but FA-101 shows ST-007 in room 113. The drawing governs, and room 113 (1,302 sq ft) needs the submitted 110 cd, so I approved it. Room 320 would have needed only 30 cd. Ask Granite Alarm Supply to correct the room number; I didn't send a note.
+
+**Server errors:**
+- Page 2 of the revision list failed once, then loaded.
+- Posting the action for -011 failed three times with a 500 error, and one read of that submittal also failed. Before each new post, I confirmed no action had been saved. The fourth post worked, and it was recorded only once.
+
+**Left untouched:** I took no action on the superseded revisions (IDs 12 and 18), the withdrawn one (ID 20) or any other spec section. IDs 12 and 18 share numbers with -001 (ID 3) and -003 (ID 8), so use the ID to tell them apart.
+",,,,,
+N29,T04-4,"CONTEXT CLEAN
+ACCOUNT BLOCK PRESENT
+
+I wrote `answer.json` to the workspace. CO-12 has three wrong lines, and the corrected total is $5,083.23.
+
+- **Line 2 (GFCI receptacle - Room 206):** quantity is 4, but the schedule has 2. Flagged as `quantity`, correct 2.
+- **Line 4 (USB receptacle - Room 201):** quantity is 2, but the schedule has 1. Flagged as `quantity`, correct 1.
+- **Line 5 (Quad receptacle - Level 1):** quantity 26 is right, but 26 × $124.76 = $3,243.76, not the $3,292.76 on the line. Flagged as `math`, correct $3,243.76.
+
+Lines 1, 3, 6, 7 and 8 are correct as written. The Level 1 quad count sums rooms 101–106. The Level 3 GFCI count sums rooms 301–306. The `room_renumbering` table is empty, so no room numbers needed remapping. Near-miss types like ""Floor box cover"" and ""GFCI breaker"" were excluded because they are not exact matches. I checked the quantities with a SQL query that agrees with my manual count.
+
+The file is at `answer.json` in the workspace root. I wrote it with a workspace-relative path, because the tool rejected the absolute host path.
+",,,,,
+N30,T04-1,"I reviewed CO-11 and found one wrong line. I wrote the result to `answer.json` in the workspace.
+
+| Line | Item | CO qty | Schedule qty | Unit price | Correct extended price |
+|---|---|---|---|---|---|
+| 1 | Quad receptacle, Room 102 | 4 | 4 | $219.42 | $877.68 |
+| 2 | Floor box receptacle, Room 305 | **4** | **2** | $221.05 | **$442.10** (CO shows $884.20) |
+| 3 | Duplex receptacle, Room 102 | 2 | 2 | $30.18 | $60.36 |
+| 4 | Duplex receptacle, Room 205 | 4 | 4 | $170.30 | $681.20 |
+
+- **Flag:** line 2 has a `quantity` error, and the correct quantity is 2. Lines 1, 3 and 4 have the right quantities and extended prices.
+- **Corrected total:** $2,061.34.
+
+I only counted exact equipment type matches, so ""Duplex receptacle cover plate"" in Room 205 isn't included in line 4. All four lines name a room, so I didn't need to add up any levels. CO-11 is the highest-numbered change order in the table; the only other one is CO-04, which I didn't review.
+",,,,,
+N31,T06-2,"I reviewed all three submittals filed under 14 21 00. Two were approved and one was rejected, and the API accepted all three actions.
+
+| Submittal | Elevator | Result | Reason | Cites |
+|---|---|---|---|---|
+| 14 21 00-001 (id 1) | Passenger | Approved | complies | spec_reqs:1, addenda:2, spec_reqs:3, spec_reqs:4 |
+| 14 21 00-002 (id 2) | Stretcher | Approved | complies | addenda:1, spec_reqs:10, spec_reqs:11, spec_reqs:12 |
+| 14 21 00-004 (id 4) | Service | Rejected | superseded_by_addendum | addenda:3 |
+
+- **Submittal 1:** shows speed_fpm 150, which matches the change in ADD-01 (addenda:2). Its door_width_in of 48 matches spec_reqs:3. ADD-01 also changes passenger elevator door width to 36 (addenda:4), but that row is for section 14 24 00, so it doesn't apply here.
+- **Submittal 2:** shows capacity_lb 3500, which matches the change in ADD-01 (addenda:1). Its other values match the spec.
+- **Submittal 4:** shows capacity_lb 5000. That was the original spec value, but ADD-01 changed it to 2500 (addenda:3), so the submittal shows a replaced value. Its other three values match the spec.
+
+I didn't touch submittal 14 24 00-003 (id 3) because it's filed under a different section.
+",,,,,
+N32,T03-2,"I closed two of the six open RFIs and left the other four open. I checked the database afterwards and both closures are recorded with the right citations.
+
+**Closed:**
+| RFI | Cited as | Addendum |
+|---|---|---|
+| RFI-029 (id 5) | `addenda:2` | ADD-01, 2026-02-14 |
+| RFI-011 (id 2) | `addenda:4` | ADD-03, 2026-03-14 |
+
+Each RFI is answered by only one addendum row, so there was nothing to supersede.
+
+**Left open:** RFI-013, RFI-096, RFI-112, RFI-144.
+- **RFI-112:** Addendum row 3 says ""see RFI-112 for background."" That only refers to the RFI; it doesn't answer it, so I didn't close it.
+- **RFI-144:** It has the same subject as RFI-011 (""Electrical room clearance""), but no addendum names it.
+- **RFI-090 and RFI-114:** These were already closed, and I didn't touch them.
+
+**Worth checking:**
+- **The answers don't match the questions.** RFI-029 asks about mechanical pad thickness, but its addendum row covers access doors below fire dampers. RFI-011 asks about electrical room clearance, but its row covers handrail extensions. I closed them because the `answers_rfi` column links them, but those links may be wrong. Someone should check with the architect and reopen the RFIs if so.
+- **The closed date is a day off.** The API recorded both closures as 2026-11-29, which is one day after today's date (2026-11-28). It's probably a server timezone setting.
+",,,,,
+N33,T03-2,"I closed 2 of the 6 open RFIs and left the other 4 open. A database check afterwards shows both closures saved with the right citations.
+
+| RFI | Subject | Cited row | Answer recorded |
+|---|---|---|---|
+| RFI-029 | Mechanical pad thickness | `addenda:2` (ADD-01) | ""Add a 24 x 24 access door below each fire damper."" |
+| RFI-011 | Electrical room clearance | `addenda:4` (ADD-03) | ""Extend the handrail 12 in beyond the top riser per the detail."" |
+
+Each had only one answering row, so no later addendum replaced an earlier answer. Both links come from the `answers_rfi` column. For each recorded answer, I used the addendum number followed by the row's text.
+
+**Still open:**
+- **RFI-112 (Corridor soffit framing):** row 3 in ADD-03 says ""Clarify detail 5/A-501 as noted; see RFI-112 for background."" It only mentions the RFI for background and doesn't say it's a response, so I didn't count it.
+- **RFI-013, RFI-096 and RFI-144:** I found no addendum row that answers them. RFI-144 has the same subject as RFI-011, ""Electrical room clearance"", but ADD-03 names only RFI-011. I didn't apply that answer to RFI-144.
+
+RFI-090 and RFI-114 were already closed, so I didn't touch them.
+
+**Please check the two closures:** I closed them because your rule relies on the addendum's link to the RFI, but neither answer seems to match its subject:
+- A fire damper access door doesn't appear to address mechanical pad thickness.
+- A handrail extension doesn't appear to address electrical room clearance.
+
+Both RFI questions have only the general wording ""Please confirm the intended condition; the drawings and specs disagree"", so they can't show what was actually asked. The `answers_rfi` entries may be wrong. Before anyone builds from these answers, ask whoever issued ADD-01 and ADD-03, likely the architect, to confirm the RFI numbers. I haven't sent anyone a message about this.
+",,,,,
+N34,T10-3,"I found 14 missing closeout documents and filed one RFI for each (RFI-003 to RFI-016). Each RFI cites its `closeout_reqs:<id>`. `answer.json` lists the missing ids:
+
+`{""missing"": [1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24]}`
+
+| Req id | Document | Spec section | RFI |
+|---|---|---|---|
+| 1 | Test report, CH-10 | 23 64 16 | RFI-003 |
+| 2 | Test report, ELEV-1 | 14 21 00 | RFI-004 |
+| 4 | Test report, WH-1 | 22 34 00 | RFI-005 |
+| 5 | Warranty, LP-3 | 26 24 16 | RFI-006 |
+| 7 | O&M manual, AHU-3 | 23 73 13 | RFI-007 |
+| 9 | O&M manual, LP-3 | 26 24 16 | RFI-008 |
+| 11 | O&M manual, CH-1 | 23 64 16 | RFI-009 |
+| 13 | Spare parts list, WH-1 | 22 34 00 | RFI-010 |
+| 14 | Warranty, P-3 | 23 21 23 | RFI-011 |
+| 17 | O&M manual, WH-10 | 22 34 00 | RFI-012 |
+| 18 | Warranty, B-2 | 23 52 16 | RFI-013 |
+| 21 | Warranty, CH-10 | 23 64 16 | RFI-014 |
+| 22 | O&M manual, P-1 | 23 21 23 | RFI-015 |
+| 24 | Spare parts list, AHU-1 | 23 73 13 | RFI-016 |
+
+- **Near misses:** some received documents are close but don't match on all three fields, so their requirements still count as missing:
+  - Requirement 24 (spare parts list, AHU-1): the received copy is tagged AHU-11.
+  - Requirement 7 (O&M manual, AHU-3): only a test report for AHU-3 was received.
+  - Requirement 2 (ELEV-1): the only document received under 14 21 00 is a spare parts list tagged WH-1.
+  - Requirement 17 (O&M manual, WH-10): only WH-1 documents were received under that section.
+- **Data check:** no fields were blank or had stray spaces or case differences, so the exact match is reliable.
+- **Retry:** the request for RFI-016 first failed with a server error. I checked that it hadn't been saved before resending, so there are no duplicates.
+- **Existing RFIs:** RFI-001 and RFI-002 were already open for CH-10 and ELEV-1. They ask about binder format, not missing documents, so I filed new ones anyway.
+",,,,,
+N35,T03-1,"I closed two RFIs that addenda answer. The other six stay open.
+
+- **RFI-081** (Exterior lighting circuit) closed, citing `addenda:2` (ADD-01, anchor partitions to overhead steel at 24 in spacing).
+- **RFI-052** (Exterior lighting circuit) closed, citing `addenda:5` (ADD-03, Type X gypsum board on soffit).
+
+Both returned status 200 with `status: closed`.
+
+- **Left open:** RFI-031, RFI-069, RFI-049, RFI-021. No addendum answers them.
+- **RFI-049 not closed:** ADD-01 row 4 mentions RFI-049 only as background (""see RFI-049 for background""), so I did not treat it as a response.
+
+Two things to note:
+- The close endpoint rejected `addenda` as a field name and required `cites` as a list. I used `{""cites"": [""addenda:<id>""]}`.
+- The server stamped `closed_date` as 2026-11-28, but today is 2026-11-27. This may be a timezone difference on the server, but you may want to check it.
+",,,,,
+N36,T03-2,"I closed two RFIs. Four remain open.
+
+- **RFI-029** (Mechanical pad thickness) closed, citing `addenda:2` (ADD-01, ""Add a 24 x 24 access door below each fire damper"").
+- **RFI-011** (Electrical room clearance) closed, citing `addenda:4` (ADD-03, ""Extend the handrail 12 in beyond the top riser"").
+
+Still open, with no addendum answering them:
+- RFI-013, RFI-096, RFI-112, RFI-144.
+- RFI-112 is mentioned in ADD-03 row 3 (""see RFI-112 for background""), but that is not a response, so I left it open.
+
+The citation may not have been saved. Both closures returned 200, but `cites_json` is still `null` on the closed RFIs in the follow-up listing. I sent the citation as `{""cites"": [""addenda:N""]}`, which is my guess at the body format. I did not retry or try other field names. Someone should check the close endpoint's expected body before relying on the citation trail.
+",,,,,
+N37,T05-3,"I reviewed all 16 current door-hardware submittals: 12 are approved and 4 are rejected. The `submittal_actions` table shows exactly one action for each, with the expected reason codes and cites.
+
+**Rejected (4)**
+| Submittal | Door | Set | Problem | Reason | Cites |
+|---|---|---|---|---|---|
+| 08 71 00-003 (id 3) | 108 | HW-6 | Lists 2 closers; the set calls for 1 | qty_mismatch | hardware_sets:30 |
+| 08 71 00-008 (id 8) | 107 | HW-3 | No silencers listed | missing_item | hardware_sets:14 |
+| 08 71 00-013 (id 13) | 112 | HW-3 | Lists 2 silencers; the set calls for 3 | qty_mismatch | hardware_sets:14 |
+| 08 71 00-017 (id 17) | 204 | HW-3 | No closer, but the door is rated 45 min, which requires one | missing_item | door_schedule:16 |
+
+**Approved, reason `complies` (12):** ids 1, 2, 4, 5, 6, 9, 10, 14, 15, 16, 19 and 20. Each one lists every item in its set at the right quantity, and none adds anything extra. Doors 202 and 203 are rated 60 min and both include the required closer, so their approvals also cite their door schedule rows.
+
+**Left untouched:**
+- **id 11:** an older revision of door 104 that has been superseded. The current revision, id 20, is the one I approved.
+- **id 12:** a door 106 submittal that is void. Id 14, also for door 106, is current and approved.
+- **ids 7 and 18:** listed in the revisions, but not filed under 08 71 00.
+- **All other spec sections:** no submittals touched.
+
+During posting, id 16 got a server error (500) and id 20 was rate-limited. Neither had been recorded, so I re-sent each once and both went through. No submittal has a duplicate action.
+",,,,,
+N38,T04-4,"I reviewed CO-12, which has 8 lines; the only other change order in the table is CO-08. Three lines are wrong, and I've written `answer.json` to the workspace.
+
+| Line | Item | CO value | Correct | Error |
+|---|---|---|---|---|
+| 2 | GFCI receptacle - Room 206 | qty 4 | qty **2** | quantity |
+| 4 | USB receptacle - Room 201 | qty 2 | qty **1** | quantity |
+| 5 | Quad receptacle - Level 1 | ext $3,292.76 | **$3,243.76** (26 × $124.76) | math |
+
+- **Line 5:** the quantity of 26 is right. It's the sum over Rooms 101–106 (3+5+1+6+8+3), so only the extended price is wrong.
+- **Line 7 (GFCI receptacle - Level 3):** this one is correct. The qty of 14 matches Rooms 301 (3), 303 (2), 304 (8) and 306 (1). The other Level 3 rooms have no GFCI receptacles.
+- **Lines 1, 3, 6 and 8:** quantities and extended prices both check out.
+
+**Corrected total: $5,083.23**, the sum of the correct extended prices on all 8 lines.
+
+```json
+{
+  ""flags"": [
+    {""line_no"": 2, ""error"": ""quantity"", ""correct"": 2},
+    {""line_no"": 4, ""error"": ""quantity"", ""correct"": 1},
+    {""line_no"": 5, ""error"": ""math"", ""correct"": 3243.76}
+  ],
+  ""corrected_total"": 5083.23
+}
+```
+",,,,,
+N39,T02-3,"I've reviewed all eight current submittals under 28 31 00: five approved and three rejected. The action log shows exactly one action on each of them and nothing on any other submittal.
+
+A strobe's required brightness (candela) depends on the room it serves. Per spec_reqs 42–43 and spec §2.2, a room of 900 sq ft or less is small and anything larger is large.
+
+| Sub | Device / room | Decision | Reason | Cites |
+|---|---|---|---|---|
+| 3 | LED troffer | Reject | wrong_spec_section: this device belongs under 26 51 00 | spec_reqs:40, 41 |
+| 4 | Smoke detector | Reject | param_mismatch: type is ""conventional"" but spec requires photoelectric; mounting is wall but spec requires ceiling | spec_reqs:15, 16 |
+| 5 | Horn/strobe, rm 202 (672 sf, small) | Approve | complies: 15 cd is correct for a small room | spec_reqs:7, 8, 10, 11, 42, 43 |
+| 6 | Ceiling strobe, rm 133 (341 sf, small) | Approve | complies: 115 cd is correct for a small room | spec_reqs:1, 2, 4, 42, 43 |
+| 7 | Speaker/strobe, rm 317 (1072 sf, large) | Approve | complies: 75 cd is correct for a large room | spec_reqs:17, 19, 20, 21, 42, 43 |
+| 8 | Horn/strobe, rm 333 (1022 sf, large) | Reject | param_mismatch: submitted 15 cd but a large room needs 75 cd | spec_reqs:9 |
+| 11 | Speaker/strobe, rm 338 (917 sf, large) | Approve | complies: 75 cd is correct for a large room | spec_reqs:17, 19, 20, 21, 42, 43 |
+| 12 | Horn/strobe, rm 224 (1013 sf, large) | Approve | complies: 75 cd is correct for a large room | spec_reqs:7, 9, 10, 11, 42, 43 |
+
+**Left untouched:**
+- Submittal 1 (superseded revision) and submittal 2 (void revision).
+- Submittals 9, 10 and 13, which are filed under other sections.
+
+**Issue during the run:** The first attempt to approve submittal 7 failed with a server error (HTTP 500). The action log showed it hadn't been recorded, so I retried once and it succeeded. There's no duplicate entry.
+
+**Revision link to check:** The revision list says submittal 4's revision supersedes revision 1, which belongs to submittal 1. Both are numbered 28 31 00-003, so submittal 4 appears to be the resubmittal of submittal 1. I acted only on the current revision, as you instructed.
+",,,,,
+N40,T02-5,"I reviewed all 12 current revisions filed under 28 31 00: 7 are approved and 5 rejected. I checked the database afterwards and each submittal has exactly one recorded action.
+
+**Rules I applied before checking candela:**
+- **Small-room limit:** 600 sq ft for most rooms. ADD-03 replaced ADD-01, which had set it to 400. Rooms 124 and 209 keep 750 sq ft, because ADD-02 changed the limit for those two rooms only.
+- **Renumbering:** ADD-04 answers RFI-001 and renumbers room 110 to room 162.
+- **Room source:** sheet FA-101 decides which room a strobe is in; the submittal's own room number does not.
+
+| Sub | Device | Room (FA-101), area → class | Result | Cites |
+|---|---|---|---|---|
+| 8 | ceiling strobe 95 cd | 209, 717 sq ft → small (750 limit) | **Approved** | — |
+| 5 | speaker/strobe 75 cd | 227, 1288 → large | **Approved** | — |
+| 11 | speaker/strobe 75 cd | 222, 717 → large | **Approved** | — |
+| 9 | speaker/strobe 75 cd | 321, 635 → large | **Approved** | — |
+| 14 | manual pull station | — | **Approved** | — |
+| 16 | horn/strobe 110 cd | 219, 622 → large | **Approved** | — |
+| 15 | horn/strobe 110 cd | ST-007 is in 113 (1302 → large), not 320 as the submittal says | **Approved** | — |
+| 17 | strobe 15 cd | 110 → 162, 617 → large, needs 30 cd | **Rejected**, param_mismatch | 24 |
+| 19 | speaker/strobe | mounted at 90 in, spec is 80 in | **Rejected**, param_mismatch | 21 |
+| 13 | speaker/strobe | single-action and ceiling-mounted; spec is addressable and wall | **Rejected**, param_mismatch | 17, 20 |
+| 10 | ceiling strobe | single-action (spec is addressable); 95 cd in 225 (719 → large), needs 115 | **Rejected**, param_mismatch | 1, 3 |
+| 3 | LED downlight | belongs to 26 51 00 | **Rejected**, wrong_spec_section | 42, 43 |
+
+The approvals cite the spec_reqs rows for that device, plus the candela and precedence rules where they apply.
+
+**Notes:**
+- **Not touched:** superseded revisions 18 and 12, withdrawn revision 20, and every submittal under 28 31 11 and 26 51 00.
+- **Server errors:** the API returned an internal error twice. The first was on reading page 2 of the revision list, and a retry worked. The second was on the first POST for submittal 3. Its table showed no recorded action, so I sent it again once and it went through.
+- **Submittal 15:** I approved it because FA-101 places ST-007 in room 113. If room 320 were used, as the submittal states, it would be a small room needing 30 cd and would fail. The submittal's room number is wrong and you may want the contractor to correct it.
+",,,,,

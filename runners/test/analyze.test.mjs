@@ -326,6 +326,7 @@ test('holdout adds one aggregate row per model and no task detail', t => {
   for (const text of [...FILES.map(c.read), lines.join('\n')]) assert.ok(!/T91|private/.test(text));
   // The 20 public rollouts still make up the whole cost table.
   assert.equal(csv(c.read('costs.csv'))[0].rollouts, '20');
+  assert.match(c.read('cost.md'), / Holdout rollout spend is not included\.\n/);
 });
 
 test('holdout n<k prints n/a, and a missing holdout rollout needs --partial', t => {

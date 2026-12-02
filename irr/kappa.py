@@ -1,8 +1,10 @@
-"""Compute Cohen's kappa per criterion for the 3 rater pairs: Joseph, Judge A and Judge B.
+"""Compute Cohen's kappa per criterion for the 3 rater pairs: rater J, Judge A and Judge B.
 
-    python irr/kappa.py --joseph <csv> --judge-a <csv> --judge-b <csv>
+    python irr/kappa.py --rater-j irr/grades/rater-j.json --judge-a <file> --judge-b <file>
 
-Each grade file has a note column plus c1 to c5, each 0 or 1. The script ignores other columns. Kappa prints as
+Rater J is Joseph's rule set applied to each note, as irr/rules/joseph-rule-set.md says. A grade file is a CSV
+with a note column plus c1 to c5, each 0 or 1, or a rater JSON file in the rater-j.json shape. The script
+ignores other columns and fields. Kappa prints as
 undefined when a rater used one label only, since a rater who never varies gives kappa nothing to measure. The
 script lists every note and criterion where the raters split. It writes no file.
 
@@ -14,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import itertools
+import json
 import sys
 from pathlib import Path
 
@@ -28,7 +31,30 @@ class GradeError(ValueError):
     pass
 
 
+def read_json_grades(path: Path) -> dict[str, dict[int, int]]:
+    """{note: {criterion: 0 or 1}} from a rater JSON file, where each call is {"value": 0 or 1, ...}."""
+    out: dict[str, dict[int, int]] = {}
+    for g in json.loads(path.read_text(encoding="utf-8-sig")).get("grades") or []:
+        note = str(g.get("note", "")).strip()
+        if not note:
+            raise GradeError(f"{path.name}: a grade has no note id")
+        if note in out:
+            raise GradeError(f"{path.name}: {note} appears twice")
+        out[note] = {}
+        for k in CRITERIA:
+            value = (g.get(f"c{k}") or {}).get("value")
+            # bool is an int subclass, so True would pass a plain membership test.
+            if isinstance(value, bool) or value not in (0, 1):
+                raise GradeError(f"{path.name}: {note} c{k} is {value!r}, not 0 or 1")
+            out[note][k] = value
+    if not out:
+        raise GradeError(f"{path.name}: holds no grades")
+    return out
+
+
 def read_grades(path: Path) -> dict[str, dict[int, int]]:
+    if path.suffix.lower() == ".json":
+        return read_json_grades(path)
     out: dict[str, dict[int, int]] = {}
     with path.open(encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
@@ -92,7 +118,7 @@ def report(grades, score) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    for flag in ("--joseph", "--judge-a", "--judge-b"):
+    for flag in ("--rater-j", "--judge-a", "--judge-b"):
         ap.add_argument(flag, required=True, type=Path)
     args = ap.parse_args(argv)
     try:
@@ -101,8 +127,8 @@ def main(argv=None) -> int:
         print(f"error: sklearn can't import, so no kappa was computed: {exc}", file=sys.stderr)
         return 2
     try:
-        grades = load({"Joseph": args.joseph, "Judge A": args.judge_a, "Judge B": args.judge_b})
-    except (GradeError, OSError, UnicodeDecodeError, csv.Error) as exc:
+        grades = load({"Rater J": args.rater_j, "Judge A": args.judge_a, "Judge B": args.judge_b})
+    except (GradeError, OSError, UnicodeDecodeError, csv.Error, json.JSONDecodeError, AttributeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print("\n".join(report(grades, cohen_kappa_score)))

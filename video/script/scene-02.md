@@ -1,20 +1,12 @@
-# Scene 02: Who I am
+# Scene 02: Show, how the predictor works
 
-I write evaluation tasks for a living, and I built Judge-C on my own time.
-Every fact in this scene comes from my public LinkedIn profile, and a script checks it.
+<!-- V1 the predictor, beat 2, show. SAY is read word for word, one sentence per row. Webcam PiP sits bottom-right unless SHOW says webcam full frame. Predictor numbers cite evals/predictor/accuracy.json, which Joseph confirmed in writing on 2 Dec 2026. -->
 
-## Author
-
-<!-- author:start -->
-I built Judge-C, and I work as an Expert AI Trainer authoring multimodal evaluation tasks.
-I authored 69 evaluation tasks and evaluated 112; 81 reached final QA sign off.
-Those tasks span 4 projects, 15 occupations and 8 industry sectors.
-I advanced from a pool of 1,000+ contributors to an 11 person multimodal evaluation team.
-I write rubrics with 35 to 40+ criteria, and a cited source backs each criterion.
-I put a single task through a 32 judge, 5 round blind validation.
-A 47 dimension human QC process reviews my work.
-I served in the USMC as MOS 0351, Infantry Assaultman.
-I was an infantry Squad Leader from Jul 2009 to Aug 2013, Sangin Valley Afghanistan, and led 12 personnel.
-I worked as a Development Instructor (Jun 2019 to Sep 2021: weekly training sessions) and hold an MBA.
-My public LinkedIn profile backs every number here, and I confirmed the MOS code myself.
-<!-- author:end -->
+| SAY | SHOW | SOURCE |
+|---|---|---|
+| Before a task goes to the board, I run it on my machine against stand-in models. | diagram:predictor-method, step 1 "Task" to "Local runs" (point: left) |  |
+| I built those stand-ins from real pass and fail outcomes on past tasks. | diagram:predictor-method, step 2 "Stand-ins built from real pass and fail outcomes" |  |
+| Those runs average into one score. | diagram:predictor-method, step 3 "My score" |  |
+| Then I compare it with what the board actually scored. | diagram:predictor-method, step 4 "Board score" beside "My score" |  |
+| That's the method, and the code stays private. | diagram:predictor-method, all four steps visible |  |
+| I lock my score before the board's comes back, so the predictor never sees the answer. | diagram:predictor-method, arrow "my score first, board second" |  |

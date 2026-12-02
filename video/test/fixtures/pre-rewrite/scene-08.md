@@ -1,0 +1,19 @@
+# Scene 08: Results and the T08 finding
+
+<!-- V1 scene 08, the headline. One row per spoken sentence. SAY is read word for word. Webcam PiP sits bottom-right on every row unless SHOW says webcam full frame. Every on-screen number renders from the named json key or csv at build time. Say "part of" the gap, never all of it. -->
+
+| SAY | SHOW | SOURCE |
+|---|---|---|
+| The public run saturated near the top, as the published table shows. | REPORT.md table under `results:models` on GitHub at v1.0.0, all three rows visible | evals/full/summary.json `models`; REPORT.md "## Results" |
+| Opus passed 199 of 200 public rollouts, Sonnet passed 191, and Haiku passed 179. | number cards rendered from evals/full/summary.json `models.claude-opus-5-5.passes`, `models.claude-sonnet-5-5.passes`, `models.claude-haiku-5-5.passes`, each "of 200"; Opus card highlighted amber | evals/full/summary.json `models.*.passes`, `models.*.n` |
+| On the 10 holdout tasks, Haiku passed 44 of 50, Sonnet 48, and Opus 50. | number cards rendered from evals/full/holdout-summary.json `models.*.passes`, each "of 50" | evals/full/holdout-summary.json `models.*.passes`, `models.*.n` |
+| The tier labels don't predict difficulty for Opus, which passed 60 of 60 hard rollouts. | REPORT.md tier table under `results:tiers`, the hard row Opus cell highlighted | evals/full/summary.json `tiers.hard.claude-opus-5-5.passes`; docs/difficulty-probe.md |
+| T08 broke that pattern, with the biggest gap between models in the whole set. | REPORT.md template table under `results:templates`, the T08 row highlighted amber (point: up-left toward the T08 row) | evals/full/summary.json `templates.T08`; portfolio case study meta description ("the biggest model gap") |
+| Sonnet passed 11 of 20 T08 rollouts, Haiku passed 10, and Opus passed all 20. | number card rendered from evals/full/summary.json `templates.T08.*.passes`: "Sonnet 11 of 20, Haiku 10 of 20, Opus 20 of 20" | evals/full/summary.json `templates.T08.*.passes` |
+| In 18 of the 19 T08 rollouts below 1.0, the model posted a field the app silently dropped. | evals/full/undeclared-body-fields.csv filtered to T08 rows with `score` below 1.0, 19 rows; the 18 rows with `posts_with_undeclared` above 0 highlighted amber | evals/full/undeclared-body-fields.csv; docs/grader.md "T08 field-name artifact in v1" |
+| The note body field is cites, but the database column is named cites_json. | docs/grader.md heading "T08 field-name artifact in v1", highlight `cites` and `cites_json` | docs/grader.md "T08 field-name artifact in v1" paragraphs 1 and 3 |
+| The prompt names no recipient field, and the grader looks for to_party. | same section, highlight "It names no field for the recipient" and `to_party` | docs/grader.md "T08 field-name artifact in v1" paragraph 4 |
+| All 9 Sonnet failures sent the field to instead of to_party. | undeclared-body-fields.csv, Sonnet T08 failure rows, `undeclared_keys` value `to` highlighted | docs/grader.md "T08 field-name artifact in v1" ("The 9 Sonnet failures sent `to`"); undeclared-body-fields.csv |
+| And 8 of the 10 Haiku failures sent cites_json instead of cites. | undeclared-body-fields.csv, Haiku T08 failure rows, `undeclared_keys` value `cites_json` highlighted | docs/grader.md "T08 field-name artifact in v1"; undeclared-body-fields.csv |
+| So part of the biggest model gap was an app artifact, not difficulty. | webcam full frame | docs/grader.md "T08 field-name artifact in v1"; README.md "## Results" ("Part of that T08 gap comes from a field-name artifact") |
+| It's part of the gap, not all of it, and v1 stays frozen with it disclosed. | CHANGELOG.md "[1.0.0]" "Known issues", first bullet highlighted | CHANGELOG.md "[1.0.0]" Known issues; portfolio case study ("Part of the T08 gap comes from this artifact, not all of it") |

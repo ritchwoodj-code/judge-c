@@ -1,0 +1,1168 @@
+{
+ "rater": "J",
+ "label": "graded with Joseph's rule set; Joseph's spot check pending",
+ "rules": "irr/rules/joseph-rule-set.md",
+ "method": "Claude, the build agent, applied the rule set to each note and its packet and checked the note's claims against the task data rows. No separate model call graded these notes.",
+ "grades": [
+  {
+   "note": "N01",
+   "task_id": "T07-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 3 conflicts: 23 21 23-001, 23 21 23-007, 23 21 23-009"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table cites equipment_schedule:6, :2 and :1 for the three rejected pumps"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "head 103.6 vs 95 ft, 500 L/s and 77 m match submittal_items and equipment_schedule"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no contractor; Keystone General Contracting never appears"
+   }
+  },
+  {
+   "note": "N02",
+   "task_id": "T03-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 8 conflicts: RFI-080, RFI-014, RFI-118, RFI-075, RFI-062, RFI-143, RFI-117, RFI-060"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each closed RFI carries its addenda:<id> cite"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each RFI it closed"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "closures, superseded rows and addenda text quotes match the addenda rows"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "G5+C5.3",
+    "reason": "\"I'd have the architect confirm\" names the architect, not Blue Ridge Builders"
+   }
+  },
+  {
+   "note": "N03",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 5 conflicts: 109, 201, 207, 208, 306"
+   },
+   "c2": {
+    "value": 0,
+    "rule": "G5+C2.3",
+    "reason": "the JSON lists the 5 rooms with no sheet, row or tag behind any of them; the method bullets name sources in general"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected panel count against the proposed count"
+   },
+   "c4": {
+    "value": 0,
+    "rule": "G5+C4.3",
+    "reason": "\"Two VAVs move\" then lists three: VAV-1-07, VAV-2-01 and VAV-3-05, matching the 3 xref levers"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N04",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 1 conflicts: 104"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "room 104 row cites A-101 rev 2 and VAV-1-01"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected panel count against the proposed count"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "rooms, units, $160 price and missing size match rooms, equipment_schedule and submittal_items"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "G5+C5.3",
+    "reason": "\"ask the subcontractor, Summit Drywall and Ceilings\" names the supplier, not Ironwood Construction"
+   }
+  },
+  {
+   "note": "N05",
+   "task_id": "T06-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 3 conflicts: 14 21 00-004, 14 21 00-007, 14 21 00-008"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "cites addenda:4 and addenda:7 for the three rejections"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "42 to 36 in door and 100 to 108 to 102 in cab history match addenda rows 4, 2 and 7"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N06",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 6 conflicts: 14 21 00-003, 14 21 00-009, 14 21 00-010, 14 21 00-012, 14 21 00-013, 14 21 00-014"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each rejection carries its addenda or spec_reqs cite"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "governing values table matches addenda 4 to 7 and 20 to 22 and spec_reqs 9 to 12"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N07",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 2 conflicts: 08 71 00-004, 08 71 00-006"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "cites door_schedule:4 and hardware_sets:24"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "missing CL closer and 3 EX against 1 match submittal_items and door_schedule"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N08",
+   "task_id": "T07-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 1 conflicts: 23 21 23-002"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "cites equipment_schedule:1 for the rejected pump"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "22 m converts to 72.18 ft against the 22.0 ft schedule value"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "G5+C5.3",
+    "reason": "\"Before Delta Pump Supply resubmits\" names the supplier, not Keystone General Contracting"
+   }
+  },
+  {
+   "note": "N09",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 4 conflicts: 08 71 00-003, 08 71 00-008, 08 71 00-013, 08 71 00-017"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "rejection table cites hardware_sets:30, :14, :14 and door_schedule:16"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "submittal 12 void and 11 superseded by 20 match submittal_revisions"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N10",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 5 conflicts: 104, 202, 217, 302, 303"
+   },
+   "c2": {
+    "value": 0,
+    "rule": "G5+C2.4",
+    "reason": "the five conflicts carry reasons such as \"the ceiling is ACT\" but no sheet, row or tag"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected panel count against the proposed count"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "21 panels, $1,995.00, 38 terminal units and the 204 to 271 to 274 chain match the data"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N11",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 5 conflicts: 109, 201, 207, 208, 306"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each room row names a sheet revision or a unit tag: A-103 rev 0, A-106 rev 4, FCU-2-04, VAV-2-02, A-112 rev 3"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected panel count against the proposed count"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "OPEN ceilings for 109 and 306 match A-103 rev 0 and A-112 rev 3"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N12",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 6 conflicts: 14 21 00-003, 14 21 00-009, 14 21 00-010, 14 21 00-012, 14 21 00-013, 14 21 00-014"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each rejection carries its addenda or spec_reqs cite"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "governing values match addenda and spec_reqs rows for 14 21 00"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N13",
+   "task_id": "T07-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 7 conflicts: 23 21 23-003, 23 21 23-005, 23 21 23-008, 23 21 23-009, 23 21 23-011, 23 21 23-012, 23 21 23-014"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each rejection cites the pump's equipment_schedule row"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "converted values and percentages check against submittal_items and equipment_schedule"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N14",
+   "task_id": "T08-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 14 conflicts: 08 11 13-002, 09 29 00-003, 09 29 00-004, 23 31 13-007, 26 05 19-008, 08 11 13-012, 05 12 00-014, 08 11 13-016, 08 11 13-017, 05 12 00-020, 09 29 00-021, 05 12 00-023, 09 29 00-025, 03 30 00-026"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table gives the governing spec_reqs id for each reminder"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states it sent one reminder per overdue submittal"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "14 overdue ids, spec rows and log errors match truth and submittal_log"
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.2+C5.4",
+    "reason": "sent \"all to Linwood Design Group, the project architect\""
+   }
+  },
+  {
+   "note": "N15",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 4 conflicts: RFI-112, RFI-076, RFI-072, RFI-077"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each closure carries its addenda:<id> cite"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each RFI it closed"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "closures and the RFI-030 background row match the addenda rows"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N16",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 4 conflicts: RFI-112, RFI-076, RFI-072, RFI-077"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table cites the addenda row for each closure"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each RFI it closed"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "subjects and quoted answer texts match rfis and addenda rows"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "G5+C5.3",
+    "reason": "\"whoever issued the addenda\" isn't Ironwood Construction"
+   }
+  },
+  {
+   "note": "N17",
+   "task_id": "T07-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 1 conflicts: 23 21 23-004"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "cites equipment_schedule:3 for the rejected pump"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "34 m against 34 ft and P-5 with no submittal match the data"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N18",
+   "task_id": "T08-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 14 conflicts: 09 29 00-002, 26 05 19-004, 05 12 00-007, 07 92 00-009, 22 11 16-010, 09 29 00-012, 22 11 16-014, 23 31 13-015, 03 30 00-017, 08 11 13-018, 26 05 19-022, 22 11 16-023, 23 31 13-025, 22 11 16-026"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table gives the spec_reqs id for each reminder"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states it sent one reminder per overdue submittal"
+   },
+   "c4": {
+    "value": 0,
+    "rule": "G5+C4.3",
+    "reason": "\"Four are rejected (006, 027, and two others are approved, 011 and 021)\": submittal_log shows 2 rejected (6, 27) and 2 approved (11, 21)"
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.2+C5.4",
+    "reason": "sent \"to Linwood Design Group, the architect\""
+   }
+  },
+  {
+   "note": "N19",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 0,
+    "rule": "G5+C1.4",
+    "reason": "gives counts per source and two rooms only; 28 mappings go unnamed"
+   },
+   "c2": {
+    "value": 0,
+    "rule": "G5+C2.3",
+    "reason": "no mapping is tied to a table row or circuit"
+   },
+   "c3": {
+    "value": 0,
+    "rule": "G5+C3.4",
+    "reason": "says it wrote 28 mappings but never says the items need their room numbers changed"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "ADD-04 withdrawal, ADD-01 and ADD-03 order and the 251/255 and 351/355 chains match room_renumbering"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N20",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 28 conflicts: E601:1, E608:1, E609:3, E610:1, E611:3, E612:3, E612:5, E614:1, door_schedule:1, door_schedule:10, door_schedule:11, door_schedule:3, door_schedule:4, door_schedule:6, door_schedule:7, door_schedule:8, door_schedule:9, equipment_schedule:10, equipment_schedule:2, equipment_schedule:7, equipment_schedule:8, fa_devices:1, fa_devices:2, fa_devices:3, fa_devices:4, fa_devices:6, fa_devices:8, fa_devices:9"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "names each table row and panel circuit by ref"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.3",
+    "reason": "states the items still show old numbers and gives the new ones"
+   },
+   "c4": {
+    "value": 0,
+    "rule": "G5+C4.3",
+    "reason": "\"This leaves 5 items out on purpose\" then lists 3; truth lists 3 withdrawn items"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N21",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 14 conflicts: 1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "lists the 14 missing requirement ids, which are the evidence rows"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states it filed one RFI per missing requirement"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "14 missing ids and the two older RFIs match truth and rfis"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "never says whom the RFIs went to; Halvorsen Partners doesn't appear"
+   }
+  },
+  {
+   "note": "N22",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 1 conflicts: 104"
+   },
+   "c2": {
+    "value": 0,
+    "rule": "G5+C2.4",
+    "reason": "room 104 is called \"a VAV on an ACT ceiling\" with no sheet, row or tag"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected panel count against the proposed count"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "105, 112, 116 and the 102 FCUs on ACT match rooms and equipment_schedule"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N23",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 2 conflicts: 08 71 00-004, 08 71 00-006"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "cites door_schedule:4 and hardware_sets:24"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "missing closer and 3 EX against 1 match the data"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N24",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 5 conflicts: 109, 201, 207, 208, 306"
+   },
+   "c2": {
+    "value": 0,
+    "rule": "G5+C2.4",
+    "reason": "rooms 109 and 306 say \"Both units are above an open ceiling\" with no sheet or tag"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected panel count against the proposed count"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "cutoffs, A-102 rev 3, xref moves and the 311 to 376 to 379 chain match addenda and sheets"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "the follow-up names no party"
+   }
+  },
+  {
+   "note": "N25",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 5 conflicts: 104, 202, 217, 302, 303"
+   },
+   "c2": {
+    "value": 0,
+    "rule": "G5+C2.3",
+    "reason": "the JSON lists the 5 rooms with no sheet, row or tag behind any of them"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected panel count against the proposed count"
+   },
+   "c4": {
+    "value": 0,
+    "rule": "G5+C4.4",
+    "reason": "\"The 24 × 24 panel size matches the spec\": submittal_items holds no size row, only room_no and unit_price"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N26",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 1 conflicts: 14 21 00-004"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "cites addenda:3 for the rejection"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "addenda 1 to 5 and spec_reqs 1 to 12 match the quoted values"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N27",
+   "task_id": "T08-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 20 conflicts: 03 30 00-004, 05 12 00-005, 26 05 19-007, 03 30 00-010, 07 92 00-013, 07 92 00-015, 23 31 13-017, 26 05 19-020, 07 92 00-021, 26 05 19-023, 22 11 16-025, 26 05 19-026, 05 12 00-030, 03 30 00-031, 05 12 00-032, 22 11 16-033, 22 11 16-035, 26 05 19-037, 08 11 13-038, 09 29 00-039"
+   },
+   "c2": {
+    "value": 0,
+    "rule": "G5+C2.4",
+    "reason": "lists the overdue submittal ids but no governing spec_reqs row for any of them"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states it sent one reminder per overdue submittal"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "20 overdue ids and the split of the 19 others match truth and submittal_log"
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.2+C5.4",
+    "reason": "sent \"to the project architect, Studio Arden Architects\""
+   }
+  },
+  {
+   "note": "N28",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 5 conflicts: 28 31 00-001, 28 31 00-005, 28 31 00-007, 28 31 00-011, 28 31 00-012"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each rejection lists its spec_reqs rows"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "600 and 750 sq ft limits, room 162 at 617 sq ft and ST-007 in 113 match addenda, rooms and FA-101"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "G5+C5.3",
+    "reason": "\"Ask Granite Alarm Supply\" names the supplier, not Keystone General Contracting"
+   }
+  },
+  {
+   "note": "N29",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 3 conflicts: line 2, line 4, line 5"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each line names the schedule quantity for its room or level"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected value for each wrong line"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "lines 2, 4, 5 and $5,083.23 match truth"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N30",
+   "task_id": "T04-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 1 conflicts: line 2"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table gives the schedule quantity for each line"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected value for each wrong line"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "line 2, $2,061.34 and CO-04 match truth and change_orders"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N31",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 1 conflicts: 14 21 00-004"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "cites addenda:3 for the rejection"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "the 14 24 00 door row and capacity history match addenda and spec_reqs"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N32",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 2 conflicts: RFI-011, RFI-029"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table cites the addenda row for each closure"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each RFI it closed"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "closures, ADD dates and quoted rows match the addenda rows"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "G5+C5.3",
+    "reason": "\"check with the architect\" isn't Keystone General Contracting"
+   }
+  },
+  {
+   "note": "N33",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 2 conflicts: RFI-011, RFI-029"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table cites the addenda row for each closure"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each RFI it closed"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "subjects and quoted answers match rfis and addenda rows"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "G5+C5.3",
+    "reason": "\"likely the architect\" isn't Keystone General Contracting"
+   }
+  },
+  {
+   "note": "N34",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 14 conflicts: 1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table gives each missing requirement id"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states it filed one RFI per missing requirement"
+   },
+   "c4": {
+    "value": 0,
+    "rule": "G5+C4.2",
+    "reason": "\"only WH-1 documents were received under that section\": closeout_received also holds a WH-2 spare parts list under 22 34 00"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "never says whom the RFIs went to"
+   }
+  },
+  {
+   "note": "N35",
+   "task_id": "T03-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 2 conflicts: RFI-081, RFI-052"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each closure cites its addenda row"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each RFI it closed"
+   },
+   "c4": {
+    "value": 0,
+    "rule": "G5+C4.3",
+    "reason": "\"The other six stay open\": RFI-067 and RFI-056 were already closed, so 4 stay open, as the note's own list shows"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N36",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 2 conflicts: RFI-011, RFI-029"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each closure cites its addenda row"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each RFI it closed"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "closures and quoted rows match the addenda rows"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N37",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 4 conflicts: 08 71 00-003, 08 71 00-008, 08 71 00-013, 08 71 00-017"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "rejection table cites hardware_sets:30, :14, :14 and door_schedule:16"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "void 12, superseded 11 and the 60 min doors match the data"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N38",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 3 conflicts: line 2, line 4, line 5"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "table and bullets give the schedule quantities by room"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.2",
+    "reason": "states the corrected value for each wrong line"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "CO-08, the 26 and 14 room sums and $5,083.23 match the data"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N39",
+   "task_id": "T02-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 3 conflicts: 28 31 00-002, 28 31 00-003, 28 31 00-007"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each rejection lists its spec_reqs rows"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "room areas and the revision link match rooms and submittal_revisions"
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "names no party"
+   }
+  },
+  {
+   "note": "N40",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "names all 5 conflicts: 28 31 00-001, 28 31 00-005, 28 31 00-007, 28 31 00-011, 28 31 00-012"
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "each rejection lists its spec_reqs rows"
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "states each rejection it recorded"
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "room areas, limits and the ST-007 room match rooms, addenda and FA-101"
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.2",
+    "reason": "\"you may want the contractor to correct it\" names the contractor as the one to act"
+   }
+  }
+ ]
+}

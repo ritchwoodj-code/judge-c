@@ -4,16 +4,32 @@ Records one numbered take of a Judge-C video scene from the laptop webcam and mi
 
 .DESCRIPTION
 Joseph runs this script by hand. It does these steps in order:
-  1. It starts the Ghost Machine prompter at the matching scene. The prompter folder comes from
-     -GhostMachineDir, then GHOST_MACHINE_DIR, then ..\..\ghost-machine beside this repo. The script
-     checks that the folder's branch is prompter-mode and that apps\personal\dist\prompter-main.js
-     exists. It then runs the launch command that branch documents, hidden, in apps\personal:
+  1. It sweeps old <temp>\judge-c-prompter-* folders left by a crash, a closed window or a power
+     loss. It stops any process whose command line names one, then deletes the folder.
+  2. It starts the strip prompter at the matching scene. The strip is the default:
+       a. It makes a fresh folder <temp>\judge-c-prompter-<random> and runs
+          video/teleprompter/build.mjs --out-dir on it, so the page with the script text never
+          lands in the repo.
+       b. It opens that page at #scene-NN in Chrome or Edge app mode (JUDGE_C_PROMPTER_BROWSER
+          overrides the pick) as a compact app-mode strip (keeps a title bar), -PrompterWidth by
+          -PrompterHeight (900x220), top-center under the webcam. The browser gets its own --user-data-dir inside the folder.
+          A browser window can't stay always on top, so keep other windows off that strip.
+     With -UseGhostMachine it starts the Ghost Machine Electron prompter instead. Nobody has
+     verified that path for no-transcript cleanup: it reads video/script directly, and this script
+     doesn't clean up after it. The prompter folder comes from -GhostMachineDir, then
+     GHOST_MACHINE_DIR, then ..\..\ghost-machine beside this repo. The script checks that the
+     folder's branch is prompter-mode and that apps\personal\dist\prompter-main.js exists. It then
+     runs the launch command that branch documents, hidden, in apps\personal:
        GHOST_PROMPTER_SCRIPT_DIR=<repo>\video\script GHOST_PROMPTER_SCENE=NN npx electron dist/prompter-main.js
-     When either check fails, it warns and opens video/teleprompter/index.html at the scene anchor.
-  2. It counts down 3 seconds.
-  3. It records dshow video at 1280x720 and 30 fps plus 48 kHz audio into
-     video/takes/scene-NN-take-N.mkv, and it picks the next free take number itself.
-  4. Joseph presses q in this window, and ffmpeg finishes the file and exits cleanly.
+     When either check fails, it warns and starts the strip instead.
+  3. It counts down 3 seconds.
+  4. It records dshow video at 1280x720 and 30 fps plus 48 kHz audio into
+     video/takes/scene-NN-take-N.mkv, and it picks the next free take number itself. The take
+     holds the webcam and mic only. Nothing captures the screen, so the prompter never shows up.
+  5. Joseph presses q in this window, and ffmpeg finishes the file and exits cleanly.
+  6. A finally block stops the strip's browser and deletes the temp folder, profile included, on q,
+     Ctrl+C or any error, retrying for about 5 seconds while handles close. Nothing logs the
+     script text. The sweep in step 1 catches anything a hard stop leaves behind.
 The script finds ffmpeg through FFMPEG_DIR when it's set, otherwise through PATH. Finding ffmpeg
 only resolves its path and never runs it.
 The camera and mic names are only defaults. Run with -ListDevices to print the names ffmpeg sees.
@@ -35,7 +51,12 @@ param(
     [string]$Mic = 'Microphone Array (Intel Smart Sound Technology for Digital Microphones)',
     [switch]$ListDevices,
     [switch]$DryRun,
-    [string]$GhostMachineDir
+    [switch]$UseGhostMachine,
+    [string]$GhostMachineDir,
+    [ValidateRange(200, 4000)]
+    [int]$PrompterWidth = 900,
+    [ValidateRange(100, 2000)]
+    [int]$PrompterHeight = 220
 )
 
 $ErrorActionPreference = 'Stop'
@@ -70,6 +91,79 @@ function Get-Branch([string]$dir) {
         return $null
     } finally {
         $ErrorActionPreference = $old
+    }
+}
+
+# The browser for the strip prompter: JUDGE_C_PROMPTER_BROWSER, then Chrome, then Edge.
+function Find-PrompterBrowser {
+    if ($env:JUDGE_C_PROMPTER_BROWSER) { return $env:JUDGE_C_PROMPTER_BROWSER }
+    $candidates = @(
+        (Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} 'Google\Chrome\Application\chrome.exe'),
+        (Join-Path $env:LOCALAPPDATA 'Google\Chrome\Application\chrome.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'),
+        (Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe')
+    )
+    foreach ($c in $candidates) { if (Test-Path $c) { return $c } }
+    return $null
+}
+
+# Left edge that centers the strip on the primary screen, so it sits right under the webcam.
+function Get-StripLeft([int]$width) {
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width
+        return [Math]::Max(0, [int](($screen - $width) / 2))
+    } catch {
+        return 0
+    }
+}
+
+function Get-StripArgs([string]$page, [string]$tempDir, [int]$left) {
+    return @(
+        "--app=$page",
+        "--window-size=$PrompterWidth,$PrompterHeight",
+        "--window-position=$left,0",
+        ('--user-data-dir=' + (Join-Path $tempDir 'profile')),
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-sync'
+    )
+}
+
+# Stop the strip browser and every process started against the temp folder, then delete it.
+# Each step sits in its own try/catch, so a pipeline stop or a failed process query can't end the
+# cleanup before the folder is gone. The delete retries for about 5 seconds while handles close.
+function Remove-PrompterTemp([string]$dir, $proc) {
+    try {
+        if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+    } catch { }
+    try {
+        Get-CimInstance Win32_Process -ErrorAction Stop |
+            Where-Object { $_.CommandLine -and $_.CommandLine.Contains($dir) } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    } catch { }
+    $attempt = 0
+    while ($attempt -lt 20 -and (Test-Path -LiteralPath $dir)) {
+        $attempt++
+        Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
+        if (Test-Path -LiteralPath $dir) {
+            try { Start-Sleep -Milliseconds 250 } catch { }
+        }
+    }
+    if (Test-Path -LiteralPath $dir) {
+        Write-Warning "Could not remove the prompter temp folder $dir. Delete it by hand."
+    } else {
+        Write-Host "Prompter temp folder removed (attempt $attempt)."
+    }
+}
+
+# Folders left by a crash, a closed window or a power loss: stop what references them, delete them.
+function Clear-StalePrompterTemps {
+    $root = [System.IO.Path]::GetTempPath()
+    foreach ($d in @(Get-ChildItem -LiteralPath $root -Directory -Filter 'judge-c-prompter-*' -ErrorAction SilentlyContinue)) {
+        Write-Host "Old prompter temp folder found: $($d.Name)"
+        Remove-PrompterTemp $d.FullName $null
     }
 }
 
@@ -119,51 +213,83 @@ $ffArgs = @(
 $ffLine = (Format-Arg $ffmpeg) + ' ' + (($ffArgs | ForEach-Object { Format-Arg $_ }) -join ' ')
 
 if ($DryRun) {
+    $dryTemp = Join-Path ([System.IO.Path]::GetTempPath()) 'judge-c-prompter-RANDOM'
+    $dryPage = 'file:///' + ((Join-Path $dryTemp 'index.html') -replace '\\', '/') + "#scene-$Scene"
+    $dryBrowser = Find-PrompterBrowser
+    if (-not $dryBrowser) { $dryBrowser = 'no Chrome or Edge found' }
+    $stripLine = ((@($dryBrowser) + (Get-StripArgs $dryPage $dryTemp (Get-StripLeft $PrompterWidth))) | ForEach-Object { Format-Arg $_ }) -join ' '
     Write-Host "Dry run: scene $Scene, take $next -> $out"
-    Write-Host "Prompter: $prompterLine"
+    if ($UseGhostMachine) {
+        Write-Host "Prompter: Ghost Machine, strip if it can't start"
+        Write-Host "Ghost Machine prompter: $prompterLine"
+    } else {
+        Write-Host 'Prompter: strip'
+    }
+    Write-Host "Strip prompter: $stripLine"
     Write-Host "ffmpeg: $ffLine"
     Write-Host 'Dry run: no prompter, no ffmpeg, no webcam and no mic started.'
     exit 0
 }
 
 New-Item -ItemType Directory -Force -Path $takesDir | Out-Null
+Clear-StalePrompterTemps
 
-$branch = Get-Branch $GhostMachineDir
-$entry = Join-Path $prompterDir 'dist\prompter-main.js'
-if ($branch -eq 'prompter-mode' -and (Test-Path $entry)) {
-    $env:GHOST_PROMPTER_SCRIPT_DIR = $scriptDir
-    $env:GHOST_PROMPTER_SCENE = $Scene
-    Start-Process -FilePath 'npx' -ArgumentList 'electron', 'dist/prompter-main.js' -WorkingDirectory $prompterDir -WindowStyle Hidden
-    Write-Host "Prompter started at scene $Scene from $prompterDir."
-} else {
-    if ($branch -ne 'prompter-mode') {
-        Write-Warning "Ghost Machine at $GhostMachineDir is on branch '$branch', not prompter-mode."
-    } else {
-        Write-Warning "No prompter build at $entry. Run the Ghost Machine build first."
+$prompterTemp = $null
+$browserProc = $null
+try {
+    $useStrip = $true
+    if ($UseGhostMachine) {
+        $branch = Get-Branch $GhostMachineDir
+        $entry = Join-Path $prompterDir 'dist\prompter-main.js'
+        if ($branch -eq 'prompter-mode' -and (Test-Path $entry)) {
+            $env:GHOST_PROMPTER_SCRIPT_DIR = $scriptDir
+            $env:GHOST_PROMPTER_SCENE = $Scene
+            Start-Process -FilePath 'npx' -ArgumentList 'electron', 'dist/prompter-main.js' -WorkingDirectory $prompterDir -WindowStyle Hidden
+            Write-Host "Ghost Machine prompter started at scene $Scene from $prompterDir. Its no-transcript cleanup is unverified."
+            $useStrip = $false
+        } elseif ($branch -ne 'prompter-mode') {
+            Write-Warning "Ghost Machine at $GhostMachineDir is on branch '$branch', not prompter-mode. Using the strip."
+        } else {
+            Write-Warning "No prompter build at $entry. Run the Ghost Machine build first. Using the strip."
+        }
     }
-    $page = Join-Path $videoDir 'teleprompter\index.html'
-    if (Test-Path $page) {
-        $uri = ([System.Uri](Resolve-Path $page).Path).AbsoluteUri + "#scene-$Scene"
-        Start-Process $uri
-        Write-Host "Fallback prompter page opened at scene $Scene."
-    } else {
-        Write-Warning "No prompter page at $page. Recording goes ahead without it."
+    if ($useStrip) {
+        $node = Get-Command node -ErrorAction SilentlyContinue
+        $browser = Find-PrompterBrowser
+        if (-not $node -or -not $browser) {
+            Write-Warning 'The strip prompter needs node and Chrome or Edge. Recording goes ahead without it.'
+        } else {
+            $prompterTemp = Join-Path ([System.IO.Path]::GetTempPath()) ('judge-c-prompter-' + [guid]::NewGuid().ToString('N').Substring(0, 12))
+            New-Item -ItemType Directory -Path $prompterTemp | Out-Null
+            & $node.Source (Join-Path $videoDir 'teleprompter\build.mjs') --out-dir $prompterTemp | Out-Null
+            $page = Join-Path $prompterTemp 'index.html'
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path $page)) {
+                Write-Warning 'The strip prompter build failed. Recording goes ahead without it.'
+            } else {
+                $uri = ([System.Uri]$page).AbsoluteUri + "#scene-$Scene"
+                $stripArgs = Get-StripArgs $uri $prompterTemp (Get-StripLeft $PrompterWidth)
+                $browserProc = Start-Process -FilePath $browser -ArgumentList $stripArgs -PassThru
+                Write-Host "Strip prompter opened at scene $Scene. A browser can't stay on top, so keep it uncovered."
+            }
+        }
     }
-}
 
-Write-Host "Scene $Scene, take $next -> $out"
-foreach ($n in 3, 2, 1) {
-    Write-Host "$n..."
-    Start-Sleep -Seconds 1
-}
-Write-Host 'Recording. Press q in this window to stop.'
+    Write-Host "Scene $Scene, take $next -> $out"
+    foreach ($n in 3, 2, 1) {
+        Write-Host "$n..."
+        Start-Sleep -Seconds 1
+    }
+    Write-Host 'Recording. Press q in this window to stop.'
 
-& $ffmpeg @ffArgs
-$code = $LASTEXITCODE
+    & $ffmpeg @ffArgs
+    $code = $LASTEXITCODE
 
-if ($code -eq 0 -and (Test-Path $out)) {
-    Write-Host "Saved $out"
-} else {
-    Write-Warning "ffmpeg exited with code $code. Check the camera and mic names with -ListDevices."
-    exit $code
+    if ($code -eq 0 -and (Test-Path $out)) {
+        Write-Host "Saved $out"
+    } else {
+        Write-Warning "ffmpeg exited with code $code. Check the camera and mic names with -ListDevices."
+        exit $code
+    }
+} finally {
+    if ($prompterTemp) { Remove-PrompterTemp $prompterTemp $browserProc }
 }

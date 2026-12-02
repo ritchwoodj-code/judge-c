@@ -1,0 +1,118 @@
+{
+  "inputs_sha256": "a013e8d2aedd6c6b87ef22ebafe913532c18f4da6652197d3a09245bd55f1354",
+  "ruleset_sha256": "b20ff624a3089bf16d12bff68ef5e12f9ef218645d6425d1eefdd7443b1e9e49",
+  "n_pairs": 14,
+  "n_tasks": 12,
+  "n_tasks_live": 12,
+  "n_concepts_live": 13,
+  "n_unread": 95,
+  "n_local_kills": 22,
+  "by_tier": {
+    "1": 0,
+    "2": 14,
+    "3": 0
+  },
+  "headline_bias_in_range": {
+    "range": "local<50",
+    "n": 12,
+    "mean_e": 7.2,
+    "median_e": 6,
+    "mean_e_ci90": [
+      1.6,
+      13
+    ],
+    "board_higher_count": 7,
+    "board_lower_count": 4,
+    "sign_p": 0.549,
+    "margin_p75": 15,
+    "margin_coverage": 0.75,
+    "margin_ci90": [
+      5.2,
+      24.6
+    ],
+    "top3_share": 0.644
+  },
+  "overrides": {
+    "n": 2,
+    "board_under50": 1
+  },
+  "headline": {
+    "n": 14,
+    "mae": 11.9,
+    "mae_ci90": [
+      7.6,
+      16.4
+    ],
+    "bias": 3.7,
+    "harsher_share": 0.5,
+    "looser_share": 0.429,
+    "harsher_median_abs": 15,
+    "looser_median_abs": 3.8,
+    "median_abs": 9.3,
+    "within15": 0.714,
+    "confusion": {
+      "both_under": 10,
+      "local_under_board_over": 2,
+      "local_over_board_under": 1,
+      "both_over": 1
+    },
+    "agreement": 0.786,
+    "base_rate": 0.786,
+    "baseline_agreement": 0.786,
+    "mcnemar": {
+      "predictor_only_right": 1,
+      "baseline_only_right": 1,
+      "p_exact": 1
+    },
+    "by_local_range": {
+      "under50": {
+        "n": 12,
+        "bias": 7.2,
+        "harsher": 7,
+        "looser": 4,
+        "median_abs": 9.3
+      },
+      "at_or_over50": {
+        "n": 2,
+        "bias": -17.2,
+        "harsher": 0,
+        "looser": 2,
+        "median_abs": 17.2
+      }
+    }
+  },
+  "trend": {
+    "live": [
+      {
+        "key": "2026-11-H1",
+        "n": 9,
+        "mae": 12,
+        "bias": 7.4
+      },
+      {
+        "key": "2026-11-H2",
+        "n": 5,
+        "mae": 11.6,
+        "bias": -2.9
+      }
+    ],
+    "retro_in_sample": []
+  },
+  "blind_spot": {
+    "n": 12,
+    "mae": 34.5
+  },
+  "excluded": {
+    "no_audit_on_record": 23,
+    "order_not_proven": 1,
+    "single_scored_with_unscored_valid_runs": 4,
+    "probe_package_not_board_package": 3,
+    "incomplete_board_read": 1,
+    "no_board_read": 6,
+    "no_probe_on_board_package": 2,
+    "post_feedback_same_package": 14,
+    "board_read_before_probe": 1,
+    "local_range_only": 2,
+    "fewer_than_3_board_runs": 1
+  }
+}

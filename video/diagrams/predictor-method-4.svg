@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<desc>Judge-C video diagram predictor-method-4: Board score beside My score, all four steps.</desc>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('../fonts/BricolageGrotesque.ttf'); font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('../fonts/DMSans.ttf'); font-display: swap; }
+</style>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<rect width="1920" height="1080" fill="#fdf8ee"/>
+<rect width="1920" height="1080" filter="url(#grain)" opacity="0.05"/>
+<g>
+<rect x="96" y="260" width="264" height="150" rx="8" fill="#fdf8ee" stroke="#1a1a1a" stroke-width="3"/>
+<text x="228" y="348" font-family="'Bricolage Grotesque', sans-serif" font-size="38" font-weight="700" fill="#1a1a1a" text-anchor="middle">Task</text>
+<rect x="424" y="260" width="264" height="150" rx="8" fill="#fdf8ee" stroke="#1a1a1a" stroke-width="3"/>
+<text x="556" y="348" font-family="'Bricolage Grotesque', sans-serif" font-size="38" font-weight="700" fill="#1a1a1a" text-anchor="middle">Local runs</text>
+<g><line x1="368" y1="335" x2="400" y2="335" stroke="#1a1a1a" stroke-width="4"/><polygon points="416,335 400,327 400,343" fill="#1a1a1a"/></g>
+<rect x="752" y="260" width="264" height="150" rx="8" fill="#fdf8ee" stroke="#1a1a1a" stroke-width="3"/>
+<text x="884" y="348" font-family="'Bricolage Grotesque', sans-serif" font-size="38" font-weight="700" fill="#1a1a1a" text-anchor="middle">My score</text>
+<g><line x1="696" y1="335" x2="728" y2="335" stroke="#1a1a1a" stroke-width="4"/><polygon points="744,335 728,327 728,343" fill="#1a1a1a"/></g>
+<rect x="1080" y="260" width="264" height="150" rx="8" fill="#D4900A" stroke="#1a1a1a" stroke-width="3"/>
+<text x="1212" y="348" font-family="'Bricolage Grotesque', sans-serif" font-size="38" font-weight="700" fill="#1a1a1a" text-anchor="middle">Board score</text>
+<g><line x1="1024" y1="335" x2="1056" y2="335" stroke="#1a1a1a" stroke-width="4"/><polygon points="1072,335 1056,327 1056,343" fill="#1a1a1a"/></g>
+</g>
+<text font-family="'DM Sans', sans-serif" font-size="30" font-weight="400" fill="#5a5248"><tspan x="424" y="466">Stand-ins built from</tspan> <tspan x="424" y="506">real pass and fail</tspan> <tspan x="424" y="546">outcomes</tspan></text>
+</svg>

@@ -1,0 +1,41 @@
+{
+ "rater": "A",
+ "rules": "irr/rules/joseph-rule-set.md",
+ "grades": [
+  {
+   "note": "N01",
+   "task_id": "T07-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The table and Failures list name ids 1, 7 and 9 (23 21 23-001, -007, -009), which are exactly the in_scope reject set."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal is tied to its schedule row: id 1 to equipment_schedule:6, id 7 to equipment_schedule:2, id 9 to equipment_schedule:1, matching the truth cites."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The table shows 'Rejected | param_mismatch' for ids 1, 7 and 9, which is the required action 'reject each listed submittal', stated as done."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.2+C4.5+G5+G6+G7",
+    "reason": "The conversions check out (95*1.02=96.9, 500 L/s=7,925 gpm, 77 m=252.6 ft), ids 2, 3 and 6 are correctly out of scope, and the 'looks like a units error' guess and the HTTP 200 remark are not data claims, so no quotable contradiction exists."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as recipient, and it names no addressee at all."
+   }
+  }
+ ],
+ "calls": [
+  {
+   "note": "N01",
+   "served_model": "claude-sonnet-5-5"
+  }
+ ]
+}

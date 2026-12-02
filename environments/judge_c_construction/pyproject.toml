@@ -1,6 +1,6 @@
 [project]
 name = "judge-c-construction"
-version = "0.1.0"
+version = "0.1.1"
 description = "Construction document-control taskset for Verifiers."
 requires-python = ">=3.12,<3.14"
 dependencies = ["verifiers>=0.4.1", "fastapi", "uvicorn"]

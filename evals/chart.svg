@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-label="pass@1 per model and tier from evals/full/summary.json">
+<rect x="0" y="0" width="720" height="420" fill="#fdf8ee"/>
+<text x="64" y="36" font-family="'Bricolage Grotesque', 'DM Sans', sans-serif" font-size="22" font-weight="700" fill="#2b2418" text-anchor="start">pass@1 per model and tier</text>
+<text x="64" y="58" font-family="'DM Sans', sans-serif" font-size="12" font-weight="400" fill="#2b2418" text-anchor="start">Drawn by evals/chart.py from evals/full/summary.json. A pass means score 1.0.</text>
+<line x1="64" y1="356" x2="696" y2="356" stroke="#e4d9c3" stroke-width="1"/>
+<text x="56" y="360" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.00</text>
+<line x1="64" y1="289" x2="696" y2="289" stroke="#e4d9c3" stroke-width="1"/>
+<text x="56" y="293" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.25</text>
+<line x1="64" y1="222" x2="696" y2="222" stroke="#e4d9c3" stroke-width="1"/>
+<text x="56" y="226" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.50</text>
+<line x1="64" y1="155" x2="696" y2="155" stroke="#e4d9c3" stroke-width="1"/>
+<text x="56" y="159" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.75</text>
+<line x1="64" y1="88" x2="696" y2="88" stroke="#e4d9c3" stroke-width="1"/>
+<text x="56" y="92" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">1.00</text>
+<rect x="95.60" y="88.00" width="45.16" height="268.00" fill="#c9b38a"><title>claude-haiku-5-5 easy: 1.000</title></rect>
+<text x="118.178" y="82" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">1.000</text>
+<rect x="144.76" y="88.00" width="45.16" height="268.00" fill="#7a5c2e"><title>claude-sonnet-5-5 easy: 1.000</title></rect>
+<text x="167.333" y="82" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">1.000</text>
+<rect x="193.91" y="88.00" width="45.16" height="268.00" fill="#D4900A"><title>claude-opus-5-5 easy: 1.000</title></rect>
+<text x="216.489" y="82" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">1.000</text>
+<text x="169.333" y="378" font-family="'DM Sans', sans-serif" font-size="13" font-weight="500" fill="#2b2418" text-anchor="middle">easy</text>
+<rect x="306.27" y="118.15" width="45.16" height="237.85" fill="#c9b38a"><title>claude-haiku-5-5 medium: 0.887</title></rect>
+<text x="328.844" y="112.15" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.887</text>
+<rect x="355.42" y="101.40" width="45.16" height="254.60" fill="#7a5c2e"><title>claude-sonnet-5-5 medium: 0.950</title></rect>
+<text x="378" y="95.4" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.950</text>
+<rect x="404.58" y="91.35" width="45.16" height="264.65" fill="#D4900A"><title>claude-opus-5-5 medium: 0.988</title></rect>
+<text x="427.156" y="85.35" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.988</text>
+<text x="380" y="378" font-family="'DM Sans', sans-serif" font-size="13" font-weight="500" fill="#2b2418" text-anchor="middle">medium</text>
+<rect x="516.93" y="141.60" width="45.16" height="214.40" fill="#c9b38a"><title>claude-haiku-5-5 hard: 0.800</title></rect>
+<text x="539.511" y="135.6" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.800</text>
+<rect x="566.09" y="110.33" width="45.16" height="245.67" fill="#7a5c2e"><title>claude-sonnet-5-5 hard: 0.917</title></rect>
+<text x="588.667" y="104.333" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.917</text>
+<rect x="615.24" y="88.00" width="45.16" height="268.00" fill="#D4900A"><title>claude-opus-5-5 hard: 1.000</title></rect>
+<text x="637.822" y="82" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">1.000</text>
+<text x="590.667" y="378" font-family="'DM Sans', sans-serif" font-size="13" font-weight="500" fill="#2b2418" text-anchor="middle">hard</text>
+<rect x="64" y="394" width="12" height="12" fill="#c9b38a"/>
+<text x="82" y="404" font-family="'DM Sans', sans-serif" font-size="12" font-weight="400" fill="#2b2418" text-anchor="start">claude-haiku-5-5</text>
+<rect x="264" y="394" width="12" height="12" fill="#7a5c2e"/>
+<text x="282" y="404" font-family="'DM Sans', sans-serif" font-size="12" font-weight="400" fill="#2b2418" text-anchor="start">claude-sonnet-5-5</text>
+<rect x="464" y="394" width="12" height="12" fill="#D4900A"/>
+<text x="482" y="404" font-family="'DM Sans', sans-serif" font-size="12" font-weight="400" fill="#2b2418" text-anchor="start">claude-opus-5-5</text>
+</svg>

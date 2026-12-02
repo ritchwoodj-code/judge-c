@@ -47,6 +47,8 @@ def read_labels(path: Path) -> dict[str, dict[int, int]]:
 def reference_line(gold: Path) -> str:
     if gold.name == "intended.csv":
         return "REFERENCE intended.csv: authored labels stand in as gold until Joseph's gold.csv exists."
+    if gold.name == "gold.csv":
+        return "REFERENCE gold.csv: rule-set gold, pending Joseph spot-check. Joseph's rule set applied note by note."
     return f"REFERENCE gold {gold.name}: human labels."
 
 

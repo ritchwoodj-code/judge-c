@@ -1,3 +1,5 @@
+Historical: these are the v1 pilot commands, and the Gemini pilot now runs from evals/pilot/gemini-pilot.json through runners/eval_driver.mjs.
+
 Nobody runs these commands until Joseph approves the pilot (plan section 8).
 
 # Pilot and G3 panel commands, in run order

@@ -29,7 +29,7 @@
     "fetched_at": "2026-11-18T09:41:12Z",
     "notes": "Prices are US dollars per million tokens. The cache write price is the 5m writes column, and the 1h writes column is $8."
   },
-  "gemini": {
+  "gemini-3.8-flash": {
     "input_per_mtok": 0.75,
     "output_per_mtok": 3.75,
     "cache_write_per_mtok": 0.75,
@@ -37,6 +37,6 @@
     "billing": "subscription",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "fetched_at": "2026-11-18T09:41:12Z",
-    "notes": "AI Studio free tier, $0 actual. These are the paid-tier gemini-3.8-flash prices through December 31, 2026, in US dollars per million tokens. The page raises them on January 1, 2027 to $1.50 input, $7.50 output and $0.15 for context caching. The cache read price is the context caching price. The page lists no cache write fee, and the openai harness records 0 cache write tokens, so the cache write price equals the input price. The pilot must confirm that the pinned model id is gemini-3.8-flash before these prices apply."
+    "notes": "AI Studio free tier, $0 actual. These are the paid-tier gemini-3.8-flash prices through December 31, 2026, in US dollars per million tokens. The page raises them on January 1, 2027 to $1.50 input, $7.50 output and $0.15 for context caching, so the prices double on that date. The cache read price is the context caching price. The page lists no cache write fee, and the openai harness records 0 cache write tokens, so the cache write price equals the input price. The driver's served-model check confirms that the provider served gemini-3.8-flash."
   }
 }

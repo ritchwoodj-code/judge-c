@@ -4,28 +4,33 @@
       "key": "claude-haiku-5-5",
       "model_id": "claude-haiku-5-5",
       "harness": "claude",
-      "harness_label": "Claude Code headless with MCP tools"
+      "harness_label": "Claude Code headless with MCP tools",
+      "harness_short": "Claude Code"
     },
     {
       "key": "claude-sonnet-5-5",
       "model_id": "claude-sonnet-5-5",
       "harness": "claude",
-      "harness_label": "Claude Code headless with MCP tools"
+      "harness_label": "Claude Code headless with MCP tools",
+      "harness_short": "Claude Code"
     },
     {
       "key": "claude-opus-5-5",
       "model_id": "claude-opus-5-5",
       "harness": "claude",
-      "harness_label": "Claude Code headless with MCP tools"
+      "harness_label": "Claude Code headless with MCP tools",
+      "harness_short": "Claude Code"
     },
     {
-      "key": "gemini",
-      "model_id": null,
+      "key": "gemini-3.8-flash",
+      "model_id": "gemini-3.8-flash",
       "harness": "openai",
-      "harness_label": "vf-run null harness",
+      "harness_label": "vf-run null harness via OpenAI-compatible endpoint",
+      "harness_short": "vf-run",
+      "sampling": "provider default (reasoning_effort unset)",
+      "served_model_check": true,
       "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "api_key_env": "GEMINI_API_KEY",
-      "resolve": "the exact id comes from the AI Studio model list (GET <base_url>models) at the pilot, R12"
+      "api_key_env": "GEMINI_API_KEY"
     }
   ]
 }

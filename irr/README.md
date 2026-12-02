@@ -1,8 +1,8 @@
 # Rater agreement tools
 
-No real grade exists in this repo. These tools draw the notes, build the blank grading sheet and compute the agreement. The tests run on SYNTHETIC files only. The folder `calibration/` holds a separate training kit with its own README.
+These tools pull the notes, draw the sample, build the grading packets, run the judges and compute the agreement. The tests run on SYNTHETIC files only. The folder `calibration/` holds a separate training kit with its own README.
 
-The tools take 3 raters: Joseph, Judge A and Judge B. Each rater grades 40 transmittal notes on the 5 criteria below. Both tools read the criteria text from `irr/criteria.py`, so neither needs the private preflight package.
+The tools take 3 raters: rater J, Judge A and Judge B. Each rater grades the same 40 transmittal notes on the 5 criteria below. Rater J is Joseph's rule set in `irr/rules/joseph-rule-set.md`, applied note by note. Its grades sit in `irr/grades/rater-j.json`, labeled "graded with Joseph's rule set; Joseph's spot check pending". Joseph's spot check of 10 of them goes in `irr/grades/joseph-spotcheck.md`, and no call there is filled yet. The tools read the criteria text from `irr/criteria.py`, so none needs the private preflight package.
 
 1. c1 names each conflict by ID
 2. c2 cites the table or row evidence
@@ -14,13 +14,21 @@ A grade is 1 when the note meets the criterion and 0 when it doesn't. For c4, a 
 
 You run every command from the repo root on Linux or WSL.
 
+## Pull the notes
+
+```
+uv run --frozen --project irr python irr/notes.py --kept <kept root> --out <notes folder>
+```
+
+The v1 tasks never ask for a separate transmittal note, so the note is each rollout's closing report. `irr/notes.py` reads it from the raw transcripts the runner keeps outside the repo, one per public rollout in `evals/runs/full/status.json`. The public traces hold no note text. The run log is `irr/key/notes.log`.
+
 ## Draw the notes
 
 ```
-uv run --frozen --project irr python irr/sample.py --notes <notes folder> --sheet <sheet csv> --key <key csv>
+uv run --frozen --project irr python irr/sample.py --notes <notes folder> --sheet irr/sample/sheet.csv --key irr/key/key.csv
 ```
 
-The sampler reads each note from `<notes folder>/<model>/<task_id>/<rollout>/note.md`. The public traces hold no note text, so you supply that folder yourself. The sampler accepts public tasks only and refuses a folder with fewer than 40 notes.
+The sampler reads each note from `<notes folder>/<model>/<task_id>/<rollout>/note.md`. The sampler accepts public tasks only and refuses a folder with fewer than 40 notes. The draw log is `irr/key/draw.log`.
 
 The sampler groups the notes by model and difficulty tier. It takes one note per group per round until it holds 40, and it skips empty groups. It prints its fixed seed, 63, so a second run on the same notes gives the same sheet. No flag changes the seed.
 
@@ -30,12 +38,43 @@ Graders get the sheet and never the key. The key maps each note id to its model,
 
 A file named `SYNTHETIC` in the notes folder marks every note id and the printed output as SYNTHETIC.
 
-## Compute kappa
-
-Each rater fills a copy of the same sheet. The filled copy is that rater's grade file.
+## Build the grading packets
 
 ```
-uv run --frozen --project irr python irr/kappa.py --joseph <csv> --judge-a <csv> --judge-b <csv>
+uv run --frozen --project environments/judge_c_construction python -I irr/packets.py --key irr/key/key.csv --out irr/sample/packets.json --work <empty folder>
+```
+
+The script regenerates each sampled public task from its manifest seed and writes one packet per note: the prompt, the truth file, the correct party, the required action and the id-to-number lookups. Every rater gets the same packet. The log is `irr/key/packets.log`.
+
+## Run the judges
+
+```
+python irr/raters.py --rater A --notes all --out irr/grades/rater-a.json
+python irr/raters.py --rater B --notes all --out irr/grades/rater-b.json
+```
+
+Judge A is `claude-sonnet-5-5` through the Claude Code CLI, in an empty folder with no tools and no instruction files. Judge B is `gemini-3.8-flash` on the OpenAI-compatible endpoint, with `gemini-3.6-flash` as the fallback. Judge B reads `GEMINI_API_KEY` from the environment or the Windows user environment and never prints it. Both judges get the same prompt, built from the rule set, the packet and the note. The script needs only the Python standard library. The one-note smoke runs sit in `irr/grades/smoke/`.
+
+The grade file keeps the served model and the fallback flag for each call. The script writes tokens and cost to a private sidecar under `ops/state/irr-usage/` instead, so no public file carries them. Its stdout names the note count and the served models only. Judge B gets no file that `ops/release-allowlist.txt` leaves out, since its free tier may train on what it reads. An older run's grade file still holds them, and `--strip` moves them out with the grades unchanged:
+
+```
+python irr/raters.py --strip irr/grades/rater-b.json
+```
+
+## Build the spot-check sheet
+
+The script picks 10 of rater J's 40 notes for Joseph's second look. Each model and tier stratum gives the note with the most 0 calls. The sheet hides the model name and leaves a blank box to agree or change each call. The script never overwrites the output file.
+
+```
+uv run --frozen --project irr python irr/spotcheck.py --sheet irr/sample/sheet.csv --key irr/key/key.csv --grades irr/grades/rater-j.json --out irr/grades/joseph-spotcheck.md
+```
+
+## Compute kappa
+
+Each rater's grade file is a CSV with the note column and c1 to c5, or a rater JSON file in the `rater-j.json` shape.
+
+```
+uv run --frozen --project irr python irr/kappa.py --rater-j irr/grades/rater-j.json --judge-a irr/grades/rater-a.json --judge-b irr/grades/rater-b.json
 ```
 
 The script prints Cohen's kappa for each criterion and each of the 3 rater pairs. It prints n and the raw agreement beside each kappa. It then lists every note and criterion where the raters split.
@@ -58,4 +97,4 @@ The script lists the rollouts with a score below 1.0 and draws 20 percent of the
 cd irr && uv run --frozen pytest -q --basetemp /tmp/judgec-irr-pytest
 ```
 
-The tests check hand-computed kappas of 1.0, 0.0 and -0.333, plus the undefined case.
+The tests check hand-computed kappas of 1.0, 0.0 and -0.333, plus the undefined case, from CSV and from rater JSON files.

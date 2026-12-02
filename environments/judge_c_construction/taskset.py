@@ -1,6 +1,7 @@
 """JudgeCTaskset: the 40 public Judge-C tasks, wired to the verifiers docker runtime.
 
-load() generates each public task on the host into a cache dir outside the repo, keyed by template, seed,
+With JudgeCTasksetConfig.holdout_manifest set (vf-run --env.taskset.holdout-manifest), load() yields the 10
+holdout tasks instead, with seeds read only from that private file. load() generates each task on the host into a cache dir outside the repo, keyed by template, seed,
 tier and a hash of the generator source. setup() copies the DB, workspace, faults and task files into the
 container and starts the app. truth.json stays on the host, where the outcome reward grades a copy of the
 container's DB and answer file. validate() runs the stdlib-only oracle inside the container.
@@ -292,17 +293,25 @@ class JudgeCTask(vf.Task[JudgeCData, vf.State, vf.TaskConfig]):
             LEASES.release(runtime)
 
 
-class JudgeCTaskset(vf.Taskset[JudgeCTask, vf.TasksetConfig]):
+class JudgeCTasksetConfig(vf.TasksetConfig):
+    holdout_manifest: Path | None = None
+    """The private holdout seed file. Set, load() yields only the 10 holdout tasks, with seeds from this file."""
+
+
+class JudgeCTaskset(vf.Taskset[JudgeCTask, JudgeCTasksetConfig]):
     def load(self):
-        for template, slot, tier, split, seed in slots():
-            if split != "public":
-                continue
-            seed = replaced(template, tier, seed)
+        if self.config.holdout_manifest is None:
+            picked = [(template, slot, tier, replaced(template, tier, seed))
+                      for template, slot, tier, split, seed in slots() if split == "public"]
+        else:
+            picked = self._holdout_slots(self.config.holdout_manifest)
+        for template, slot, tier, seed in picked:
             prompt = json.loads((task_dir(template, seed, tier) / "task.json").read_text(encoding="utf-8"))["prompt"]
+            # The name carries no seed, so a holdout seed never reaches a log line or a trace's task name.
             yield JudgeCTask(
                 JudgeCData(
                     id=f"{template}-{slot}",
-                    name=f"{template}-{slot} {tier} seed {seed}",
+                    name=f"{template}-{slot} {tier}",
                     prompt=prompt,
                     image=IMAGE,
                     template=template,
@@ -311,3 +320,23 @@ class JudgeCTaskset(vf.Taskset[JudgeCTask, vf.TasksetConfig]):
                 ),
                 self.config.task,
             )
+
+    @staticmethod
+    def _holdout_slots(manifest: Path) -> list[tuple[str, int, str, int]]:
+        """Check every holdout slot against the manifest before any task generates. Errors never name a seed."""
+        from .sandbox import holdout_rows
+
+        held = holdout_rows(manifest)
+        picked = []
+        for template, slot, tier, split, _key in slots():
+            if split != "holdout":
+                continue
+            task_id = f"{template}-{slot}"
+            if task_id not in held:
+                raise ValueError(f"the holdout manifest has no row for {task_id}")
+            row_template, seed, row_tier = held[task_id]
+            if (row_template, row_tier) != (template, tier):
+                raise ValueError(f"the holdout manifest row for {task_id} names {row_template} {row_tier}, "
+                                 f"not {template} {tier}")
+            picked.append((template, slot, tier, seed))
+        return picked

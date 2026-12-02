@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="520" viewBox="0 0 560 520" role="img" aria-label="Predicted against actual pass@1 per public task">
+<rect x="0" y="0" width="560" height="520" fill="#fdf8ee"/>
+<text x="72" y="34" font-family="'Bricolage Grotesque', 'DM Sans', sans-serif" font-size="20" font-weight="700" fill="#2b2418" text-anchor="start">Predicted against actual pass@1</text>
+<text x="72" y="56" font-family="'DM Sans', sans-serif" font-size="12" font-weight="400" fill="#2b2418" text-anchor="start">One point per public task. The dashed line marks predicted = actual.</text>
+<line x1="72" y1="456" x2="448" y2="456" stroke="#e4d9c3" stroke-width="1"/>
+<line x1="72" y1="80" x2="72" y2="456" stroke="#e4d9c3" stroke-width="1"/>
+<text x="64" y="460" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.00</text>
+<text x="72" y="474" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.00</text>
+<line x1="72" y1="362" x2="448" y2="362" stroke="#e4d9c3" stroke-width="1"/>
+<line x1="166" y1="80" x2="166" y2="456" stroke="#e4d9c3" stroke-width="1"/>
+<text x="64" y="366" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.25</text>
+<text x="166" y="474" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.25</text>
+<line x1="72" y1="268" x2="448" y2="268" stroke="#e4d9c3" stroke-width="1"/>
+<line x1="260" y1="80" x2="260" y2="456" stroke="#e4d9c3" stroke-width="1"/>
+<text x="64" y="272" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.50</text>
+<text x="260" y="474" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.50</text>
+<line x1="72" y1="174" x2="448" y2="174" stroke="#e4d9c3" stroke-width="1"/>
+<line x1="354" y1="80" x2="354" y2="456" stroke="#e4d9c3" stroke-width="1"/>
+<text x="64" y="178" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">0.75</text>
+<text x="354" y="474" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">0.75</text>
+<line x1="72" y1="80" x2="448" y2="80" stroke="#e4d9c3" stroke-width="1"/>
+<line x1="448" y1="80" x2="448" y2="456" stroke="#e4d9c3" stroke-width="1"/>
+<text x="64" y="84" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="end">1.00</text>
+<text x="448" y="474" font-family="'DM Sans', sans-serif" font-size="11" font-weight="400" fill="#2b2418" text-anchor="middle">1.00</text>
+<line x1="72" y1="456" x2="448" y2="80" stroke="#2b2418" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="397.87" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T01-1 easy: predicted 0.867, actual 1.000</title></circle>
+<circle cx="332.51" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T01-3 medium: predicted 0.693, actual 1.000</title></circle>
+<circle cx="269.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T01-4 hard: predicted 0.525, actual 1.000</title></circle>
+<circle cx="269.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T01-5 hard: predicted 0.525, actual 1.000</title></circle>
+<circle cx="410.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T02-2 easy: predicted 0.900, actual 1.000</title></circle>
+<circle cx="340.57" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T02-3 medium: predicted 0.714, actual 1.000</title></circle>
+<circle cx="340.57" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T02-4 medium: predicted 0.714, actual 1.000</title></circle>
+<circle cx="211.60" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T02-5 hard: predicted 0.371, actual 1.000</title></circle>
+<circle cx="397.87" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T03-1 easy: predicted 0.867, actual 1.000</title></circle>
+<circle cx="397.87" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T03-2 easy: predicted 0.867, actual 1.000</title></circle>
+<circle cx="360.71" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T03-4 medium: predicted 0.768, actual 1.000</title></circle>
+<circle cx="316.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T03-5 hard: predicted 0.650, actual 1.000</title></circle>
+<circle cx="410.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T04-1 easy: predicted 0.900, actual 1.000</title></circle>
+<circle cx="410.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T04-2 easy: predicted 0.900, actual 1.000</title></circle>
+<circle cx="372.80" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T04-3 medium: predicted 0.800, actual 1.000</title></circle>
+<circle cx="372.80" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T04-4 medium: predicted 0.800, actual 1.000</title></circle>
+<circle cx="391.60" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T05-1 easy: predicted 0.850, actual 1.000</title></circle>
+<circle cx="265.82" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T05-2 medium: predicted 0.515, actual 1.000</title></circle>
+<circle cx="203.15" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T05-3 medium: predicted 0.349, actual 1.000</title></circle>
+<circle cx="272.64" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T05-5 hard: predicted 0.534, actual 1.000</title></circle>
+<circle cx="410.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T06-2 easy: predicted 0.900, actual 1.000</title></circle>
+<circle cx="372.80" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T06-3 medium: predicted 0.800, actual 1.000</title></circle>
+<circle cx="372.80" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T06-4 medium: predicted 0.800, actual 1.000</title></circle>
+<circle cx="253.73" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T06-5 hard: predicted 0.483, actual 1.000</title></circle>
+<circle cx="410.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T07-1 easy: predicted 0.900, actual 1.000</title></circle>
+<circle cx="410.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T07-2 easy: predicted 0.900, actual 1.000</title></circle>
+<circle cx="372.80" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T07-4 medium: predicted 0.800, actual 1.000</title></circle>
+<circle cx="253.73" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T07-5 hard: predicted 0.483, actual 1.000</title></circle>
+<circle cx="247.47" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T08-2 medium: predicted 0.467, actual 1.000</title></circle>
+<circle cx="310.13" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T08-3 medium: predicted 0.633, actual 1.000</title></circle>
+<circle cx="191.07" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T08-4 hard: predicted 0.317, actual 1.000</title></circle>
+<circle cx="253.73" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T08-5 hard: predicted 0.483, actual 1.000</title></circle>
+<circle cx="397.87" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T09-1 easy: predicted 0.867, actual 1.000</title></circle>
+<circle cx="298.05" cy="155.20" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T09-3 medium: predicted 0.601, actual 0.800</title></circle>
+<circle cx="316.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T09-4 hard: predicted 0.650, actual 1.000</title></circle>
+<circle cx="316.40" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T09-5 hard: predicted 0.650, actual 1.000</title></circle>
+<circle cx="347.73" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T10-1 easy: predicted 0.733, actual 1.000</title></circle>
+<circle cx="372.80" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T10-2 medium: predicted 0.800, actual 1.000</title></circle>
+<circle cx="310.13" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T10-3 medium: predicted 0.633, actual 1.000</title></circle>
+<circle cx="253.73" cy="80.00" r="6" fill="#D4900A" fill-opacity="0.45" stroke="#D4900A" stroke-width="1"><title>T10-5 hard: predicted 0.483, actual 1.000</title></circle>
+<text x="260" y="496" font-family="'DM Sans', sans-serif" font-size="13" font-weight="500" fill="#2b2418" text-anchor="middle">predicted pass@1</text>
+<text x="24" y="268" font-family="'DM Sans', sans-serif" font-size="13" font-weight="500" fill="#2b2418" text-anchor="middle" transform="rotate(-90 24 268)">claude-opus-5-5 pass@1</text>
+</svg>

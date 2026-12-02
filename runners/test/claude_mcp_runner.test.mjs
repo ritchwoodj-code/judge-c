@@ -433,3 +433,19 @@ test('the runner lock wait gives up after LOCK_WAIT_S with exit 9 and never call
   assert.equal(r.calls.length, 0);
   assert.ok(fs.existsSync(lock), 'the runner left the live holder lock in place');
 });
+
+test('the runner clears every endpoint and model override before the CLI starts, keeping only the allowlisted base url', t0 => {
+  const t = setup();
+  t0.after(() => fs.rmSync(t.root, { recursive: true, force: true }));
+  const hostile = { ANTHROPIC_BASE_URL: 'http://127.0.0.1:9/gemini', ANTHROPIC_API_URL: 'http://127.0.0.1:9/api', ANTHROPIC_MODEL: 'gemini-3.8-flash',
+    ANTHROPIC_SMALL_FAST_MODEL: 'gemini-3.8-flash', ANTHROPIC_BEDROCK_BASE_URL: 'http://127.0.0.1:9/b', ANTHROPIC_VERTEX_BASE_URL: 'http://127.0.0.1:9/v',
+    CLAUDE_CODE_USE_BEDROCK: '1', CLAUDE_CODE_USE_VERTEX: '1' };
+  const r = run(t, { CHECK_MODE: 'inline', MAX_TURNS: '3', ...hostile });
+  assert.equal(r.status, 0, r.stderr + r.audit);
+  for (const k of Object.keys(hostile)) assert.equal(r.calls[0].env[k], null, k);
+  const t2 = setup();
+  t0.after(() => fs.rmSync(t2.root, { recursive: true, force: true }));
+  const r2 = run(t2, { CHECK_MODE: 'inline', MAX_TURNS: '3', ANTHROPIC_BASE_URL: 'https://api.anthropic.com' });
+  assert.equal(r2.status, 0, r2.stderr + r2.audit);
+  assert.equal(r2.calls[0].env.ANTHROPIC_BASE_URL, 'https://api.anthropic.com');
+});

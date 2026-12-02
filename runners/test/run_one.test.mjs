@@ -44,7 +44,7 @@ test('parseArgs rejects bad values and unknown flags', () => {
 
 test('parseArgs reads --sandbox-host and refuses a host alias with a space', () => {
   assert.equal(parseArgs([...BASE, '--sandbox-host', 'kamrui']).sandboxHost, 'kamrui');
-  assert.equal(parseArgs([...BASE, '--sandbox-host', 'joseph@kamrui.lan']).sandboxHost, 'joseph@kamrui.lan');
+  assert.equal(parseArgs([...BASE, '--sandbox-host', 'tester@sandbox']).sandboxHost, 'tester@sandbox');
   assert.throws(() => parseArgs([...BASE, '--sandbox-host', 'a b']), /--sandbox-host/);
   assert.throws(() => parseArgs([...BASE, '--sandbox-host', '-oProxyCommand=x']), /--sandbox-host/);
 });
@@ -102,7 +102,7 @@ test('wipeRollout moves usage.json and audit.txt to attempts/<n>/ and clears the
 });
 
 test('toWsl maps Windows drive paths to /mnt paths', () => {
-  assert.equal(toWsl('C:\\Users\\world\\Desktop\\judge-c'), '/mnt/c/Users/world/Desktop/judge-c');
+  assert.equal(toWsl('C:\\Users\\x\\work\\judge-c'), '/mnt/c/Users/x/work/judge-c');
   assert.equal(toWsl('D:/data/x y'), '/mnt/d/data/x y');
   assert.equal(toWsl('/tmp/already'), '/tmp/already');
 });
@@ -157,14 +157,14 @@ test('assertOutsideRepo refuses a raw dir inside the repo', () => {
   }
 });
 
-test('bashBin prefers JUDGE_C_BASH, then the config git_bash path', () => {
+const OPS_CONFIG = path.join(import.meta.dirname, '..', '..', 'ops', 'config.json');
+test('bashBin prefers JUDGE_C_BASH, then the config git_bash path', { skip: !fs.existsSync(OPS_CONFIG) && 'ops/config.json is private and absent here' }, () => {
   const saved = process.env.JUDGE_C_BASH;
   try {
     process.env.JUDGE_C_BASH = '/opt/custom/bash';
     assert.equal(bashBin(), '/opt/custom/bash');
     delete process.env.JUDGE_C_BASH;
-    const cfgPath = path.join(import.meta.dirname, '..', '..', 'ops', 'config.json');
-    const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    const cfg = JSON.parse(fs.readFileSync(OPS_CONFIG, 'utf8'));
     const want = cfg.git_bash && fs.existsSync(cfg.git_bash) ? cfg.git_bash : 'bash';
     assert.equal(bashBin(), want);
   } finally {

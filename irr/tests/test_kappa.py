@@ -1,10 +1,11 @@
-"""Tests for irr/kappa.py on SYNTHETIC grades with hand-computed kappas.
+"""Tests for irr/kappa.py on SYNTHETIC grades with hand-computed kappas, for rater J, Judge A and Judge B.
 
 Kappa = (po - pe) / (1 - pe). po is the share of notes where the raters agree. pe is the chance share:
 P(A=1) * P(B=1) + P(A=0) * P(B=0).
 """
 
 import csv
+import json
 import sys
 
 import pytest
@@ -32,7 +33,7 @@ def trio(tmp, a, b, c=None):
 
 
 def run(capsys, files):
-    code = kappa.main(["--joseph", str(files[0]), "--judge-a", str(files[1]), "--judge-b", str(files[2])])
+    code = kappa.main(["--rater-j", str(files[0]), "--judge-a", str(files[1]), "--judge-b", str(files[2])])
     out = capsys.readouterr()
     return code, out.out.splitlines(), out.err
 
@@ -67,15 +68,15 @@ HAND = [
 def test_hand_computed(tmp_path, capsys, a, b, value, agree):
     code, lines, err = run(capsys, trio(tmp_path, a, b))
     assert (code, err) == (0, "")
-    assert line(lines, 1, "Joseph vs Judge A") == (
-        f"c1 names each conflict by ID | Joseph vs Judge A: kappa {value}, n 4, agree {agree}")
+    assert line(lines, 1, "Rater J vs Judge A") == (
+        f"c1 names each conflict by ID | Rater J vs Judge A: kappa {value}, n 4, agree {agree}")
 
 
 def test_all_three_pairs(tmp_path, capsys):
-    # Joseph 1-1-0-0, Judge A 1-0-1-0, Judge B 1-1-0-0: the pairs are 0, 1 and 0 by the arithmetic above.
+    # Rater J 1-1-0-0, Judge A 1-0-1-0, Judge B 1-1-0-0: the pairs are 0, 1 and 0 by the arithmetic above.
     _code, lines, _err = run(capsys, trio(tmp_path, "1-1-0-0", "1-0-1-0", "1-1-0-0"))
-    assert "kappa 0.000," in line(lines, 1, "Joseph vs Judge A")
-    assert "kappa 1.000," in line(lines, 1, "Joseph vs Judge B")
+    assert "kappa 0.000," in line(lines, 1, "Rater J vs Judge A")
+    assert "kappa 1.000," in line(lines, 1, "Rater J vs Judge B")
     assert "kappa 0.000," in line(lines, 1, "Judge A vs Judge B")
     assert sum(" kappa " in x for x in lines) == 15
     assert not any("-0.000" in x for x in lines)
@@ -89,9 +90,9 @@ def test_synthetic_comes_first(tmp_path, capsys):
 def test_every_disagreement_listed(tmp_path, capsys):
     _code, lines, _err = run(capsys, trio(tmp_path, "1-1-0-0", "1-0-1-0", "1-1-0-1"))
     assert [x for x in lines if x.startswith("DISAGREEMENT ")] == [
-        "DISAGREEMENT SYNTHETIC-N02 c1 Joseph 1, Judge A 0, Judge B 1",
-        "DISAGREEMENT SYNTHETIC-N03 c1 Joseph 0, Judge A 1, Judge B 0",
-        "DISAGREEMENT SYNTHETIC-N04 c1 Joseph 0, Judge A 0, Judge B 1",
+        "DISAGREEMENT SYNTHETIC-N02 c1 Rater J 1, Judge A 0, Judge B 1",
+        "DISAGREEMENT SYNTHETIC-N03 c1 Rater J 0, Judge A 1, Judge B 0",
+        "DISAGREEMENT SYNTHETIC-N04 c1 Rater J 0, Judge A 0, Judge B 1",
     ]
 
 
@@ -105,7 +106,7 @@ def test_row_order_does_not_matter(tmp_path, capsys):
     rows = files[1].read_text(encoding="utf-8-sig").splitlines()
     files[1].write_text("\n".join([rows[0]] + rows[:0:-1]) + "\n", encoding="utf-8")
     _code, lines, _err = run(capsys, files)
-    assert "kappa 1.000," in line(lines, 1, "Joseph vs Judge A")
+    assert "kappa 1.000," in line(lines, 1, "Rater J vs Judge A")
 
 
 def test_extra_columns_ignored(tmp_path, capsys):
@@ -168,3 +169,45 @@ def test_mixed_synthetic_and_real_ids(tmp_path, capsys):
 def test_missing_sklearn(tmp_path, capsys, monkeypatch):
     monkeypatch.setitem(sys.modules, "sklearn.metrics", None)
     refused(capsys, trio(tmp_path, "1-1-0-0", "1-1-0-0"), "sklearn")
+
+
+def write_json(path, c1, ids=None):
+    """One synthetic rater file in the rater-j.json shape. c1 fills c1, and c2 to c5 copy it."""
+    c1 = c1.split("-")
+    ids = ids or [f"SYNTHETIC-N{i:02d}" for i in range(1, len(c1) + 1)]
+    grades = [{"note": n, **{f"c{k}": {"value": int(v), "rule": "C1.1", "reason": "SYNTHETIC"} for k in range(1, 6)}}
+              for n, v in zip(ids, c1)]
+    path.write_text(json.dumps({"rater": "X", "grades": grades}), encoding="utf-8")
+    return path
+
+
+def test_json_rater_files_match_csv(tmp_path, capsys):
+    # The 0.000 case above: po = 0.5, pe = 0.5, kappa 0.0, now read from rater JSON files.
+    files = [write_json(tmp_path / "j.json", "1-1-0-0"), write_json(tmp_path / "a.json", "1-0-1-0"),
+             write_json(tmp_path / "b.json", "1-1-0-0")]
+    code, lines, err = run(capsys, files)
+    assert (code, err) == (0, "")
+    assert line(lines, 1, "Rater J vs Judge A") == (
+        "c1 names each conflict by ID | Rater J vs Judge A: kappa 0.000, n 4, agree 2/4 (0.500)")
+    assert "kappa 1.000," in line(lines, 3, "Rater J vs Judge B")
+
+
+def test_json_and_csv_mix(tmp_path, capsys):
+    files = [write_json(tmp_path / "j.json", "1-1-0-0"), write(tmp_path / "a.csv", "1-1-0-0"),
+             write_json(tmp_path / "b.json", "1-1-0-0")]
+    assert run(capsys, files)[0] == 0
+
+
+@pytest.mark.parametrize("bad", [2, "1", True])
+def test_json_bad_value_refused(tmp_path, capsys, bad):
+    files = [write_json(tmp_path / f"{n}.json", "1-1-0-0") for n in "jab"]
+    doc = json.loads(files[1].read_text(encoding="utf-8"))
+    doc["grades"][0]["c1"]["value"] = bad
+    files[1].write_text(json.dumps(doc), encoding="utf-8")
+    refused(capsys, files, "not 0 or 1")
+
+
+def test_json_duplicate_note_refused(tmp_path, capsys):
+    files = [write_json(tmp_path / f"{n}.json", "1-1-0-0") for n in "ja"]
+    files.append(write_json(tmp_path / "b.json", "1-1-0-0", ids=["SYNTHETIC-N01"] * 4))
+    refused(capsys, files, "twice")

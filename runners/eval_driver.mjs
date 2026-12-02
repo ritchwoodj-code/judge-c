@@ -3,8 +3,11 @@
 //
 // Usage: node runners/eval_driver.mjs --plan <plan.json> [--dry-run] [--list] [--fresh] [--unit <label>] [--concurrency N]
 //
-// A plan is {id, out_root, pricing, rollouts, tasks:[ids], models:[{key, harness, model_id, base_url, api_key_env}],
-// holdout_manifest?, mem_min_gib?, manifest?}. manifest is a repo-relative csv of public tasks that replaces
+// A plan is {id, out_root, pricing, rollouts, tasks:[ids], models:[{key, harness, model_id, base_url, api_key_env,
+// served_model_check?}], order?, proxy?, vf_kept?, holdout_manifest?, mem_min_gib?, manifest?}. order is task-major
+// (the default: every rollout of a task, then the next task) or rollout-major (rollout 1 of every task, then
+// rollout 2). proxy is {rpm, tpm} for runners/gemini_proxy.py, and a real openai run needs rpm set. vf_kept is an
+// absolute folder for the vf-run output in place of ~/.judge-c-vf-kept. manifest is a repo-relative csv of public tasks that replaces
 // evals/task-manifest.csv for the plan, such as the v2 spike's evals/v2/task-manifest.csv. A manifest plan runs on
 // the claude harness only, with local sandboxes. Traces go to <out_root>/<id>/<key>/<task>/<rollout>/, and the
 // queue state goes to <out_root>/<id>/status.json.
@@ -24,9 +27,25 @@
 // the pauses reach 6 h in total, and main then exits 1 with the cap text in the log.
 //
 // A holdout task, by the split column of evals/task-manifest.csv, needs holdout_manifest: an absolute path to a
-// file inside judge-c-private. Its out_root must also sit inside judge-c-private, outside the public repo, and
-// only the claude harness runs it, with run_one's --holdout-manifest. A plan with a holdout task logs counts
-// only: no rollout key, task id, score or stderr tail reaches the console.
+// file inside judge-c-private. Its out_root must also sit inside judge-c-private, outside the public repo. The
+// claude harness runs it with run_one's --holdout-manifest. Only the claude harness runs holdout: a plan with a
+// holdout task or a holdout_manifest and any other model is refused before any side effect. A plan with a
+// holdout task logs counts only: no rollout key, task id, score or stderr tail reaches the console.
+//
+// The openai harness sends every model request through runners/gemini_proxy.py, which the driver starts in WSL
+// on the first openai rollout and stops at the end, like the stub server. The proxy retries single requests and
+// reports each rollout's requests, provider waits, served models and quota state. From that report:
+// - a daily quota exhaustion uses no attempt, writes <out_root>/<id>/resume_after.json and ends the run with exit
+//   3, which runners/quota_loop.mjs waits out
+// - a VOID after the proxy passed a 5xx through, a rollout timeout whose waits left less than the budget less
+//   TIMEOUT_MARGIN_S of solve time, a proxy that fails to start, and a missing proxy state are infra tries
+// - a 429 the proxy passed through on an ungraded trace is a rate limit, so it uses no attempt
+// - a rollout timeout whose own solve time reached that mark grades FAIL at score 0, as claude_mcp_runner.sh
+//   grades a timeout
+// - a served model other than the pin, on a model with served_model_check, VOIDs the rollout and stops the run,
+//   and no served model VOIDs it
+// A graded rollout is never rerun. A real openai run takes --concurrency 1. --fresh is refused once a done.json
+// exists in a folder that isn't one of the plan's own claude-harness or stub models.
 // costs.csv goes to <out_root>/<id>/costs.csv, and each row takes its unit from that rollout's own record.
 //
 // The claude harness runs runners/run_one.mjs. The openai harness runs vf-run in WSL with the null harness and
@@ -64,6 +83,17 @@ const GIB = 1024 ** 3;
 export const GUARDS = { memMinGib: 2.5, diskWaitGb: 5, diskStopGb: 3 };
 // A dry-run plan may lower the MemAvailable floor with mem_min_gib, but never under this value.
 export const DRY_MEM_FLOOR_GIB = 2.25;
+// The vf-run turn cap and rollout timeout match runners/claude_mcp_runner.sh's MAX_TURNS and RUN_TIMEOUT defaults.
+export const MAX_TURNS = 60;
+export const ROLLOUT_TIMEOUT_S = 900;
+// The stub server answers at once, so the proxy in front of it paces at this rate.
+export const STUB_RPM = 6000;
+// A timeout grades FAIL 0 only when the solve's own time, wall time less provider and pacing waits, came within
+// this margin of ROLLOUT_TIMEOUT_S.
+export const TIMEOUT_MARGIN_S = 60;
+export const QUOTA_EXIT = 3;
+export const RESUME_FILE = 'resume_after.json';
+const ORDERS = ['task-major', 'rollout-major'];
 
 export function parseArgs(argv) {
   const a = { plan: null, dryRun: false, list: false, fresh: false, unit: null, concurrency: 1 };
@@ -129,6 +159,8 @@ export function loadPlan(raw, pricing, { dryRun = false, manifestCsv = null, rep
     checkPrice(key, pricing[key]);
     if (dryRun && !STUB_MODELS.has(m.model_id)) throw new Error(`--dry-run allows only stub models, and ${key} uses ${m.model_id}`);
     if (m.harness === 'claude') {
+      // The claude harness runs Claude Code, so a Gemini id there would mislabel a Claude run.
+      if (!m.model_id.startsWith('claude-') && !STUB_MODELS.has(m.model_id)) throw new Error(`claude-harness model_id must start with claude- or be a stub model, and ${key} uses ${m.model_id}`);
       if (key !== m.model_id) throw new Error(`claude-harness key ${key} must equal its model_id ${m.model_id}, since run_one names the trace folder by model`);
       return { key, harness: 'claude', model_id: m.model_id, replay: REPLAY[m.model_id] ?? null };
     }
@@ -139,7 +171,8 @@ export function loadPlan(raw, pricing, { dryRun = false, manifestCsv = null, rep
       const stub = m.base_url === 'stub';
       if (stub && m.model_id !== 'stub/scripted') throw new Error(`base_url stub serves only stub/scripted, and ${key} uses ${m.model_id}`);
       if (!stub && !/^https?:\/\//.test(m.base_url)) throw new Error(`base_url for ${key} must start with http:// or https://`);
-      return { key, harness: 'openai', model_id: m.model_id, base_url: m.base_url, api_key_env: m.api_key_env, stub };
+      if (m.served_model_check !== undefined && typeof m.served_model_check !== 'boolean') throw new Error(`served_model_check for ${key} must be true or false`);
+      return { key, harness: 'openai', model_id: m.model_id, base_url: m.base_url, api_key_env: m.api_key_env, stub, served_model_check: m.served_model_check === true };
     }
     throw new Error(`unknown harness ${m.harness} for ${key}; use claude or openai`);
   });
@@ -170,6 +203,11 @@ export function loadPlan(raw, pricing, { dryRun = false, manifestCsv = null, rep
     for (const t of raw.tasks) if (splits.get(t) !== 'public') throw new Error(`plan manifest task ${t} is holdout; a manifest plan runs public tasks only`);
   }
   const holdout = new Set(raw.tasks.filter(t => splits.get(t) === 'holdout'));
+  // Joseph decided C2 runs public tasks only: no holdout on any non-claude model, on any key, with no override.
+  const nonClaude = models.find(m => m.harness !== 'claude');
+  if (nonClaude && (holdout.size || raw.holdout_manifest !== undefined)) {
+    throw new Error(`holdout tasks and holdout_manifest run on the claude harness only, and ${nonClaude.key} uses the ${nonClaude.harness} harness`);
+  }
   let holdoutManifest = null;
   if (holdout.size) {
     const first = [...holdout][0];
@@ -180,25 +218,48 @@ export function loadPlan(raw, pricing, { dryRun = false, manifestCsv = null, rep
     if (!fs.statSync(hm, { throwIfNoEntry: false })?.isFile()) throw new Error(`holdout_manifest is not a file: ${hm}`);
     if (insideDir(outRoot, repo)) throw new Error(`holdout tasks need an out_root outside the public repo, and ${outRoot} is inside ${repo}`);
     if (!insideDir(outRoot, privateRoot)) throw new Error(`holdout tasks need an out_root inside ${privateRoot}, got ${outRoot}`);
-    const openai = models.find(m => m.harness === 'openai');
-    if (openai) throw new Error(`holdout task ${first} can't run on the openai harness of ${openai.key}, since vf-run loads only the public taskset`);
     holdoutManifest = path.resolve(hm);
+  }
+  let vfKept = null;
+  if (raw.vf_kept !== undefined) {
+    const k = raw.vf_kept;
+    if (typeof k !== 'string' || !path.isAbsolute(k)) throw new Error(`vf_kept must be an absolute path, got ${k}`);
+    vfKept = path.resolve(k);
+  }
+  const order = raw.order ?? 'task-major';
+  if (!ORDERS.includes(order)) throw new Error(`plan order must be task-major or rollout-major, got ${order}`);
+  let proxy = null;
+  if (raw.proxy !== undefined && raw.proxy !== null) {
+    if (typeof raw.proxy !== 'object' || Array.isArray(raw.proxy)) throw new Error('plan proxy must be an object {rpm, tpm}');
+    const { rpm = null, tpm = null } = raw.proxy;
+    if (rpm !== null && !(typeof rpm === 'number' && Number.isFinite(rpm) && rpm > 0)) throw new Error(`proxy.rpm must be a positive number or null, got ${rpm}`);
+    if (tpm !== null && !(Number.isInteger(tpm) && tpm > 0)) throw new Error(`proxy.tpm must be a positive whole number or null, got ${tpm}`);
+    proxy = { rpm, tpm };
   }
   const prices = Object.fromEntries(models.map(m => [m.key, pricing[m.key]]));
   // R44: an optional ssh host alias that runs public sandboxes remotely (run_one --sandbox-host); holdout never goes.
   const sandboxHost = raw.sandbox_host ?? null;
   if (sandboxHost !== null && !/^[A-Za-z0-9][A-Za-z0-9_.@-]*$/.test(String(sandboxHost))) throw new Error(`plan sandbox_host must be a plain ssh host alias, got ${sandboxHost}`);
-  return { id: raw.id, outRoot, root, rollouts: raw.rollouts, tasks: [...raw.tasks], models, pricing: prices, holdout, holdoutManifest, memMinGib, sandboxHost, manifest };
+  return { id: raw.id, outRoot, root, rollouts: raw.rollouts, tasks: [...raw.tasks], models, pricing: prices, holdout, holdoutManifest, memMinGib, sandboxHost, manifest, order, proxy, vfKept };
+}
+
+// A real openai run paces through the proxy, so it needs the rpm that the P-L rate-limit read sets in the plan.
+export function requireProxy(plan) {
+  const real = plan.models.find(m => m.harness === 'openai' && !m.stub);
+  if (real && !plan.proxy?.rpm) throw new Error(`proxy.rpm is null for ${real.key}: set it from the P-L rate-limit read before a real openai run`);
 }
 
 export function expand(plan) {
   const items = [];
+  const push = (model, task, idx) => {
+    const held = Boolean(plan.holdout?.has(task));
+    items.push({ key: `${model.key}/${task}/${idx}`, model, task, idx, template: templateOf(task), holdout: held, holdoutManifest: held ? plan.holdoutManifest : null });
+  };
   for (const model of plan.models) {
-    for (const task of plan.tasks) {
-      for (let idx = 1; idx <= plan.rollouts; idx += 1) {
-        const held = Boolean(plan.holdout?.has(task));
-        items.push({ key: `${model.key}/${task}/${idx}`, model, task, idx, template: templateOf(task), holdout: held, holdoutManifest: held ? plan.holdoutManifest : null });
-      }
+    if (plan.order === 'rollout-major') {
+      for (let idx = 1; idx <= plan.rollouts; idx += 1) for (const task of plan.tasks) push(model, task, idx);
+    } else {
+      for (const task of plan.tasks) for (let idx = 1; idx <= plan.rollouts; idx += 1) push(model, task, idx);
     }
   }
   return items;
@@ -283,6 +344,12 @@ export async function runPlan(plan, deps) {
   const keyLog = quiet ? () => {} : log;
   const status = readStatus(plan);
   const items = expand(plan);
+  // A resume_after.json from an earlier quota stop is stale once a new run starts. This run writes a fresh one
+  // only when the quota runs out again.
+  const resumeFile = path.join(plan.root, RESUME_FILE);
+  fs.rmSync(resumeFile, { force: true });
+  let quotaExhausted = false;
+  let gateStopped = null;
   const queue = [];
   let skipped = 0;
   let failed = 0;
@@ -370,11 +437,34 @@ export async function runPlan(plan, deps) {
     if (archived !== null) keyLog(`archived the earlier files of ${item.key} to attempts/${archived}`);
     let r;
     try {
-      r = await d.exec(item, { dir, root: plan.root, unit: d.unit, fresh: true, attempt: s.attempts + 1, now: d.now, sandboxHost: plan.sandboxHost, manifest: plan.manifest });
+      r = await d.exec(item, { dir, root: plan.root, unit: d.unit, fresh: true, attempt: s.attempts + 1, now: d.now, sandboxHost: plan.sandboxHost, manifest: plan.manifest, vfKept: plan.vfKept, proxy: plan.proxy });
     } catch (err) {
       r = { code: 1, error: err.message };
     }
     try { await d.sweepRollout(item, r); } catch (err) { keyLog(`sweep for ${item.key} failed: ${err.message}`); }
+    // A gate stop, like a served-model mismatch, needs a person: no attempt is used and no rollout starts after it.
+    if (r.stop) {
+      gateStopped = r.stop;
+      stopped = true;
+      Object.assign(s, { state: 'pending', last_error: r.stop, score: null, unit: d.unit });
+      log(`stopping: ${r.stop}`);
+      return;
+    }
+    // The daily quota ran out. A graded trace still counts below; anything else waits for the reset with no
+    // attempt used.
+    if (r.dailyExhausted) {
+      quotaExhausted = true;
+      stopped = true;
+      const ms = Number(r.dailyExhausted.resetAtMs) || d.now() + 24 * 3600e3;
+      const at = r.dailyExhausted.resetAt ?? new Date(ms).toISOString();
+      fs.mkdirSync(plan.root, { recursive: true });
+      fs.writeFileSync(resumeFile, markJson({ resume_after: at, resume_after_ms: ms }));
+      log(`stopping: the provider's daily quota ran out; no rollout starts before ${at}`);
+      if (!(r.code === 0 && traceComplete(dir, item))) {
+        Object.assign(s, { state: 'pending', last_error: 'the provider daily quota ran out', score: null, unit: d.unit });
+        return;
+      }
+    }
     if (r.rateLimit && !traceComplete(dir, item)) {
       rateLimits += 1;
       const count = (rateCounts[item.key] ?? 0) + 1;
@@ -489,7 +579,7 @@ export async function runPlan(plan, deps) {
   const costsCsv = path.join(plan.root, 'costs.csv');
   const { rows, unpriced } = writeCostsWith(plan.root, plan.pricing, costsCsv, { unit: d.unit });
   log(`costs: wrote ${rows.length} rows to ${path.relative(process.cwd(), costsCsv).replace(/\\/g, '/')}${unpriced ? `, with ${unpriced} unpriced attempts counted as 0` : ''}`);
-  return { ran: started.size, attempts: attemptsRun, infraTries: infraRun, voidInfra, skipped, failed, done, total: items.length, rateLimits, stopped, rateCapped };
+  return { ran: started.size, attempts: attemptsRun, infraTries: infraRun, voidInfra, skipped, failed, done, total: items.length, rateLimits, stopped, rateCapped, quotaExhausted, gateStopped };
 }
 
 // ---------- the real process and container effects ----------
@@ -632,7 +722,11 @@ function claudeExec(log, io, quiet = false) {
 // The driver clears the folder before each attempt, so this only writes. OpenAI prompt_tokens include the cached
 // tokens, so input_tokens is prompt_tokens minus cached_tokens and the cached part goes to cache_read_input_tokens.
 // A trace whose task id isn't the planned task gets a VOID line.
-export function convertVf(traceLine, dir, { model, task, wall_s = null }) {
+// proxy is the rollout's gemini_proxy state. With it, usage.json gains requests and proxy_wait_ms, and a rollout
+// timeout grades FAIL at score 0 when the proxy spent no time on provider retries or pacing, else VOIDs as transient.
+// pin turns on the served-model gate: a served model other than the pin, a models/ prefix aside, VOIDs the trace
+// and stops the run, and no proxy state or no served model VOIDs the trace.
+export function convertVf(traceLine, dir, { model, task, wall_s = null, proxy = null, pin = null }) {
   const outer = JSON.parse(traceLine);
   const tr = outer.traces?.[0] ?? {};
   fs.mkdirSync(dir, { recursive: true });
@@ -657,13 +751,40 @@ export function convertVf(traceLine, dir, { model, task, wall_s = null }) {
   // When every error is the model's own fault, like a provider 400 for a malformed function call, the trace grades 0.
   const modelFault = errText.length > 0 && errText.every(e => MODEL_FAULT.test(e));
   const fails = modelFault ? [`FAIL: the provider refused the model's output: ${errText.join(' | ').slice(0, 300)}`] : [];
-  const reward = typeof tr.rewards?.outcome?.score === 'number' ? tr.rewards.outcome.score : modelFault ? 0 : undefined;
+  let reward = typeof tr.rewards?.outcome?.score === 'number' ? tr.rewards.outcome.score : modelFault ? 0 : undefined;
   const voids = [];
+  // vf-run stops a solve past --env.agent.timeout.rollout as agent_timeout and still scores it.
+  let transient = null;
+  let timeoutFail = false;
+  if (tr.stop_condition === 'agent_timeout') {
+    // Provider retry waits and the proxy's pacing eat solve time. When the solve's own time still reached the
+    // budget less TIMEOUT_MARGIN_S, the model ran out of time and grades FAIL 0; otherwise the waits did, and the
+    // try is infra.
+    const waits = proxy ? (Number(proxy.wait_ms) || 0) + (Number(proxy.pace_ms) || 0) : null;
+    const solve = waits === null || wall === null ? null : Math.round((wall - waits / 1000) * 1000) / 1000;
+    if (solve !== null && solve >= ROLLOUT_TIMEOUT_S - TIMEOUT_MARGIN_S) {
+      timeoutFail = true;
+      reward = 0;
+      fails.push(`FAIL: the solve hit the ${ROLLOUT_TIMEOUT_S} s rollout timeout with ${solve} s of its own solve time`);
+    } else {
+      transient = waits === null ? 'the solve hit the rollout timeout with no proxy state'
+        : wall === null ? 'the solve hit the rollout timeout with no wall time to check'
+          : `the solve hit the rollout timeout: ${waits} ms of provider and pacing waits left ${solve} s of solve time`;
+      voids.push(`VOID: ${transient}`);
+    }
+  }
+  const graded = modelFault || timeoutFail;
   if (typeof reward !== 'number') voids.push('VOID: the trace has no outcome reward');
-  if (errors.length && !modelFault) voids.push(`VOID: the trace has ${errors.length} errors: ${errText.join(' | ').slice(0, 300)}`);
-  if ((tr.ok === false || outer.ok === false) && !modelFault) voids.push(`VOID: the trace is not ok (stop: ${tr.stop_condition ?? 'unknown'})`);
+  if (errors.length && !graded) voids.push(`VOID: the trace has ${errors.length} errors: ${errText.join(' | ').slice(0, 300)}`);
+  if ((tr.ok === false || outer.ok === false) && !graded) voids.push(`VOID: the trace is not ok (stop: ${tr.stop_condition ?? 'unknown'})`);
   const traceTask = outer.task?.data?.id ?? null;
   if (traceTask !== task) voids.push(`VOID: the trace task id ${traceTask ?? 'none'} is not the planned task ${task}`);
+  const served = [...new Set((proxy?.served_models ?? []).map(id => String(id).replace(/^models\//, '')))];
+  const mismatch = pin ? served.filter(id => id !== pin) : [];
+  if (mismatch.length) voids.push(`VOID: the provider served ${mismatch.join(', ')}, not the pin ${pin}`);
+  // The gate needs evidence: with the check on, a missing proxy state or no served model can't confirm the pin.
+  if (pin && !proxy) voids.push(`VOID: the proxy state is missing, so the pin ${pin} is unconfirmed`);
+  else if (pin && !served.length) voids.push(`VOID: the proxy recorded no served model, so the pin ${pin} is unconfirmed`);
   const tools = (tr.tools ?? []).map(t => t.name ?? t.function?.name).filter(Boolean);
 
   const audit = [
@@ -686,8 +807,10 @@ export function convertVf(traceLine, dir, { model, task, wall_s = null }) {
   const usage = { input_tokens: input, output_tokens: output, cache_creation_input_tokens: 0,
     cache_read_input_tokens: cached, num_turns: assistant.length, wall_s: wall };
   if (typeof outer.cost === 'number') usage.cost = outer.cost;
+  if (proxy) Object.assign(usage, { requests: Number(proxy.requests) || 0, proxy_wait_ms: Number(proxy.wait_ms) || 0 });
   fs.writeFileSync(path.join(dir, 'usage.json'), markJson(usage));
-  return { score: typeof reward === 'number' ? reward : null, void: voids, ...(fails.length ? { fail: fails } : {}) };
+  return { score: typeof reward === 'number' ? reward : null, void: voids, ...(fails.length ? { fail: fails } : {}),
+    ...(transient ? { transient } : {}), ...(mismatch.length ? { mismatch } : {}) };
 }
 
 const TRACE_TAG = 'judge-c-vf-trace: ';
@@ -697,18 +820,31 @@ const MODEL_FAULT = /\b400\b[\s\S]*MALFORMED_FUNCTION_CALL/;
 const RATE_LINE = /\bRateLimitError\b|HTTP\/\d(\.\d)? 429\b|Error code: 429\b|429 Too Many Requests|\brate_limit_exceeded\b|RESOURCE_EXHAUSTED/;
 export const isRateLine = line => RATE_LINE.test(line);
 
+const STATE_TAG = 'judge-c-proxy-state: ';
+// vfScript exits with PROXY_EXIT when the proxy refuses the rollout start, before vf-run runs.
+const PROXY_EXIT = 97;
+const PROXY_START_PY = 'import json,sys,urllib.request as u; r=u.urlopen(u.Request(sys.argv[1]+"/_judge_c/rollout",'
+  + 'data=json.dumps({"label":sys.argv[2],"log":sys.argv[3]}).encode(),headers={"Content-Type":"application/json"}),timeout=30); '
+  + 'sys.exit(0 if json.load(r).get("ok") else 1)';
+const PROXY_STATE_PY = 'import sys,urllib.request as u; print(u.urlopen(sys.argv[1]+"/_judge_c/state",timeout=60).read().decode())';
+
 // One bash script per openai rollout. A docker shim adds the unit and rollout labels to `docker run`, as in
-// environments/spike/prove.sh, and vf-run writes its run folder under ~/.judge-c-vf-kept, outside the repo.
-// The script prints the first traces.jsonl line after TRACE_TAG. Its argv names the key variable, never its value.
-export function vfScript({ unit, label, model, task, baseUrl, keyVar, keptName }) {
+// environments/spike/prove.sh, and vf-run writes its run folder under keptRoot, or ~/.judge-c-vf-kept, outside
+// the repo. baseUrl is the gemini_proxy URL: the script starts the rollout's proxy log at requestsLog first, and
+// after vf-run it prints the first traces.jsonl line after TRACE_TAG and the proxy state after STATE_TAG.
+// The argv names the key variable, never its value.
+export function vfScript({ unit, label, model, task, baseUrl, keyVar, keptName, requestsLog, keptRoot = null }) {
   for (const [k, v] of Object.entries({ unit, label, keptName })) {
     if (!/^[A-Za-z0-9_.-]+$/.test(v)) throw new Error(`${k} must be letters, digits, _, . or -, got ${v}`);
+  }
+  if (typeof requestsLog !== 'string' || !requestsLog.startsWith('/') || !requestsLog.endsWith('/requests.jsonl')) {
+    throw new Error(`requestsLog must be an absolute WSL path to requests.jsonl, got ${requestsLog}`);
   }
   return [
     'set -u',
     `cd ${shq(toWsl(REPO))}`,
     'export PATH="$HOME/.local/bin:$PATH"',
-    `KEPT="$HOME/.judge-c-vf-kept/${keptName}"`,
+    keptRoot ? `KEPT=${shq(keptRoot)}/${keptName}` : `KEPT="$HOME/.judge-c-vf-kept/${keptName}"`,
     'mkdir -p "$KEPT"',
     'SHIM="$(mktemp -d)"',
     'trap \'rm -rf "$SHIM"\' EXIT',
@@ -722,29 +858,44 @@ export function vfScript({ unit, label, model, task, baseUrl, keyVar, keptName }
     'exec "$REAL" "\\$@"',
     'SHIM',
     'chmod +x "$SHIM/docker"',
+    `python3 -I -c ${shq(PROXY_START_PY)} ${shq(baseUrl)} ${shq(label)} ${shq(requestsLog)} `
+      + `|| { echo 'judge-c-proxy: the proxy refused the rollout start'; exit ${PROXY_EXIT}; }`,
     `PATH="$SHIM:$PATH" uv run --project environments/judge_c_construction vf-run judge-c-construction -m ${shq(model)} -n 1 -r 1 `
       + `--select.include.ids ${shq(task)} --client.base-url ${shq(baseUrl)} --client.api-key-var ${shq(keyVar)} `
       + '--env.agent.harness.id null --env.agent.runtime.type docker --env.agent.runtime.cpu 2 --env.agent.runtime.memory 2 '
+      + `--env.agent.max-turns ${MAX_TURNS} --env.agent.timeout.rollout ${ROLLOUT_TIMEOUT_S} --env.agent.network-notice False `
       + '-o "$KEPT" 2>&1',
     'rc=$?',
     'f="$(find "$KEPT" -name traces.jsonl | head -1)"',
     `if [ -n "$f" ] && [ -s "$f" ]; then printf '%s' ${shq(TRACE_TAG)}; head -1 "$f"; fi`,
+    `printf '%s' ${shq(STATE_TAG)}; python3 -I -c ${shq(PROXY_STATE_PY)} ${shq(baseUrl)} || echo`,
     'exit $rc',
   ].join('\n');
 }
 
-function openaiExec(log, stubUrl, io, quiet = false) {
+function openaiExec(log, stubUrl, proxyUrl, io, quiet = false) {
   return async (item, ctx) => {
     const m = item.model;
     const stamp = new Date().toISOString().replace(/[-:.]/g, '').replace('T', '-').slice(0, 15);
-    const baseUrl = m.stub ? await stubUrl() : m.base_url;
     const env = { ...process.env, WSLENV: [process.env.WSLENV, m.api_key_env].filter(Boolean).join(':') };
     if (m.stub) env[m.api_key_env] = STUB_KEY_VALUE;
     else if (!process.env[m.api_key_env]) return { code: INFRA_EXIT, error: `environment variable ${m.api_key_env} is not set` };
+    // A server that fails to start never reached the model, so the try is infra and uses no attempt.
+    let baseUrl;
+    try {
+      const upstream = m.stub ? await stubUrl() : m.base_url;
+      baseUrl = await proxyUrl(m, { upstream, rpm: m.stub ? STUB_RPM : ctx.proxy.rpm, tpm: m.stub ? null : ctx.proxy.tpm ?? null });
+    } catch (err) {
+      return { code: INFRA_EXIT, error: `the proxy didn't start: ${err.message}` };
+    }
+    // The proxy appends to requests.jsonl in the rollout folder, so the folder must exist before vf-run starts.
+    fs.mkdirSync(ctx.dir, { recursive: true });
     const script = vfScript({ unit: ctx.unit, label: rolloutLabel(item), model: m.model_id, task: item.task, baseUrl,
-      keyVar: m.api_key_env, keptName: `${ctx.unit}-${m.key}-${item.task}-${item.idx}-${stamp}` });
+      keyVar: m.api_key_env, keptName: `${ctx.unit}-${m.key}-${item.task}-${item.idx}-${stamp}`,
+      requestsLog: toWsl(path.join(ctx.dir, 'requests.jsonl')), keptRoot: ctx.vfKept ? toWsl(ctx.vfKept) : null });
     const started = Date.now();
     let traceLine = null;
+    let proxyState = null;
     let rateText = null;
     const tail = [];
     const r = await io.wslBash(script, {
@@ -752,13 +903,32 @@ function openaiExec(log, stubUrl, io, quiet = false) {
       timeoutMs: CLAUDE_ROLLOUT_TIMEOUT_MS,
       onLine: l => {
         if (l.startsWith(TRACE_TAG)) { traceLine = l.slice(TRACE_TAG.length); return; }
+        if (l.startsWith(STATE_TAG)) {
+          try { proxyState = JSON.parse(l.slice(STATE_TAG.length)); } catch { proxyState = null; }
+          return;
+        }
         tail.push(l);
         if (tail.length > 20) tail.shift();
         if (RATE_LINE.test(l)) rateText = l;
         if (!quiet && (/rollout (start|done)|episodes ok|ERROR|Traceback/.test(l) || RATE_LINE.test(l))) log(`  [${item.key}] ${l.trim()}`);
       },
     });
-    const conv = traceLine ? convertVf(traceLine, ctx.dir, { model: m.model_id, task: item.task, wall_s: (Date.now() - started) / 1000 }) : null;
+    if (r.code === PROXY_EXIT && !traceLine) return { code: INFRA_EXIT, error: 'the proxy refused the rollout start' };
+    const pr = proxyState?.rollout ?? null;
+    const conv = traceLine ? convertVf(traceLine, ctx.dir, { model: m.model_id, task: item.task, wall_s: (Date.now() - started) / 1000,
+      proxy: pr, pin: m.served_model_check ? m.model_id : null }) : null;
+    // Every openai rollout runs behind the proxy, so a missing state means the harness lost it: an infra try.
+    if (!proxyState) return { code: INFRA_EXIT, error: 'the proxy state is missing after vf-run' };
+    if (conv?.mismatch) return { code: 2, stop: `served-model gate: the provider served ${conv.mismatch.join(', ')}, not the pin ${m.model_id}` };
+    const graded = Boolean(conv) && conv.void.length === 0;
+    const daily = proxyState?.daily_exhausted ? { resetAtMs: proxyState.reset_at_ms ?? null, resetAt: proxyState.reset_at ?? null } : null;
+    if (daily && !graded) return { code: r.code || 1, dailyExhausted: daily };
+    // A 429 the proxy passed through after its retries never reached a graded answer, so it is a rate limit.
+    if (!graded && pr?.statuses?.['429']) return { code: r.code || 1, rateLimit: { resetAt: null } };
+    if (conv?.transient) return { code: INFRA_EXIT, error: `transient: ${conv.transient}` };
+    const fiveXx = Object.keys(pr?.statuses ?? {}).filter(k => /^5\d\d/.test(k));
+    if (!graded && fiveXx.length) return { code: INFRA_EXIT, error: `transient: the proxy passed provider ${fiveXx.join(', ')} answers through after its retries` };
+    const extra = daily ? { dailyExhausted: daily } : {};
     if (rateText && (!conv || conv.void.length)) {
       const ra = /retry.?after[":= ]+(\d+)/i.exec(rateText);
       const now = ctx.now ? ctx.now() : Date.now();
@@ -770,44 +940,108 @@ function openaiExec(log, stubUrl, io, quiet = false) {
     }
     if (!quiet) log(`  [${item.key}] converted the vf-run trace: score ${fmtScore(conv.score)}${conv.void.length ? `, ${conv.void.join('; ')}` : ''}`);
     // A graded model fault can end with a nonzero vf-run exit, and it still counts as a clean, graded trace.
-    return { code: conv.void.length === 0 && (r.code === 0 || Boolean(conv.fail)) ? 0 : r.code || 2 };
+    return { code: conv.void.length === 0 && (r.code === 0 || Boolean(conv.fail)) ? 0 : r.code || 2, ...extra };
   };
 }
 
-// The scripted stub server runs in WSL, so vf-run reaches it on 127.0.0.1. Its first stdout line is the
-// wrapper's pid line, and its second is the bound port. A failed start throws, and the rollout's exec
-// catch in runPlan counts that as one used attempt.
-async function startStub(log) {
-  const script = `cd ${shq(toWsl(REPO))} && python3 environments/spike/stub_server.py --port 0 --script runners/stub/noop-script.json & echo "pid:$!"; wait $!`;
-  const child = spawn('wsl', ['-d', 'Ubuntu', '-e', 'bash', '-lc', script], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+// The stub server and the proxy run in WSL, so vf-run reaches them on 127.0.0.1. A server's first stdout line is
+// the wrapper's pid line, and its second is the bound port. register gets the server's stop function at spawn, so
+// stopAll reaches a server that is still starting. The stderr pipe is drained and discarded, so a server that logs
+// a lot never blocks on a full pipe. A start that times out or exits kills the child and the WSL pid, then throws;
+// openaiExec turns that into an infra try.
+const spawnWsl = script => spawn('wsl', ['-d', 'Ubuntu', '-e', 'bash', '-lc', script], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+const killWslPid = pid => wsl(['kill', pid], { timeoutMs: 30e3 });
+
+export async function startWslServer(script, name, log, { register = () => {}, spawnFn = spawnWsl, killPid = killWslPid, timeoutMs = 60e3 } = {}) {
+  const child = spawnFn(script);
   let pid = null;
   let port = null;
   let buf = '';
-  await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('the stub server printed no port within 60 s')), 60e3);
-    child.stdout.on('data', chunk => {
-      buf += chunk;
-      const p = /pid:(\d+)/.exec(buf);
-      if (p) pid = p[1];
-      const q = /^(\d+)\r?\n/m.exec(buf.replace(/pid:\d+\r?\n/, ''));
-      if (pid && q) { port = q[1]; clearTimeout(timer); resolve(); }
-    });
-    child.on('close', code => { clearTimeout(timer); reject(new Error(`the stub server exited with ${code}`)); });
-  });
-  const url = `http://127.0.0.1:${port}/v1`;
-  log(`stub server: listening on ${url} with runners/stub/noop-script.json`);
   let stopped = false;
-  return {
-    url,
-    async stop() {
-      if (stopped) return;
-      stopped = true;
-      await wsl(['kill', pid], { timeoutMs: 30e3 });
-      child.kill();
-      const alive = await wsl(['bash', '-c', `kill -0 ${pid} 2>/dev/null && echo alive || echo gone`], { timeoutMs: 30e3 });
-      log(`stub server: stopped (${alive.stdout.trim()})`);
-    },
+  const stop = async () => {
+    if (stopped) return;
+    stopped = true;
+    if (pid) await killPid(pid);
+    child.kill();
+    if (port) log(`${name}: stopped`);
   };
+  register({ stop });
+  child.stderr.resume();
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`the ${name} printed no port within ${timeoutMs / 1000} s`)), timeoutMs);
+      const onData = chunk => {
+        buf += chunk;
+        const p = /pid:(\d+)/.exec(buf);
+        if (p) pid = p[1];
+        const q = /^(\d+)\r?\n/m.exec(buf.replace(/pid:\d+\r?\n/, ''));
+        if (pid && q) {
+          port = q[1];
+          clearTimeout(timer);
+          // After the port line, stdout is drained and dropped, so the buffer stops growing.
+          child.stdout.off('data', onData);
+          child.stdout.resume();
+          resolve();
+        }
+      };
+      child.stdout.on('data', onData);
+      child.on('close', code => { clearTimeout(timer); reject(new Error(`the ${name} exited with ${code}`)); });
+    });
+  } catch (err) {
+    await stop();
+    throw err;
+  }
+  return { port, stop };
+}
+
+// One start per options key. A failed start leaves the cache, so the next try starts the server again.
+export function memoStart(start) {
+  const cache = new Map();
+  return opts => {
+    const k = JSON.stringify(opts);
+    if (!cache.has(k)) {
+      const p = start(opts);
+      cache.set(k, p);
+      p.catch(() => { if (cache.get(k) === p) cache.delete(k); });
+    }
+    return cache.get(k);
+  };
+}
+
+async function startStub(log, register) {
+  const script = `cd ${shq(toWsl(REPO))} && python3 environments/spike/stub_server.py --port 0 --script runners/stub/noop-script.json & echo "pid:$!"; wait $!`;
+  const server = await startWslServer(script, 'stub server', log, { register });
+  const url = `http://127.0.0.1:${server.port}/v1`;
+  log(`stub server: listening on ${url} with runners/stub/noop-script.json`);
+  return { url, stop: server.stop };
+}
+
+// runners/gemini_proxy.py in front of one upstream. Its URL is the vf-run --client.base-url.
+async function startProxy(log, register, { upstream, rpm, tpm }) {
+  const flags = ['--upstream', upstream, '--rpm', String(rpm), ...(tpm ? ['--tpm', String(tpm)] : []), '--port', '0'].map(shq).join(' ');
+  const script = `cd ${shq(toWsl(REPO))} && python3 -I runners/gemini_proxy.py ${flags} & echo "pid:$!"; wait $!`;
+  const server = await startWslServer(script, 'proxy', log, { register });
+  const url = `http://127.0.0.1:${server.port}`;
+  log(`proxy: listening on ${url} for ${upstream} at ${rpm} rpm${tpm ? ` and ${tpm} tpm` : ''}`);
+  return { url, stop: server.stop };
+}
+
+// The first folder under the plan root that holds a done.json and isn't one of this plan's claude-harness or stub
+// models, or null.
+export function realDoneModel(plan) {
+  if (!fs.existsSync(plan.root)) return null;
+  const dirs = fs.readdirSync(plan.root, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
+  for (const key of dirs) {
+    // Only this plan's own claude-harness or stub folders may go; any other folder, like a foreign Gemini run, stays.
+    const m = plan.models.find(x => x.key === key);
+    if (m && (m.harness === 'claude' || STUB_MODELS.has(m.model_id))) continue;
+    const tasks = fs.readdirSync(path.join(plan.root, key), { withFileTypes: true }).filter(e => e.isDirectory());
+    for (const t of tasks) {
+      const rolls = fs.readdirSync(path.join(plan.root, key, t.name), { withFileTypes: true }).filter(e => e.isDirectory());
+      if (rolls.some(r => isDone(path.join(plan.root, key, t.name, r.name)))) return key;
+    }
+  }
+  return null;
 }
 
 function freshRemove(plan) {
@@ -843,6 +1077,17 @@ export async function main(argv, inject = {}) {
     return 0;
   }
 
+  try {
+    requireProxy(plan);
+    if (args.concurrency > 1 && plan.models.some(m => m.harness === 'openai' && !m.stub)) {
+      throw new Error('a real openai run takes --concurrency 1, since the proxy paces one request at a time');
+    }
+    const real = args.fresh ? realDoneModel(plan) : null;
+    if (real) throw new Error(`--fresh would delete done rollouts of ${real}, which isn't a stub model; move ${plan.root} aside by hand instead`);
+  } catch (e) {
+    err(`eval_driver: refused: ${e.message}`);
+    return 2;
+  }
   if (args.fresh) freshRemove(plan);
   log(`eval_driver: plan ${plan.id}, unit ${unit}, ${plan.models.length} models x ${plan.tasks.length} tasks x ${plan.rollouts} rollouts, concurrency ${args.concurrency}${args.dryRun ? ', dry run' : ''}`);
   if (args.concurrency > 1 && plan.models.some(m => m.harness === 'claude' && !m.replay)) {
@@ -850,27 +1095,32 @@ export async function main(argv, inject = {}) {
   }
 
   let stopping = false;
-  let stub = null;
+  // The stub server and every proxy, in start order, so the end of the run stops each one.
+  const servers = [];
+  const stopAll = () => Promise.all(servers.map(s => s.stop()));
   const onSignal = sig => {
-    if (stopping) { if (stub) stub.stop().finally(() => process.exit(130)); else process.exit(130); return; }
+    if (stopping) { stopAll().finally(() => process.exit(130)); return; }
     stopping = true;
     log(`eval_driver: ${sig}: no new rollout starts; waiting for running rollouts to finish`);
   };
   const signals = inject.exec ? [] : ['SIGINT', 'SIGTERM'];
   for (const s of signals) process.on(s, onSignal);
   try {
-    // The stub server starts on the first stub rollout, so a rerun with nothing to run spawns nothing.
-    let stubStart = null;
-    const stubUrl = async () => {
-      stubStart ??= startStub(log).then(s => { stub = s; return s; });
-      return (await stubStart).url;
-    };
+    // The stub server and the proxy start on the first rollout that needs them, so a rerun with nothing to run
+    // spawns nothing. One proxy serves each upstream and pace.
+    const register = server => { servers.push(server); };
+    const stub = memoStart(() => startStub(log, register));
+    const stubUrl = async () => (await stub({})).url;
+    const proxy = memoStart(opts => startProxy(log, register, opts));
+    const proxyUrl = async (model, opts) => (await proxy(opts)).url;
+    const fake = Boolean(inject.exec || inject.io);
     const io = { run, wslBash, keptRoot, ...(inject.io ?? {}) };
     const quiet = plan.holdout.size > 0;
     const claude = claudeExec(log, io, quiet);
-    const openai = openaiExec(log, io.stubUrl ?? stubUrl, io, quiet);
+    // An injected io that leaves out proxyUrl must never start a real proxy.
+    const noProxy = async () => { throw new Error('the injected io has no proxyUrl'); };
+    const openai = openaiExec(log, io.stubUrl ?? stubUrl, io.proxyUrl ?? (fake ? noProxy : proxyUrl), io, quiet);
     const exec = inject.exec ?? ((item, ctx) => (item.model.harness === 'claude' ? claude(item, ctx) : openai(item, ctx)));
-    const fake = Boolean(inject.exec || inject.io);
     const result = await runPlan(plan, {
       unit, concurrency: args.concurrency, log, exec,
       shouldStop: () => stopping,
@@ -880,13 +1130,14 @@ export async function main(argv, inject = {}) {
       sweepUnit: fake ? async () => ({ label: 0, vf: 0 }) : makeSweepUnit(unit, log),
       ...(inject.runDeps ?? {}),
     });
-    if (result.rateCapped) return 1;
+    if (result.quotaExhausted) return QUOTA_EXIT;
+    if (result.rateCapped || result.gateStopped) return 1;
     return result.failed === 0 && result.done === result.total ? 0 : 1;
   } catch (e) {
     err(`eval_driver: ${e.message}`);
     return 1;
   } finally {
-    if (stub) await stub.stop();
+    await stopAll();
     for (const s of signals) process.off(s, onSignal);
   }
 }

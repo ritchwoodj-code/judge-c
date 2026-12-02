@@ -1,0 +1,11 @@
+note,c1,c2,c3,c4,c5,source
+T01,1,1,1,1,1,"rule-set gold, pending Joseph spot-check"
+T02,0,1,1,1,1,"rule-set gold, pending Joseph spot-check"
+T03,1,0,1,1,1,"rule-set gold, pending Joseph spot-check"
+T04,1,1,0,1,1,"rule-set gold, pending Joseph spot-check"
+T05,1,1,1,0,1,"rule-set gold, pending Joseph spot-check"
+T06,1,1,1,1,0,"rule-set gold, pending Joseph spot-check"
+T07,0,1,1,1,1,"rule-set gold, pending Joseph spot-check"
+T08,1,1,1,1,0,"rule-set gold, pending Joseph spot-check"
+T09,0,1,0,1,1,"rule-set gold, pending Joseph spot-check"
+T10,1,1,1,0,1,"rule-set gold, pending Joseph spot-check"

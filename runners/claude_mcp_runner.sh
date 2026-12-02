@@ -33,6 +33,9 @@
 #   MCP_SERVER_JSON  {"name","command","args","env"} for the one MCP server. The name matches
 #                ^[a-z][a-z0-9_]{0,31}$, command is a non-empty string, args is a string list and env maps
 #                strings to strings. Unset, the runner uses the toy server. A bad value exits 64.
+#   ANTHROPIC_BASE_URL  kept only when it is exactly https://api.anthropic.com, the one allowlisted value. The
+#                runner unsets every other value, and always unsets ANTHROPIC_API_URL, ANTHROPIC_MODEL,
+#                ANTHROPIC_SMALL_FAST_MODEL, the Bedrock and Vertex base URLs and CLAUDE_CODE_USE_BEDROCK/VERTEX.
 #   RUNNER_ACCOUNT_EMAIL  one more leak pattern, used only when ~/.claude.json names no account
 #                email. The runner hands the email to the extractor by env, never to the CLI,
 #                and never writes it to a file.
@@ -171,6 +174,11 @@ fi
 
 # The nested run must not inherit the caller's Claude config or the scanners' test override.
 unset CLAUDE_CONFIG_DIR NDA_BANNED_FILE MCP_SERVER_JSON
+# Nor any variable that could send the CLI to another endpoint or model. ANTHROPIC_BASE_URL survives only as the
+# allowlisted Anthropic API URL.
+unset ANTHROPIC_API_URL ANTHROPIC_MODEL ANTHROPIC_SMALL_FAST_MODEL ANTHROPIC_BEDROCK_BASE_URL ANTHROPIC_VERTEX_BASE_URL \
+  CLAUDE_CODE_USE_BEDROCK CLAUDE_CODE_USE_VERTEX
+if [ "${ANTHROPIC_BASE_URL:-}" != "https://api.anthropic.com" ]; then unset ANTHROPIC_BASE_URL; fi
 export ENABLE_CLAUDEAI_MCP_SERVERS=false DISABLE_AUTOUPDATER=1
 export TEMP="$RUN_TMP_W" TMP="$RUN_TMP_W" TMPDIR="$RUN_TMP"
 

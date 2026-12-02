@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<desc>Judge-C video card model-passes, full card. Text comes from the scene files.</desc>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('../fonts/BricolageGrotesque.ttf'); font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('../fonts/DMSans.ttf'); font-display: swap; }
+</style>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<rect width="1920" height="1080" fill="#fdf8ee"/>
+<rect width="1920" height="1080" filter="url(#grain)" opacity="0.05"/>
+<rect x="96" y="355" width="8" height="246" fill="#D4900A"/>
+<text x="136" y="456" font-family="'Bricolage Grotesque', sans-serif" font-size="112" font-weight="700" fill="#1a1a1a" letter-spacing="-0.02em" data-line="1">Opus 199, Sonnet 191,</text>
+<text x="136" y="579" font-family="'Bricolage Grotesque', sans-serif" font-size="112" font-weight="700" fill="#1a1a1a" letter-spacing="-0.02em" data-line="1">Haiku 179 of 200</text>
+</svg>

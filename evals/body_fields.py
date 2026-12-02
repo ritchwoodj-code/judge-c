@@ -7,7 +7,7 @@ Usage (from the repo root):
 The kept root holds one folder per launch, U-full-<model>-<task>-<rollout>-<YYYYMMDD-HHMMSS>, each
 with raw/transcript.jsonl (Claude Code stream-json). The latest stamp wins per rollout. Every
 api_post tool_use in that transcript is read once per tool_use id; its body may be an object or a
-JSON string. The route comes from the @app.post decorators in app/main.py, and the declared fields
+JSON string. The route comes from the POST routes of the v1 app's route table, and the declared fields
 come from the pydantic model_fields of each route's body model, imported read-only from
 judge_c_construction.app.main. The app's pydantic models ignore undeclared fields, so an undeclared
 key never reaches the database or the grader.
@@ -15,12 +15,13 @@ key never reaches the database or the grader.
 Each public rollout in <runs-root>/status.json gets one CSV row per route it posted to, or one row
 with route `none` when it posted nothing. The script exits 1, and writes no CSV, when a rollout has
 no transcript, when its api_post count differs from the api_post lines in its tools.jsonl, when a
-body is neither an object nor a JSON object string, or when a post hits no @app.post route. The CSV
+body is neither an object nor a JSON object string, or when a post hits no POST route. The CSV
 holds no paths.
 """
 
 import argparse
 import csv
+import inspect
 import io
 import json
 import re
@@ -31,14 +32,25 @@ from judge_c_construction.app import main as app_main
 
 REPO = Path(__file__).resolve().parents[1]
 LAUNCH_RX = re.compile(r"^U-full-(claude-[a-z]+-\d+-\d+)-(T\d\d-\d+)-(\d+)-(\d{8}-\d{6})$")
-POST_RX = re.compile(r'@app\.post\("([^"]+)"[^)]*\)\s*\n\s*def \w+\([^)]*\bbody: (\w+)\)')
 HEADER = ["model", "task", "rollout", "score", "route", "posts", "posts_with_undeclared", "undeclared_keys"]
 
 
 def route_models():
-    """{route label: body model name} from the @app.post decorators in app/main.py."""
-    source = Path(app_main.__file__).read_text(encoding="utf-8")
-    return {re.sub(r"\{[^}]+\}", "{id}", path): model for path, model in POST_RX.findall(source)}
+    """{route label: body model name} for the POST routes of the v1 app (no write contract, no faults).
+
+    The routes come from the app's own route table, so they follow app/main.py however it registers them.
+    """
+    app = app_main.create_app(contract=None, faults=None)
+    out = {}
+    for route in app.routes:
+        if "POST" not in (getattr(route, "methods", None) or ()):
+            continue
+        body = inspect.signature(route.endpoint).parameters.get("body")
+        if body is not None:
+            # app/main.py postpones annotations, so the body model arrives as its name.
+            ann = body.annotation
+            out[re.sub(r"\{[^}]+\}", "{id}", route.path)] = ann if isinstance(ann, str) else ann.__name__
+    return out
 
 
 def declared_fields():

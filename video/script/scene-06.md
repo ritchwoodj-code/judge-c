@@ -1,21 +1,12 @@
-# Scene 06: The sandbox and the tools
+# Scene 06: Show, the environment
 
-I give the agent a small document-control app inside a Docker container.
-The agent reaches that app through five tools, and the null harness adds nothing else.
-The tools are read_file, write_file, sql_query, api_get and api_post.
+<!-- V2 the finding beat 2, show. SAY is read word for word, one sentence per row. Webcam PiP sits bottom-right unless SHOW says webcam full frame. Sources cite the public repo. -->
 
-The app keeps its records in tables that a real project office would recognize.
-It holds sheets, rooms, room renumbering, equipment, doors, hardware sets and fire alarm devices.
-It also holds spec requirements, submittals, RFIs, addenda, change orders and closeout documents.
-
-I split the data so the agent can't skip the hard path.
-The sql_query tool opens a read-only connection that reaches the export tables only.
-The agent reads the live records only through api_get, one page at a time.
-I set the page size as a knob, so a long task needs many calls.
-
-I also inject faults from a seeded schedule, the way a real server misbehaves.
-The API sometimes returns a 429 with a Retry-After header, and sometimes a 500.
-Each fault-tier task also serves one stale read that the agent must catch.
-
-The container's network policy denies every connection out of the sandbox.
-The agent can't look anything up online, so it must work from the project records alone.
+| SAY | SHOW | SOURCE |
+|---|---|---|
+| Judge-C is a Dockerized document-control app with 5 tools for the agent. | diagram:judge-c-env, container box with five tool arrows (point: left) | README.md (intro paragraph); REPORT.md#environment |
+| Those tools are all it gets. | diagram:judge-c-env, the five tool names | REPORT.md#environment |
+| The agent reads and writes files, queries a read-only database, and reads and posts to a paged API. | diagram:judge-c-env, tool arrows labeled one at a time | REPORT.md#environment |
+| The network is locked, so the agent can't look anything up. | diagram:judge-c-env, crossed-out globe outside the container wall | REPORT.md#environment |
+| A deterministic Python grader scores each task, and only exactly 1.0 counts as a pass. | diagram:judge-c-env, grader box "pass = exactly 1.0" | `evals/full/summary.json#pass_rule` |
+| Three models ran every public task five times. | doc:REPORT.md#results, models table | `evals/full/summary.json#models`, `evals/full/summary.json#rollouts_per_task` |

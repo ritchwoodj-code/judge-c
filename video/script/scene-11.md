@@ -1,26 +1,13 @@
-# Scene 11: Run it yourself
+# Scene 11: Proof, reading the results
 
-You can run Judge-C on your own machine with free public tools.
-I install it inside WSL Ubuntu with Python and a user-level uv, and I never need sudo.
+<!-- V3 run it beat 3, proof. SAY is read word for word, one sentence per row. Webcam PiP sits bottom-right unless SHOW says webcam full frame. Sources cite the public repo. -->
 
-```
-cd environments/judge_c_construction
-uv sync
-uv run pytest tests
-```
-
-I then run the preflight report from the repo root with this one command.
-
-```
-uv run --project tools/preflight python -m judgec_preflight report
-```
-
-You run a local evaluation with vf-run and the Docker runtime.
-You fill in your own model, your task count and your rollout count.
-
-```
-vf-run judge-c-construction -m <model> -n <tasks> -r <rollouts> --env.agent.runtime.type docker
-```
-
-That runtime flag matters, because vf-run picks the prime runtime when you leave it out.
-The local run uses the null harness, so the agent gets only the five Judge-C tools.
+| SAY | SHOW | SOURCE |
+|---|---|---|
+| A separate runner made my published runs, and a script built each table from them. | doc:README.md#results, first paragraph | README.md#results |
+| This table counts passes for each model, out of 200 public rollouts. | doc:REPORT.md#results, models table (point: left) | `evals/full/summary.json#models.*.n` |
+| A pass means a score of exactly 1.0. | card:pass-rule "pass = score of exactly 1.0" | `evals/full/summary.json#pass_rule` |
+| Anything less is a fail. | card:pass-rule, second line "anything less = fail" | `evals/full/summary.json#pass_rule` |
+| That's 199 passes for Opus, 191 Sonnet and 179 Haiku. | card:model-passes "Opus 199, Sonnet 191, Haiku 179 of 200" | `evals/full/summary.json#models.*.passes` |
+| The template table shows where models split, and T08 is the widest gap. | doc:REPORT.md#results, template table, T08 row highlighted | `evals/full/summary.json#templates.T08` |
+| The holdout results stay aggregate per model, and the holdout seeds stay private. | doc:README.md#results, holdout paragraph | README.md#results; README.md#holdout |

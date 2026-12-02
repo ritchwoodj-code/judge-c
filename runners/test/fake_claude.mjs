@@ -25,10 +25,14 @@ const mcp = JSON.parse(mcpArg.trim().startsWith('{') ? mcpArg : fs.readFileSync(
 let credKeys = null;
 try { credKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(cfgDir, '.credentials.json'), 'utf8'))); } catch { credKeys = null; }
 
+// The variables that could send the CLI to another endpoint or model; the runner must clear them.
+const REDIRECT_VARS = ['ANTHROPIC_BASE_URL', 'ANTHROPIC_API_URL', 'ANTHROPIC_MODEL', 'ANTHROPIC_SMALL_FAST_MODEL',
+  'ANTHROPIC_BEDROCK_BASE_URL', 'ANTHROPIC_VERTEX_BASE_URL', 'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX'];
 fs.appendFileSync(process.env.FAKE_RECORD, JSON.stringify({
   argv, cwd: process.cwd(), stdinIsNull: fs.fstatSync(0).isCharacterDevice(), cwdEntries: fs.readdirSync(process.cwd()), mcp, credKeys,
   cfgFiles: fs.readdirSync(cfgDir).sort(),
-  env: { CLAUDE_CONFIG_DIR: cfgDir, ENABLE_CLAUDEAI_MCP_SERVERS: process.env.ENABLE_CLAUDEAI_MCP_SERVERS, DISABLE_AUTOUPDATER: process.env.DISABLE_AUTOUPDATER, NDA_BANNED_FILE: process.env.NDA_BANNED_FILE ?? null, RUNNER_ACCOUNT_EMAIL: process.env.RUNNER_ACCOUNT_EMAIL ?? null },
+  env: { CLAUDE_CONFIG_DIR: cfgDir, ENABLE_CLAUDEAI_MCP_SERVERS: process.env.ENABLE_CLAUDEAI_MCP_SERVERS, DISABLE_AUTOUPDATER: process.env.DISABLE_AUTOUPDATER, NDA_BANNED_FILE: process.env.NDA_BANNED_FILE ?? null, RUNNER_ACCOUNT_EMAIL: process.env.RUNNER_ACCOUNT_EMAIL ?? null,
+    ...Object.fromEntries(REDIRECT_VARS.map(k => [k, process.env[k] ?? null])) },
 }) + '\n');
 
 const check = process.env.FAKE_CHECK || 'CLEAN';

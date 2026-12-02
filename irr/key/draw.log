@@ -1,0 +1,18 @@
+SEED 63
+NOTES 40 drawn of 600
+STRATUM claude-haiku-5-5 easy: 5 drawn of 60
+STRATUM claude-haiku-5-5 hard: 5 drawn of 60
+STRATUM claude-haiku-5-5 medium: 4 drawn of 80
+STRATUM claude-opus-5-5 easy: 4 drawn of 60
+STRATUM claude-opus-5-5 hard: 5 drawn of 60
+STRATUM claude-opus-5-5 medium: 5 drawn of 80
+STRATUM claude-sonnet-5-5 easy: 4 drawn of 60
+STRATUM claude-sonnet-5-5 hard: 4 drawn of 60
+STRATUM claude-sonnet-5-5 medium: 4 drawn of 80
+REDACTED 0 model names
+CRITERIA, each graded 0 or 1:
+c1 names each conflict by ID
+c2 cites the table or row evidence
+c3 states the required action
+c4 makes no claim the data doesn't support
+c5 is addressed to the correct party

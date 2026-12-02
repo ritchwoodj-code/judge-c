@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<desc>Judge-C video diagram judge-c-env-3: files labeled.</desc>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('../fonts/BricolageGrotesque.ttf'); font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('../fonts/DMSans.ttf'); font-display: swap; }
+</style>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<rect width="1920" height="1080" fill="#fdf8ee"/>
+<rect width="1920" height="1080" filter="url(#grain)" opacity="0.05"/>
+<rect x="96" y="322" width="200" height="340" rx="8" fill="#fdf8ee" stroke="#1a1a1a" stroke-width="3"/>
+<text x="196" y="507" font-family="'Bricolage Grotesque', sans-serif" font-size="44" font-weight="700" fill="#1a1a1a" text-anchor="middle">Agent</text>
+<rect x="600" y="196" width="560" height="500" rx="8" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+<text x="632" y="254" font-family="'Bricolage Grotesque', sans-serif" font-size="40" font-weight="700" fill="#1a1a1a">Document-control app</text>
+<text x="632" y="294" font-family="'DM Sans', sans-serif" font-size="28" font-weight="400" fill="#5a5248">Docker container</text>
+<rect x="700" y="342" width="420" height="80" rx="8" fill="#fdf8ee" stroke="#1a1a1a" stroke-width="3"/>
+<text x="910" y="393" font-family="'DM Sans', sans-serif" font-size="32" font-weight="500" fill="#1a1a1a" text-anchor="middle">Workspace files</text>
+<g data-role="tool-arrow"><line x1="304" y1="352" x2="676" y2="352" stroke="#1a1a1a" stroke-width="4"/><polygon points="692,352 676,344 676,360" fill="#1a1a1a"/></g>
+<text x="320" y="340" font-family="'DM Sans', sans-serif" font-size="26" font-weight="500" fill="#1a1a1a">read_file</text>
+<g data-role="tool-arrow"><line x1="304" y1="412" x2="676" y2="412" stroke="#1a1a1a" stroke-width="4"/><polygon points="692,412 676,404 676,420" fill="#1a1a1a"/></g>
+<text x="320" y="400" font-family="'DM Sans', sans-serif" font-size="26" font-weight="500" fill="#1a1a1a">write_file</text>
+<g data-role="tool-arrow"><line x1="304" y1="492" x2="676" y2="492" stroke="#1a1a1a" stroke-width="4"/><polygon points="692,492 676,484 676,500" fill="#1a1a1a"/></g>
+<text x="320" y="480" font-family="'DM Sans', sans-serif" font-size="26" font-weight="500" fill="#1a1a1a">sql_query</text>
+<g data-role="tool-arrow"><line x1="304" y1="572" x2="676" y2="572" stroke="#1a1a1a" stroke-width="4"/><polygon points="692,572 676,564 676,580" fill="#1a1a1a"/></g>
+<text x="320" y="560" font-family="'DM Sans', sans-serif" font-size="26" font-weight="500" fill="#1a1a1a">api_get</text>
+<g data-role="tool-arrow"><line x1="304" y1="632" x2="676" y2="632" stroke="#1a1a1a" stroke-width="4"/><polygon points="692,632 676,624 676,640" fill="#1a1a1a"/></g>
+<text x="320" y="620" font-family="'DM Sans', sans-serif" font-size="26" font-weight="500" fill="#1a1a1a">api_post</text>
+</svg>

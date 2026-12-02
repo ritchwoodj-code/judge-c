@@ -1,0 +1,197 @@
+# Hub smoke, PLAN row 1.4 (local smoke per decision #12). No model was called.
+# Installs the published Hub package judge-c/judge-c-construction@0.1.0 into a fresh uv venv in WSL,
+# with the prime CLI pinned as in README (uvx --from prime==0.21.0) and run under an empty HOME
+# (no stored login, no API key), then runs one vf-run rollout (-n 1 -r 1) with
+# --env.agent.runtime.type docker and the null harness against the local scripted stub server
+# (environments/spike/stub_server.py + runners/stub/noop-script.json). The stub answers every
+# chat call with no tool calls, so reward 0.000 is the expected result for a noop agent.
+# Docker image: the installed package's taskset.IMAGE = judge-c-construction:dev, built locally from
+# environments/judge_c_construction/image/Dockerfile before this run; it is not pulled from a registry.
+# Container cap: --env.agent.runtime.cpu 2 --env.agent.runtime.memory 2 (2 CPUs, 2 GB).
+# Paths: <work> = the temp work folder under the WSL home (venv, out, shim), deleted after the run;
+# <repo> = the judge-c checkout; <port> = the ephemeral stub port. The temp venv was removed after.
+#
+== date: 2026-12-02T14:19:18Z
+== host: WSL 6.6.87.2, uv 0.13.8 (x86_64-unknown-linux-gnu), Docker version 29.4.0, build 9d7ad9f
+$ uv venv --quiet --python 3.12 <work>/venv
+[exit 0]
+== prime runs with HOME=<work>/home (no ~/.prime config, no PRIME_API_KEY in env: 0)
+$ uvx --from prime==0.21.0 prime env install judge-c/judge-c-construction@0.1.0 --plain
+   Building gitignore-parser==0.1.13
+Downloading cryptography (4.7MiB)
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading botocore (16.7MiB)
+Downloading pyqwest (5.5MiB)
+      Built gitignore-parser==0.1.13
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded cryptography
+ Downloaded pyqwest
+ Downloaded botocore
+Installed 50 packages in 170ms
+Resolving 1 environment...
+✓ Found judge-c/judge-c-construction@0.1.0
+
+Installing 1 environment...
+
+Installing judge-c/judge-c-construction@0.1.0 with uv...
+Command: uv pip install --python <work>/venv/bin/python -P judge_c_construction judge_c_construction==0.1.0 --extra-index-url https://hub.primeintellect.ai/judge-c/judge-c-construction/install/simple/ --exclude-newer-package judge_c_construction=false
+Using Python 3.12.3 environment at: venv
+Resolved 97 packages in 9.83s
+Downloading openai-harmony (2.8MiB)
+Downloading aiohttp (1.8MiB)
+Downloading anthropic (2.7MiB)
+Downloading openai (1.6MiB)
+Downloading pillow (6.8MiB)
+Downloading kernels (2.5MiB)
+Downloading sympy (6.0MiB)
+Downloading numpy (15.0MiB)
+Downloading transformers (13.1MiB)
+Downloading hf-xet (4.1MiB)
+Downloading tiktoken (1.1MiB)
+Downloading tokenizers (3.2MiB)
+ Downloaded tiktoken
+ Downloaded openai
+ Downloaded aiohttp
+ Downloaded kernels
+ Downloaded anthropic
+ Downloaded openai-harmony
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded sympy
+ Downloaded pillow
+ Downloaded transformers
+ Downloaded numpy
+Prepared 61 packages in 2.27s
+Installed 97 packages in 166ms
+ + aiofiles==25.1.0
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anthropic==2.16.0
+ + antlr4-python3-runtime==4.13.2
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + connectrpc==0.11.1
+ + cryptography==51.0.0
+ + distro==1.9.0
+ + docstring-parser==0.18.0
+ + fastapi==0.165.0
+ + filelock==4.3.2
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + gepa==0.1.4
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpcore2==2.17.0
+ + httpx==0.29.0
+ + httpx2==2.17.0
+ + huggingface-hub==2.5.0
+ + idna==3.20
+ + jinja2==3.1.6
+ + jiter==0.19.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + judge-c-construction==0.1.0
+ + kernels==0.19.1
+ + latex2sympy2-extended==1.11.0
+ + loguru==0.8.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + math-verify==0.9.0
+ + mcp==2.2.0
+ + mcp-types==2.2.0
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + multidict==7.2.1
+ + numpy==2.5.5
+ + openai==2.54.0
+ + openai-harmony==0.0.8
+ + opentelemetry-api==1.45.3
+ + orjson==3.13.0
+ + packaging==26.4
+ + pillow==13.0.0
+ + prime-pydantic-config==0.4.3
+ + prime-sandboxes==0.5.21
+ + prime-tunnel==0.1.18
+ + propcache==0.5.4
+ + protobuf==7.36.2
+ + protobuf-py==0.1.1
+ + protobuf-py-ext==0.1.1
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pyqwest==0.15.0
+ + python-multipart==0.0.34
+ + pyyaml==6.0.4
+ + referencing==0.37.0
+ + regex==2026.11.30
+ + renderers==0.2.0
+ + requests==2.34.2
+ + rich==15.0.0
+ + rpds-py==2026.9.1
+ + safetensors==0.8.0
+ + shellingham==1.5.4
+ + sniffio==1.3.1
+ + sse-starlette==3.7.1
+ + starlette==1.10.0
+ + sympy==1.14.0
+ + tenacity==9.2.1
+ + tiktoken==0.14.0
+ + tokenizers==0.23.3
+ + tomli==2.5.0
+ + tomli-w==1.2.0
+ + tomlkit==0.15.3
+ + tqdm==4.70.1
+ + transformers==5.25.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+ + verifiers==0.4.1
+ + yarl==1.25.1
+
+✓ Successfully installed judge-c/judge-c-construction@0.1.0
+
+Use in Python:
+  from verifiers import load_environment
+  env = load_environment('judge-c-construction')
+
+Installed 1 environment:
+✓ judge-c/judge-c-construction@0.1.0
+[exit 0]
+judge-c-construction      0.1.0
+verifiers                 0.4.1
+$ python -c 'import importlib.metadata as m; ...'
+judge-c-construction 0.1.0
+verifiers 0.4.1
+module file: <work>/venv/lib/python3.12/site-packages/judge_c_construction/__init__.py
+$ python environments/spike/stub_server.py --port 0 --script runners/stub/noop-script.json &
+stub listening on 127.0.0.1:<port>
+(docker on PATH is a shim that adds --label judge-c-unit=hub-smoke-1-4 to every docker run)
+$ vf-run judge-c-construction -m stub/scripted -n 1 -r 1 --client.base-url http://127.0.0.1:<port>/v1 --client.api-key-var SMOKE_STUB_KEY --env.agent.harness.id null --env.agent.runtime.type docker --env.agent.runtime.cpu 2 --env.agent.runtime.memory 2 -o <work>/out
+06:19:49    INFO rollout start: id=51f1ec2f9f114f0caf2e0b757606e9a4 task=0 harness=null runtime=docker
+06:19:49    INFO interception up: url=http://127.0.0.1:<port>
+06:19:49    INFO interception pool: 1 server(s), multiplex=32
+06:19:51    INFO docker: started container vf-02162d38d22e42d9a968870e9ac48e7f (image=judge-c-construction:dev)
+06:20:28    INFO tool server 'judge_c_tools' ready
+06:20:35    INFO rollout done: id=51f1ec2f9f114f0caf2e0b757606e9a4 task=0 reward=0.000 turns=1 stop=agent_completed
+06:20:35    INFO interception down: url=http://127.0.0.1:<port>
+1/1 episodes ok, mean reward 0.000: <work>/out/judge-c-construction--stub--scripted--null--9a57ed12
+[exit 0]
+== stub requests served: 1 stderr lines
+episodes line: 1/1 episodes ok, mean reward 0.000: <work>/out/judge-c-construction--stub--scripted--null--9a57ed12
+containers left with label judge-c-unit=hub-smoke-1-4: 0
+HUB SMOKE PASS

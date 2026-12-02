@@ -2,6 +2,46 @@
 
 This file follows the Keep a Changelog format, and Judge-C uses semantic versioning.
 
+## [1.2.0] - 2026-12-02
+
+### Added
+
+- The board predictor: `docs/predictor.md` and `evals/predictor/accuracy.json`, plus "The board predictor" sections in `README.md` and `REPORT.md`. It tracks the board's Claude scores and does not predict its non-Claude model.
+- Analysis outputs: `evals/passk.md`, `evals/passk.csv`, `evals/tool-scores.csv`, `evals/difficulty.md`, `evals/long-horizon.md`, `evals/chart.svg` with `evals/chart.py`, and the preflight calibration in `evals/preflight/calibration.md` with `evals/calibration.py`.
+- The run cost tables `evals/cost.md` and `evals/costs.csv`. They list token counts and list-price cost per model.
+- The IRR kit: note and packet builders (`irr/notes.py`, `irr/packets.py`), the rater harness `irr/raters.py`, the written rule set `irr/rules/joseph-rule-set.md`, the rule-set grades `irr/grades/rater-j.json` with the spot-check sheet `irr/grades/joseph-spotcheck.md`, and the trainer gold set `irr/calibration/gold.csv` with `irr/calibration/gold-basis.md`.
+- The failure taxonomy labels for every failed rollout in `taxonomy/`.
+- Reproduction logs: `validation/reproduce-v1.0.0.log` (clean clone of v1.0.0) and `validation/reproduce-pinned-d72d907.log` (digest-pinned image), plus `validation/nda-scan.log`.
+- `evals/hub-smoke.log`: the Prime Hub package installs with no login and runs one task against a local stub.
+- The Gemini harness code (`runners/gemini_proxy.py`, `runners/quota_loop.mjs`) and its plan files `evals/pilot/gemini-pilot.json` and `evals/full/full-gemini.json`. No Gemini run results ship in this release.
+- The video kit in `video/`: the layout `video/VIDEO-DESIGN.md`, title cards, diagrams, terminal tapes, the teleprompter and `video/gate-check.mjs`.
+
+### Changed
+
+- The task image pins its base by digest: `python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b`.
+- `README.md#run` adds the Hub install command and the task-image build step.
+- The Prime Hub package `judge-c-construction` moves to 0.1.1, built from this release.
+- `CITATION.cff` and the README badge cite the Zenodo concept DOI 10.5281/zenodo.24735717, which always resolves to the latest version. `CITATION.cff` and `.zenodo.json` add the Software Heritage snapshot `swh:1:snp:74ba98d00ec041ac7032dceced8a05e87d7c0b24`, which archives the public repository through 1.1.2. `CITATION.cff` moves to version 1.2.0.
+- `JudgeCTasksetConfig.holdout_manifest` loads the holdout tasks from a private seed file, and the loaded task names carry no seed. The public tasks and their grading are unchanged.
+- `video/script/v2.md` is renamed `video/script/v2.v-old.md` and kept as the earlier full V2 draft. The per-beat scene files replace it.
+- `runners/eval_driver.mjs` refuses holdout plans whose output root sits outside the private folder, and refuses the holdout for non-Claude harnesses.
+
+## [1.1.2] - 2026-12-01
+
+### Added
+
+- `.zenodo.json` gives Zenodo one record license, Apache-2.0, and its description keeps the CC-BY-4.0 data license. Zenodo archived this release as 10.5281/zenodo.24735718.
+
+### Changed
+
+- `CITATION.cff` moves to version 1.1.2. This release has no code or data changes from 1.1.0.
+
+## [1.1.1] - 2026-12-01
+
+### Known issues
+
+- Zenodo couldn't archive this release and stopped with "Citation metadata load failed." because `CITATION.cff` lists two licenses. Version 1.1.2 supersedes it. This release has no code or data changes from 1.1.0.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

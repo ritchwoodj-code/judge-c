@@ -1,0 +1,10 @@
+check setup: PASS, ref d72d907, run 20261202163414-71874, unit label judge-c-unit=judge-c-reproduce, 22 GB free on C:, 947 GB free on /tmp
+check clone: PASS, commit d72d907f6f4e4a412936c90f5951f1ced3b9874f, uncommitted source changes are excluded (18 paths)
+check uv-lock: PASS, uv sync --frozen and uv lock --check, uv.lock sha256 3090d5b608df6073f1901f930f6fe910bc2fdd8bdda10a93936e1d51bf7eccce
+check image: PASS, built sha256:25bdfe92bb49d875cb286b178a392601a0f256ed6c916e31f2bec3a485bba466, base image python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b is pinned by digest
+check manifest: PASS, regenerated sha256 4ae962c015444b2d479cb2c8d7f361aefa249f87c5bc1db1199e161ba1ddf756, committed 4ae962c015444b2d479cb2c8d7f361aefa249f87c5bc1db1199e161ba1ddf756, 40 public rows
+holdout: not checked, the 10 holdout rows need private seeds
+check validation: PASS, 21 counts match: answers 49, good 29, bad 20, after the fixes 29/0/0/20 with 0 misses, first run 18/2/2/18 with 4 misses, added cases 9, fixes 3 (first-run scores come from the committed results-before.json), report.md matches byte for byte
+check docker-gold: PASS, gold 2 of 2 valid, noop 2 of 2 valid, 8 of 8 container runs used the rebuilt image
+check leftovers: PASS, no container, image tag or work folder remains
+REPRODUCE PASS d72d907f6f4e4a412936c90f5951f1ced3b9874f (public rows only)

@@ -1,37 +1,13 @@
-# Scene 03: My method, M1 to M8
+# Scene 03: Proof, measured accuracy
 
-I follow eight steps every time I build an evaluation task.
-A good task lets a careful expert get it fully right, and a trick never decides it.
+<!-- V1 the predictor, beat 3, proof. SAY is read word for word, one sentence per row. Webcam PiP sits bottom-right unless SHOW says webcam full frame. Predictor numbers cite evals/predictor/accuracy.json, which Joseph confirmed in writing on 2 Dec 2026. -->
 
-My first step, M1, starts from data that anyone may inspect and reuse.
-Judge-C uses only public-domain or synthetic data, and the generator builds every task from a seed.
-The generator also stamps a canary GUID into every data file, so I can spot leaked data later.
-
-My second step, M2, screens each task against cheap shortcuts before I spend effort on it.
-Preflight grades an untouched copy of each task, and that copy must score under one fifth.
-Preflight also runs four shortcut solvers, and none of them may reach a perfect score.
-One of those solvers hunts file paths, API routes and tables for a leaked answer key.
-
-My third step, M3, puts the hard part where the agent must join facts across sources.
-In Judge-C the crux is reconciliation across tables, never a single lookup in one table.
-Template T01, for example, holds an access-panel submittal against the equipment schedule, room finish schedule and ceiling plans.
-
-My fourth step, M4, builds the answer key before any model ever sees the task.
-The generator writes a truth file beside every task, and my oracle solves every template.
-Preflight runs that oracle on a copy of each task, and it must score exactly one.
-
-My fifth step, M5, scores each fact with a deterministic check that needs no judgment call.
-My grader uses exact fractions, and it compares every price as whole cents.
-Each check makes one decision, so one error costs the agent exactly one check.
-
-My sixth step, M6, tests each task through the exact access the agent will have.
-The agent gets five tools, and the null harness gives it nothing beyond those tools.
-I run several rollouts per task, because one rollout can mislead me.
-
-My seventh step, M7, changes the task to change its difficulty and leaves the grader alone.
-Knobs in the generator set each difficulty tier, and harder knobs go into a new version.
-I change the grader only to fix a correctness bug that a validation case proves.
-
-My eighth step, M8, backs every claim with evidence and reads back every saved file.
-My validation report grades good answers and bad answers with the same Judge-C grader.
-I reread each file after every write, because a missing error message proves nothing.
+| SAY | SHOW | SOURCE |
+|---|---|---|
+| Across 14 checks, my score missed the board's main model by 11.9 points on average. | card:predictor-mae "Missed by 11.9 points on average, across 14 checks" (point: left) | `evals/predictor/accuracy.json#headline.n`, `evals/predictor/accuracy.json#headline.mae` |
+| When I scored under 50, the board averaged about 7 above me. | card:in-range-count "When I scored under 50: the board about 7 above me" | `evals/predictor/accuracy.json#headline_bias_in_range.mean_e` |
+| That isn't statistically significant. | card:in-range-count, second line "not statistically significant" | `evals/predictor/accuracy.json#headline_bias_in_range.sign_p` |
+| On 9 of my 12 scores under 50, the board was below me or within 15 above. | card:local-line-coverage "Under 50: the board below me or within 15 above, on 9 of 12" | `evals/predictor/accuracy.json#headline_bias_in_range.n`, `evals/predictor/accuracy.json#headline_bias_in_range.margin_p75`, `evals/predictor/accuracy.json#headline_bias_in_range.margin_coverage` |
+| My call on whether the board would land under 50 was right 11 of 14 times. | card:call-vs-baseline "Call on board under 50: right 11 of 14" | `evals/predictor/accuracy.json#headline.agreement`, `evals/predictor/accuracy.json#headline.n` |
+| Always guessing under 50 was right 11 of 14 too, so no edge. | card:call-vs-baseline, second line "Always guess under 50: right 11 of 14, so no edge" | `evals/predictor/accuracy.json#headline.base_rate`, `evals/predictor/accuracy.json#headline.mcnemar.p_exact` |
+| It doesn't predict the board's second model family, missing by 34.5 on average. | card:blind-spot "Second model family: not predicted, missed by 34.5 on average" (point: left) | `evals/predictor/accuracy.json#blind_spot.mae` |

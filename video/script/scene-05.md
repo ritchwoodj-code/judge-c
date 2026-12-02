@@ -1,16 +1,11 @@
-# Scene 05: From the finding to the environment
+# Scene 05: Hook, 750 graded runs
 
-I turned that single finding into a template that the generator can repeat many times.
-Template T01 tests whether the reconciliation failure holds across many generated tasks.
+<!-- V2 the finding beat 1, hook. SAY is read word for word, one sentence per row. Webcam PiP sits bottom-right unless SHOW says webcam full frame. Sources cite the public repo. -->
 
-In T01 the agent reviews an access-panel proposal for mechanical terminal units.
-The agent checks that proposal against the equipment schedule, the room finish schedule and the reflected ceiling plans.
-The agent then reports the corrected count, the corrected price and every conflict it found.
-
-The generator builds each T01 task from its own seed, so each task gets its own answers.
-Each seed draws new rooms, new ceiling types and new terminal unit locations.
-A model can't memorize one answer key, because every seed gives it a new one.
-
-My grader scores the count, the price and each conflict as separate checks.
-That way one missed conflict costs the agent exactly one check and nothing more.
-Nine more templates carry the same idea into fire alarm, doors, elevators, pumps and closeout.
+| SAY | SHOW | SOURCE |
+|---|---|---|
+| Joseph Ritchwood here, Marine infantry veteran, MBA, now evaluating AI. | webcam full frame | README.md#author |
+| Judge-C, my public environment, graded 750 runs from three models. | card:graded-runs "750 graded runs, 3 models" (point: left) | `evals/full/summary.json#infra.rollouts` (600 public) plus `evals/full/holdout-summary.json#models.*.n` (3 x 50 holdout) |
+| One template split those models wider than any other, partly because of the app. | doc:REPORT.md#results, template table, T08 row highlighted | `evals/full/summary.json#templates.T08` |
+| I published that finding. | webcam PiP, content area empty | docs/grader.md#t08-field-name-artifact-in-v1 |
+| Then I published the negative result that followed. | webcam PiP, content area empty | CHANGELOG.md#110---2026-11-30 |

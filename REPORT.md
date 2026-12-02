@@ -6,6 +6,7 @@ This report explains how Judge-C works and how a reader can check each part. It 
 
 Joseph Ritchwood built Judge-C and works as an Expert AI Trainer authoring multimodal evaluation tasks.
 Joseph authored 69 evaluation tasks and evaluated 112; 81 reached final QA sign off.
+Of the sign-offs with dated records, half were approved within 2 days of submission.
 Those tasks span 4 projects, 15 occupations and 8 industry sectors.
 Joseph advanced from a pool of 1,000+ contributors to an 11 person multimodal evaluation team.
 Joseph's tasks consistently score below 25% against four leading models inside the target difficulty band.
@@ -15,7 +16,15 @@ A 47 dimension human QC process reviews Joseph's work.
 Joseph served in the USMC as MOS 0351, Infantry Assaultman.
 Joseph was an infantry Squad Leader from Jul 2009 to Aug 2013, Sangin Valley Afghanistan, and led 12 personnel.
 Joseph worked as a Development Instructor (Jun 2019 to Sep 2021: weekly training sessions) and holds an MBA.
-[Joseph's LinkedIn profile](https://www.linkedin.com/in/josephrich1990) holds the source for every number here except the MOS code, which Joseph confirmed himself.
+[Joseph's LinkedIn profile](https://www.linkedin.com/in/josephrich1990) holds the source for every number here except the MOS code and the sign-off timing, which Joseph confirmed himself.
+
+## The board predictor
+
+Joseph built a local predictor that scores a task package before an outside multi-model review board does. With a local read under 50, the board scored those packages 7.2 points higher on average, higher on 7 of 12. A sign test finds that lean not significant (p = 0.549), per [accuracy.json](evals/predictor/accuracy.json).
+
+It estimates the board's strongest Claude model's score (average miss 11.9 points) and does not predict its non-Claude model. That figure comes from [accuracy.json](evals/predictor/accuracy.json).
+
+In Joseph's words, the case files were "built and measured with my predictor; it read them over my bar; published as measured." The method, the full accuracy numbers and the selection effects live in [docs/predictor.md](docs/predictor.md).
 
 ## What was built
 
@@ -136,6 +145,27 @@ The Part 1 task averaged 57.8% across 3 valid runs, as [scoring.md](case-files/e
 Every valid run failed rows 10 to 14, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. Every valid run passed rows 1 to 3 and 5 to 9, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. The failed rows need a schedule reconciled against room assignments or a band rule applied to one unit. The rows the model passed are direct reads of the drawings. That finding led to template T01, which tests cross-table reconciliation across many generated tasks.
 
 The file `case-files/expert-task-01/sample-task/blind-run/iteration-log.md` logs every try, including the killed ones and the reason for each kill.
+
+## Realism review
+
+Joseph reviewed 10 public tasks for realism on 17 Nov 2026 at 09:25 PST. He took one task per template, T01 to T10, from [evals/task-manifest.csv](evals/task-manifest.csv). Joseph read each full prompt and rated it Realistic, Mostly or Not realistic.
+
+Joseph rated 7 tasks Realistic, 3 Mostly and 0 Not realistic. The table lists each rating, with the trade and tier from [evals/task-manifest.csv](evals/task-manifest.csv).
+
+| Task | Trade | Tier | Rating |
+|---|---|---|---|
+| T01-1 | Mechanical terminal units | easy | Realistic |
+| T02-3 | Fire alarm | medium | Realistic |
+| T03-5 | All | hard | Realistic |
+| T04-1 | Electrical receptacles | easy | Realistic |
+| T05-2 | Doors and hardware | medium | Mostly |
+| T06-5 | Elevators | hard | Mostly |
+| T07-1 | Pumps | easy | Mostly |
+| T08-2 | All | medium | Realistic |
+| T09-4 | Multi-trade | hard | Realistic |
+| T10-1 | Closeout | easy | Realistic |
+
+Joseph requested no changes to the tasks he rated Mostly. His words were "they look fine to me."
 
 ## Independence
 
