@@ -1,0 +1,23 @@
+{
+  "upload_type": "software",
+  "title": "Judge-C: an AI-evaluation environment for construction document control",
+  "creators": [
+    {
+      "name": "Ritchwood, Joseph"
+    }
+  ],
+  "description": "Judge-C is a public AI-evaluation environment for construction document control. An agent works inside a Dockerized document-control app through 5 tools and completes 50 procedurally generated tasks from 10 templates. A deterministic Python grader scores each result. Code is licensed under Apache-2.0. Data and documentation are licensed under CC-BY-4.0 (see DATA_LICENSE).",
+  "license": "Apache-2.0",
+  "keywords": [
+    "AI evaluation",
+    "agent benchmark",
+    "construction document control"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ritchwoodj-code/judge-c",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
