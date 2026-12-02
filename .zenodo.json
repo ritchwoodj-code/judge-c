@@ -18,12 +18,6 @@
       "identifier": "https://github.com/ritchwoodj-code/judge-c",
       "relation": "isSupplementTo",
       "scheme": "url"
-    },
-    {
-      "identifier": "swh:1:snp:74ba98d00ec041ac7032dceced8a05e87d7c0b24",
-      "relation": "isNewVersionOf",
-      "scheme": "swh"
     }
-  ],
-  "version": "1.2.0"
+  ]
 }

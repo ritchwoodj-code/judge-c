@@ -2,7 +2,18 @@
 
 This file follows the Keep a Changelog format, and Judge-C uses semantic versioning.
 
+## [1.2.1] - 2026-12-02
+
+### Changed
+
+- `.zenodo.json` returns to the 1.1.2 fields, so Zenodo can archive the release. This release has no code or data changes from 1.2.0.
+- `CITATION.cff` moves to version 1.2.1. It still lists the Software Heritage snapshot.
+
 ## [1.2.0] - 2026-12-02
+
+### Known issues
+
+- Zenodo couldn't archive this release and stopped with "Extra metadata load failed." Version 1.2.1 supersedes it.
 
 ### Added
 
