@@ -55,7 +55,7 @@ python irr/raters.py --rater B --notes all --out irr/grades/rater-b.json
 
 Judge A is `claude-sonnet-5-5` through the Claude Code CLI, in an empty folder with no tools and no instruction files. Judge B is `gemini-3.8-flash` on the OpenAI-compatible endpoint, with `gemini-3.6-flash` as the fallback. Judge B reads `GEMINI_API_KEY` from the environment or the Windows user environment and never prints it. Both judges get the same prompt, built from the rule set, the packet and the note. The script needs only the Python standard library. The one-note smoke runs sit in `irr/grades/smoke/`.
 
-The grade file keeps the served model and the fallback flag for each call. The script writes tokens and cost to a private sidecar under `ops/state/irr-usage/` instead, so no public file carries them. Its stdout names the note count and the served models only. Judge B gets no file that `ops/release-allowlist.txt` leaves out, since its free tier may train on what it reads. An older run's grade file still holds them, and `--strip` moves them out with the grades unchanged:
+The grade file keeps the served model and the fallback flag for each call. The script writes tokens and cost to a private sidecar under `ops/state/irr-usage/` instead, so no public file carries them. Its stdout names the note count and the served models only. Judge B gets no file that `ops/release-allowlist.txt` leaves out, since a free tier may train on what it reads. An older run's grade file still holds them, and `--strip` moves them out with the grades unchanged:
 
 ```
 python irr/raters.py --strip irr/grades/rater-b.json
@@ -82,6 +82,46 @@ The script prints Cohen's kappa for each criterion and each of the 3 rater pairs
 The script prints `undefined` instead of a number when either rater used one label only. Such a rater gives kappa nothing to measure, and the raw agreement still prints.
 
 The script exits 2 on a blank grade, a value other than 0 or 1, a repeated note or different note sets. It also refuses one file given for two raters.
+
+## Rubric v2: rebuild, regrade and compare
+
+Rubric v2 gives the judges the task's data rows and adds Joseph's 3 Dec rulings. [disagreements.md](disagreements.md) explains why, and [kappa/before-after.md](kappa/before-after.md) gives the result.
+
+Build the v2 packets in WSL. The script rebuilds each task and refuses to write when any v1 field differs from `packets.json`:
+
+```
+uv run --frozen --project environments/judge_c_construction python -I irr/packets.py --key irr/key/key.csv --data --match-v1 irr/sample/packets.json --out irr/sample/packets-v2.json --work <scratch folder outside the repo>
+```
+
+Run each judge on the v2 rules and packets. Judge B is pinned to one model, so every note gets the same rater:
+
+```
+python irr/raters.py --rater A --notes all --rules irr/rules/joseph-rule-set-v2.md --packets irr/sample/packets-v2.json --out irr/grades/rater-a-v2.json
+python irr/raters.py --rater B --notes all --rules irr/rules/joseph-rule-set-v2.md --packets irr/sample/packets-v2.json --out irr/grades/rater-b-v2.json --model gemini-2.5-flash
+```
+
+The `-v2-nodata` files come from the same commands with `--packets irr/sample/packets.json` and `--out irr/grades/rater-a-v2-nodata.json` or `rater-b-v2-nodata.json`. The `-retest` files rerun v1 unchanged:
+
+```
+python irr/raters.py --rater A --notes all --out irr/grades/rater-a-retest.json
+python irr/raters.py --rater B --notes all --out irr/grades/rater-b-retest.json --model gemini-2.5-flash
+```
+
+Score each set with `kappa.py`:
+
+```
+uv run --frozen --project irr python irr/kappa.py --rater-j irr/grades/rater-j-v2.json --judge-a irr/grades/rater-a-v2.json --judge-b irr/grades/rater-b-v2.json > irr/kappa/v2.log
+uv run --frozen --project irr python irr/kappa.py --rater-j irr/grades/rater-j-v2.json --judge-a irr/grades/rater-a-v2-nodata.json --judge-b irr/grades/rater-b-v2-nodata.json > irr/kappa/v2-nodata.log
+```
+
+Then `irr/retest.py` measures each judge's run-to-run noise, and `irr/compare.py` builds the before and after table:
+
+```
+uv run --frozen --project irr python irr/retest.py --pair "Judge A" irr/grades/rater-a.json irr/grades/rater-a-retest.json --pair "Judge B" irr/grades/rater-b.json irr/grades/rater-b-retest.json
+uv run --frozen --project irr python irr/compare.py --set v1 irr/grades/rater-j.json irr/grades/rater-a.json irr/grades/rater-b.json --set v2-rules-only irr/grades/rater-j-v2.json irr/grades/rater-a-v2-nodata.json irr/grades/rater-b-v2-nodata.json --set v2 irr/grades/rater-j-v2.json irr/grades/rater-a-v2.json irr/grades/rater-b-v2.json
+```
+
+`compare.py` prints one row per criterion and rater pair, a column per set, and the closed and new splits. Rater J's v2 grades come from a blind pass and a recorded diff, in [grades/rater-j-v2-diff.md](grades/rater-j-v2-diff.md).
 
 ## Draw the failure sample
 

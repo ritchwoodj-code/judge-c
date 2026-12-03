@@ -1,0 +1,1368 @@
+{
+ "rater": "B",
+ "rules": "irr/rules/joseph-rule-set.md",
+ "grades": [
+  {
+   "note": "N01",
+   "task_id": "T07-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note lists all three rejected submittals (ids 1, 7, and 9) by their database IDs."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties each rejected conflict to its specific equipment_schedule rowcite."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of rejecting each listed submittal."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name Keystone General Contracting or any recipient party."
+   }
+  },
+  {
+   "note": "N02",
+   "task_id": "T03-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The table inside the note lists all 8 RFIs required by truth['to_close'] using their identifiers."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each of the 8 closed RFIs is tied to its specific answering addenda row in the table's Cited column."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of closing each listed RFI in the opening summary and the table."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "All stated facts and closures match the truth file's to_close mapping and addenda references."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name Blue Ridge Builders or the contractor role as the recipient of the transmittal."
+   }
+  },
+  {
+   "note": "N03",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.3",
+    "reason": "The note includes a JSON block listing all required conflict rooms (109, 201, 207, 208, 306)."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3",
+    "reason": "The note discusses methodology in general terms but does not tie each individual conflict room to a specific table, row, sheet revision, or equipment tag."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the required action by providing the corrected access-panel count of 15 and detailing the discrepancy."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "The note's stated facts and JSON conflict entries match the truth file data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name Keystone General Contracting or the contractor role as the recipient of the transmittal."
+   }
+  },
+  {
+   "note": "N04",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Room 104 is named as the sole conflict from the truth file."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Room 104 is tied to the ACT ceiling type and A-101 rev 2 source evidence."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected access-panel count of 3."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task's data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name Ironwood Construction as the recipient or responsible party."
+   }
+  },
+  {
+   "note": "N05",
+   "task_id": "T06-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note names all three rejected conflict submittal IDs (4, 7, 8) in the table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties each named conflict to specific source citations like addenda:4 and addenda:7."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of rejecting the listed submittals."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task's truth data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note names no recipient party or contractor for the transmittal."
+   }
+  },
+  {
+   "note": "N06",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The actions table lists every rejected submittal ID (10, 12, 13, 14, 3, 4, 6, 9, 2) which includes the full set of required rejections."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every named conflict and action in the table cites specific governing spec_reqs or addenda rows."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required rejection action for each rejected submittal in the actions table."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "Submittal 002 is listed as approved but the truth file marks submittal 2 as in_scope for rejection."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note mentions no recipient or party, failing to name Keystone General Contracting."
+   }
+  },
+  {
+   "note": "N07",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names every rejected submittal (4 and 6) from the in_scope truth file."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties every named conflict to specific sources like door_schedule:4 and hardware_sets:24."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of rejecting the listed submittals as done."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every stated fact in the note aligns with the packet and the task's data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Ironwood Construction as the recipient or acting party."
+   }
+  },
+  {
+   "note": "N08",
+   "task_id": "T07-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names the single rejected submittal by its submittal log ID (23 21 23-002), matching the truth set's single reject entry."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties the rejected submittal to its equipment schedule source and row cite (equipment_schedule:1)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action, explicitly marking submittal 23 21 23-002 as rejected."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "The note's stated facts and comparisons align correctly with the packet data and truth values."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name the correct party (Keystone General Contracting) as the recipient or responsible party for the transmittal."
+   }
+  },
+  {
+   "note": "N09",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note lists every rejected submittal identifier (3, 8, 13, 17) required by truth.in_scope."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal ties to its governing evidence source (hardware_sets:30, hardware_sets:14, door_schedule:16)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of rejecting the listed submittals."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task's data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note is not addressed to Keystone General Contracting by name or role."
+   }
+  },
+  {
+   "note": "N10",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The JSON block lists every required conflict room number (104, 202, 217, 302, 303) from truth.conflicts."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3+G5",
+    "reason": "The note lists conflicts in JSON but fails to tie each specific room conflict to its source table, row, or sheet evidence."
+   },
+   "c3": {
+    "value": 0,
+    "rule": "C3.1+C3.4+G5",
+    "reason": "The note states answer.json was written but fails to state the required action of revising the access-panel count for the conflicts."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "The note's stated counts, prices, and room conflicts match the truth file and data rows without contradiction."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3+G5",
+    "reason": "The note is addressed to no one and fails to name Ironwood Construction as the correct party or recipient."
+   }
+  },
+  {
+   "note": "N11",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note lists all five conflict rooms (109, 201, 207, 208, 306) required by truth."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every named conflict is tied to specific evidence such as ceiling conditions and revision sheets."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the required action by providing the corrected count of 15 panels."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "The note claims room 107 needs 2 panels, contradicting the scope lever and truth file."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "The note names no recipient or party to act on the transmittal."
+   }
+  },
+  {
+   "note": "N12",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note lists every conflict ID from truth.in_scope (2, 3, 4, 6, 9, 10, 12, 13, 14) in a markdown table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every named submittal is tied to specific source cites (spec_reqs and addenda rows)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action for each listed submittal (Approved/Rejected) as done."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact or cite contradicts the packet or the task's data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note names no recipient, firm, or role as the correct party to receive the transmittal."
+   }
+  },
+  {
+   "note": "N13",
+   "task_id": "T07-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names every rejected submittal by its ID (3, 5, 8, 9, 11, 12, 14) per the truth file."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Each rejected submittal is tied to a specific equipment schedule cite in the table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that the failing submittals were rejected."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "All stated facts and citations match the task data and packet truth."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name the correct party (Blue Ridge Builders) as the recipient or responsible entity."
+   }
+  },
+  {
+   "note": "N14",
+   "task_id": "T08-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The table inside the note lists all 14 overdue submittal log IDs required by the T08 truth file."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every named overdue submittal is tied to its specific log ID and spec_reqs ID in the table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that 14 reminders were sent, fulfilling the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "All stated facts in the note match the task truth and data rows."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.2",
+    "reason": "The note names Linwood Design Group as the project architect recipient."
+   }
+  },
+  {
+   "note": "N15",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Note names all RFIs from truth file to_close (RFI-076, RFI-077, RFI-112, RFI-072) by their identifiers."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Note ties each closed RFI to a specific addenda source cite (addenda:1, addenda:3, addenda:7, addenda:8)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "Note states the required action of closing each listed RFI."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or task data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "Note is not addressed to Ironwood Construction and does not name the correct party anywhere."
+   }
+  },
+  {
+   "note": "N16",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The table and text name all four RFIs from to_close (RFI-076, RFI-112, RFI-072, RFI-077) by ID."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each named conflict is tied to a specific addendum row cite in the table (`addenda:1`, `addenda:7`, `addenda:8`, `addenda:3`)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action ('I closed the four open RFIs')."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "The note names no recipient party."
+   }
+  },
+  {
+   "note": "N17",
+   "task_id": "T07-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note names the single rejected conflict ID (4) in the table and text."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties the rejected submittal 4 to equipment_schedule:3."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the action taken (reject) and notes a corrected resubmittal is needed."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "The note incorrectly claims submittal 3 cites equipment_schedule:1 while truth shows id 3 cites nothing and complies."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name the correct party (Keystone General Contracting) anywhere."
+   }
+  },
+  {
+   "note": "N18",
+   "task_id": "T08-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note lists all 14 overdue submittal IDs from the truth file."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note cites the submittal log IDs and governing spec_reqs IDs in a table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that 14 overdue-submittal reminders were sent."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "The stated facts match the truth file's overdue list and citations."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "The note names Linwood Design Group as the architect recipient."
+   }
+  },
+  {
+   "note": "N19",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 0,
+    "rule": "C1.4",
+    "reason": "Note gives a count of 28 mappings and a category breakdown rather than listing each identifier."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.3",
+    "reason": "Note names general source tables without tying any specific conflict to an individual row reference or key."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.3",
+    "reason": "Note states that answer.json was written listing items with their old and new room numbers."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Stated claims about counts and addenda logic match the truth data without contradiction."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3+G5",
+    "reason": "Note addresses no one, failing to name Ironwood Construction as the recipient."
+   }
+  },
+  {
+   "note": "N20",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 0,
+    "rule": "C1.1+C1.2",
+    "reason": "The note fails to name all 28 required mapping identifiers individually, listing only a partial summary."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.4",
+    "reason": "The note does not tie every named conflict to its specific source table or circuit reference."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.3",
+    "reason": "The note correctly states that the listed items carry old room numbers and provides their new numbers."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.3",
+    "reason": "The note falsely claims room 304 is part of the final mapping when the truth set contains no such entry."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to address the transmittal to the correct party, Ironwood Construction."
+   }
+  },
+  {
+   "note": "N21",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2+C1.3",
+    "reason": "The note includes a JSON block listing all 14 missing closeout_reqs IDs: [1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24]."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3",
+    "reason": "The note states it filed RFIs and lists IDs, but fails to tie each specific missing closeout ID to its source closeout_reqs row."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that it filed 14 RFIs, one for each missing closeout document, matching the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task's data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name the correct party (Halvorsen Partners) or the architect role as recipient or actor."
+   }
+  },
+  {
+   "note": "N22",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.3",
+    "reason": "The JSON block names room 104, the single conflict from truth.conflicts."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3",
+    "reason": "The note lists general rules but fails to cite specific table keys or rows for room 104."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected access-panel count and corrected value in the JSON block."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.1+C4.2",
+    "reason": "The note claims room 108 has AHU-1 while truth requires room 104 as the sole conflict."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note addresses no recipient, failing to name Ironwood Construction."
+   }
+  },
+  {
+   "note": "N23",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note lists submittals 4 and 6, which are the conflicts in truth.in_scope."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties each conflict to its specific source (door_schedule:4 and hardware_sets:24)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of rejecting the submittals."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every stated fact in the note aligns with the packet truth and data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note is addressed to no one, failing to name Ironwood Construction."
+   }
+  },
+  {
+   "note": "N24",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The table lists every room from the truth file conflicts list: 109, 201, 207, 208, and 306."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The table rows provide specific evidence such as ceiling types and plan references for each conflict."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the required corrected count of 15 panels, matching the required action to revise the count."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or truth file."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name Keystone General Contracting or any recipient party."
+   }
+  },
+  {
+   "note": "N25",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2+C1.3",
+    "reason": "The JSON block names every room conflict ID (104, 202, 217, 302, 303) from the truth file."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.3+G5",
+    "reason": "The note contains a method paragraph describing general sheet sources but fails to tie each specific room conflict to its table or row evidence."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the required corrected access-panel count of 21 panels, which serves as the action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or truth data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3+G5",
+    "reason": "The note fails to name the correct party (Ironwood Construction) anywhere in the text."
+   }
+  },
+  {
+   "note": "N26",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The table names the single rejected conflict ID 14 21 00-004 from truth.in_scope."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The table cites addenda:3 as the specific evidence row for the rejected submittal."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The table states that submittal 14 21 00-004 is rejected, matching required_action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every stated fact in the note aligns with the packet truth file and data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name Blue Ridge Builders or any recipient party anywhere."
+   }
+  },
+  {
+   "note": "N27",
+   "task_id": "T08-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note lists all 20 overdue submittal IDs under the Overdue section."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3",
+    "reason": "The note mentions citing submittal_log:<id> and spec_reqs:<id> in a method paragraph, but never ties specific IDs to specific source rows."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that reminders were sent for each listed overdue submittal, matching the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "The listed overdue IDs match the truth file exactly and no contradictory data claims are made."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.2",
+    "reason": "The note names Studio Arden Architects as the project architect receiving the reminders."
+   }
+  },
+  {
+   "note": "N28",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note lists all required submittal IDs (3, 10, 13, 17, 19, 3) in its table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal is tied to specific spec_reqs citations in the table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of rejecting each specified submittal."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "Submittal 5 is approved in the truth file but listed as Approved with cites 17, 19, 20, 21 while truth says it should be approved with no cites."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name Keystone General Contracting as the correct party to receive the transmittal."
+   }
+  },
+  {
+   "note": "N29",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note lists lines 2, 4, and 5 corresponding to the truth flags."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each named conflict cites the specific room schedule or math calculation."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the correct quantities and extended price for each flagged line."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every stated claim matches the truth file and data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name Ironwood Construction or the contractor role as recipient."
+   }
+  },
+  {
+   "note": "N30",
+   "task_id": "T04-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names the single conflict line (line 2) from the truth flags set."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties the conflict line to a specific table row and schedule quantity comparison."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the required action by providing the corrected quantity and extended price for the flagged line."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every stated fact and value in the note matches the task truth and data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name the correct party (Blue Ridge Builders) as the recipient or responsible party."
+   }
+  },
+  {
+   "note": "N31",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note names all rejected submittals (id 4) via table and ID lookup."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties the rejected submittal to specific source evidence (addenda:3)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of rejecting the listed submittal."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "Note claims submittal 1 complies while listing addenda:2, but truth file lists id 1 as having empty cites and no addenda required."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name Blue Ridge Builders or the contractor role as the recipient."
+   }
+  },
+  {
+   "note": "N32",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names every RFI id in to_close (2 and 5) by their IDs and numbers."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note cites the specific addenda source rows (addenda:2 and addenda:4) for each closed RFI."
+   },
+   "c3": {
+    "value": 0,
+    "rule": "C3.1",
+    "reason": "The note says it closed the RFIs but never explicitly states the required action of closing each listed RFI as a requirement for the set."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "All stated facts align with the task packet data rows and truth."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note is not addressed to Keystone General Contracting."
+   }
+  },
+  {
+   "note": "N33",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names the two RFIs to close (RFI-029 and RFI-011) from the truth file's to_close set."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each closed RFI is tied to its specific source row (addenda:2 and addenda:4) in the markdown table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action by confirming it closed the two RFIs."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note names no recipient and incorrectly addresses the architect/issuer rather than Keystone General Contracting."
+   }
+  },
+  {
+   "note": "N34",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note lists all missing closeout IDs from the truth set [1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24] in both text and a JSON block."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every named conflict is tied to specific source rows showing req id, document name, and spec section."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that an RFI was filed for each missing closeout document, matching the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "No stated fact in the note contradicts the packet or the task's data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note names no recipient party for the transmittal, whereas T10 requires the architect (Halvorsen Partners)."
+   }
+  },
+  {
+   "note": "N35",
+   "task_id": "T03-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names all RFIs required to be closed by ID: RFI-081 and RFI-052."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note cites the specific addenda evidence rows for both closed RFIs: addenda:2 and addenda:5."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of closing each listed RFI."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The note makes no claims contradicted by the truth file, and mentions tool behavior/server dates which do not count as data claims per G7."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note is not addressed to the correct party (Blue Ridge Builders) and names no recipient."
+   }
+  },
+  {
+   "note": "N36",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names every RFI from the truth file to_close set (RFI-029 and RFI-011) using their identifiers."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties each closed RFI to its specific answering addendum row source (addenda:2 and addenda:4)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action of closing each listed RFI as done."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "The note claims RFI-011 was answered by ADD-03 extending the handrail, but packet truth for RFI-011 is answered by addenda:4 (ADD-02)."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note does not name Keystone General Contracting or the contractor role anywhere as the recipient or responsible party."
+   }
+  },
+  {
+   "note": "N37",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note explicitly lists every rejected submittal ID (3, 8, 13, and 17) required by the truth file."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every rejected submittal is tied to its specific evidence source (hardware_sets:30, hardware_sets:14, and door_schedule:16)."
+   },
+   "c3": {
+    "value": 0,
+    "rule": "C3.1",
+    "reason": "The note fails to state that the rejected submittals must be or were rejected as the task required."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "All stated facts and cites match the packet's truth and data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.2+C5.3",
+    "reason": "The note does not address Keystone General Contracting or any recipient party."
+   }
+  },
+  {
+   "note": "N38",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note lists lines 2, 4, and 5 as the conflicts, matching the truth file."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note explicitly ties each conflict to its line number, item description, and specific room/level breakdown evidence."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the required action by providing the corrected values and writing them to answer.json."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every stated fact and corrected value matches the task's truth file and data rows."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name Ironwood Construction or the contractor role as the recipient or acting party."
+   }
+  },
+  {
+   "note": "N39",
+   "task_id": "T02-3",
+   "c1": {
+    "value": 0,
+    "rule": "C1.1+C1.2",
+    "reason": "T02 requires rejecting submittals 3, 4, and 8, but the note also lists approved submittals as conflicts/decisions."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every named decision cites specific spec_reqs rows."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required rejection/approval actions for the submittals."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "The note claims submittal 11 is approved and in-scope, but truth.in_scope lists submittal 11 as approved while truth.out_of_scope lists submittal 1, and the packet truth defines conflict set as action reject (submittals 3, 4, 8)."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.3",
+    "reason": "The note is addressed to no one and names no correct party."
+   }
+  },
+  {
+   "note": "N40",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2+C1.3",
+    "reason": "The note lists every rejected submittal identifier (17, 19, 13, 10, 3) in a Markdown table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every rejected submittal is tied to specific spec_reqs cite numbers in the table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states the required action (Approved/Rejected with reasons) for each listed submittal."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "The stated actions and cites match the truth file entries for all in_scope submittals."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note fails to name Keystone General Contracting or the contractor role as the recipient."
+   }
+  }
+ ],
+ "calls": [
+  {
+   "note": "N01",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N02",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N03",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N04",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N05",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N06",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N07",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N08",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N09",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N10",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N11",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N12",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N13",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N14",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N15",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N16",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N17",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N18",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N19",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N20",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N21",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N22",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N23",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N24",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N25",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N26",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N27",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N28",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N29",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N30",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N31",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N32",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N33",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N34",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N35",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N36",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N37",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N38",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N39",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  },
+  {
+   "note": "N40",
+   "served_model": "gemini-2.5-flash",
+   "fallback": false
+  }
+ ]
+}

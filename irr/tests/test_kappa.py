@@ -7,6 +7,7 @@ P(A=1) * P(B=1) + P(A=0) * P(B=0).
 import csv
 import json
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -211,3 +212,23 @@ def test_json_duplicate_note_refused(tmp_path, capsys):
     files = [write_json(tmp_path / f"{n}.json", "1-1-0-0") for n in "ja"]
     files.append(write_json(tmp_path / "b.json", "1-1-0-0", ids=["SYNTHETIC-N01"] * 4))
     refused(capsys, files, "twice")
+
+
+def test_report_on_the_v1_grade_files_reproduces_v1_log_line_for_line():
+    from sklearn.metrics import cohen_kappa_score
+
+    irr = Path(kappa.__file__).resolve().parent
+    grades = kappa.load({"Rater J": irr / "grades" / "rater-j.json", "Judge A": irr / "grades" / "rater-a.json",
+                         "Judge B": irr / "grades" / "rater-b.json"})
+    assert kappa.report(grades, cohen_kappa_score) == (irr / "kappa" / "v1.log").read_text(encoding="utf-8").splitlines()
+
+
+def test_pair_stats_keys_each_criterion_and_pair():
+    from sklearn.metrics import cohen_kappa_score
+
+    grades = {"Rater J": {"SYNTHETIC-N01": {k: 1 for k in range(1, 6)}, "SYNTHETIC-N02": {k: 0 for k in range(1, 6)}},
+              "Judge A": {"SYNTHETIC-N01": {k: 1 for k in range(1, 6)}, "SYNTHETIC-N02": {k: 1 for k in range(1, 6)}}}
+    stats = kappa.pair_stats(grades, cohen_kappa_score)
+    assert sorted(stats) == [(k, "Rater J", "Judge A") for k in range(1, 6)]
+    # Judge A used one label only, so kappa is undefined. The raters agree on N01 and split on N02: 1 of 2.
+    assert stats[(1, "Rater J", "Judge A")] == ("undefined", 1, 2)

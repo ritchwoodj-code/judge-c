@@ -1,0 +1,5 @@
+PACKETS 40 notes, 25 tasks
+MATCH-V1 40 of 40 notes match packets.json on task_id, template, prompt, truth, correct_party, required_action, lookups
+PACKET CHARS max 50408 on N10, total 839004 over 40 notes
+PROMPT CHARS max 46177 on N24, total 941165 over 40 notes, cap 64000, over cap none
+built 2026-12-03 by irr/packets.py --key irr/key/key.csv --data --match-v1 irr/sample/packets.json --out irr/sample/packets-v2.json under the env project in WSL; prompt chars from raters.build_prompt with irr/rules/joseph-rule-set-v2.md and irr/sample/sheet.csv

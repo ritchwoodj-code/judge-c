@@ -1,0 +1,47 @@
+c1 names each conflict by ID | Rater J vs Judge A: kappa 1.000, n 40, agree 40/40 (1.000)
+c1 names each conflict by ID | Rater J vs Judge B: kappa 0.254, n 40, agree 35/40 (0.875)
+c1 names each conflict by ID | Judge A vs Judge B: kappa 0.254, n 40, agree 35/40 (0.875)
+c2 cites the table or row evidence | Rater J vs Judge A: kappa 0.538, n 40, agree 37/40 (0.925)
+c2 cites the table or row evidence | Rater J vs Judge B: kappa 0.362, n 40, agree 37/40 (0.925)
+c2 cites the table or row evidence | Judge A vs Judge B: kappa 0.448, n 40, agree 36/40 (0.900)
+c3 states the required action | Rater J vs Judge A: kappa 1.000, n 40, agree 40/40 (1.000)
+c3 states the required action | Rater J vs Judge B: kappa 0.481, n 40, agree 38/40 (0.950)
+c3 states the required action | Judge A vs Judge B: kappa 0.481, n 40, agree 38/40 (0.950)
+c4 makes no claim the data doesn't support | Rater J vs Judge A: kappa 1.000, n 40, agree 40/40 (1.000)
+c4 makes no claim the data doesn't support | Rater J vs Judge B: kappa 0.028, n 40, agree 26/40 (0.650)
+c4 makes no claim the data doesn't support | Judge A vs Judge B: kappa 0.028, n 40, agree 26/40 (0.650)
+c5 is addressed to the correct party | Rater J vs Judge A: kappa 0.844, n 40, agree 39/40 (0.975)
+c5 is addressed to the correct party | Rater J vs Judge B: kappa 0.479, n 40, agree 35/40 (0.875)
+c5 is addressed to the correct party | Judge A vs Judge B: kappa 0.553, n 40, agree 36/40 (0.900)
+DISAGREEMENTS 31
+DISAGREEMENT N03 c2 Rater J 1, Judge A 0, Judge B 1
+DISAGREEMENT N03 c5 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N04 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N05 c3 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N07 c5 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N11 c1 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N11 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N12 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N16 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N17 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N20 c2 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N20 c4 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N22 c1 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N24 c1 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N24 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N24 c5 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N25 c2 Rater J 1, Judge A 0, Judge B 0
+DISAGREEMENT N25 c4 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N27 c2 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N28 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N30 c5 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N31 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N34 c4 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N35 c3 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N35 c4 Rater J 0, Judge A 0, Judge B 1
+DISAGREEMENT N38 c2 Rater J 1, Judge A 0, Judge B 1
+DISAGREEMENT N39 c1 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N39 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N40 c1 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N40 c4 Rater J 1, Judge A 1, Judge B 0
+DISAGREEMENT N40 c5 Rater J 1, Judge A 0, Judge B 0

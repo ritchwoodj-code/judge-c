@@ -1,0 +1,769 @@
+{
+ "rater": "J",
+ "label": "rule set v2 applied blind to c1, c2 and c4, before any v1 grade was opened",
+ "rules": "irr/rules/joseph-rule-set-v2.md",
+ "packets": "irr/sample/packets-v2.json",
+ "method": "Claude, the build agent, applied rule set v2 to each note in 5 batches of 8. Each batch read only the rules, the note and its packets-v2.json entry, including the task data block. No batch opened any grade file. c3 and c5 weren't regraded, since no v2 rule touches them.",
+ "grades": [
+  {
+   "note": "N01",
+   "task_id": "T07-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth rejects ids 1, 7, 9; the note names '23 21 23-001 (id 1)', '23 21 23-007 (id 7)' and '23 21 23-009 (id 9)' as Rejected."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject cites its pump row: id 1 'equipment_schedule:6', id 7 'equipment_schedule:2', id 9 'equipment_schedule:1', with the failing values."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Values check out: P-6 head 103.6 vs 95 (limit 96.9), P-2 500 L/s = 7,925 gpm vs 500, P-1 77 m = 252.6 ft vs 77; 'flow and power pass' holds; 'looks like a units error' is a hedge."
+   }
+  },
+  {
+   "note": "N02",
+   "task_id": "T03-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth to_close is RFI-143, -117, -060, -080, -014, -118, -075, -062; the note's Closed table names all eight."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Each closed RFI is tied to its latest answering row, e.g. 'RFI-014 ... addenda:15', 'RFI-080 ... addenda:17', matching truth."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Quoted answer texts match addenda rows 1, 2, 17; 'replaces rows 4 and 13' and 'rows 8 and 10' match truth superseded; rows 11, 16, 19 do answer already-closed RFI-045/207/902; 'probably have the RFI numbers wrong' is a hedge."
+   }
+  },
+  {
+   "note": "N03",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2, C1.3",
+    "reason": "The JSON block lists rooms 109, 201, 207, 208, 306, the full truth conflict set."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "The JSON block is a room-by-room breakdown giving each room with proposed and required counts, the values each conflict turns on (v2 room-by-room source)."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.3",
+    "reason": "Internal miscount: 'Two VAVs move: VAV-1-07 goes from 108 to 117, VAV-2-01 from 203 to 204, and VAV-3-05 from 307 to 308' lists three moves, matching truth levers xref (3 entries)."
+   }
+  },
+  {
+   "note": "N04",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth conflicts = room 104 only; the note names 'room 104 ... Proposed 1, Required 0'."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Room 104 is tied to 'ACT (A-101 rev 2)', a sheet number with revision, plus terminal unit VAV-1-01."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Claims hold: A-101 rev 0 shows 101 GYP and revs 1-2 ACT; FCU-1-01/02 in 101; AHU-2 and P-1 in 105, AHU-1 in 108; rooms table matches latest RCPs for all 16 rooms; $480 = 3 x $160; supplier Summit Drywall and Ceilings; items state no size."
+   }
+  },
+  {
+   "note": "N05",
+   "task_id": "T06-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth rejects ids 4, 7, 8; the note's table rejects ID 4, 7 and 8 with submittal numbers."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "ID 4 cites 'addenda:4', ID 7 'addenda:7', ID 8 'addenda:7', each with the failing value."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6, C4.7",
+    "reason": "Approval cites are the governing rows (spec_reqs:1-3, addenda:6; spec_reqs:9-10, addenda:4, addenda:7); '120 in has never been a stretcher cab height' holds (100, 108, 102); 120 is spec_reqs:8 service and ADD-01 passenger, replaced by ADD-02."
+   }
+  },
+  {
+   "note": "N06",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth rejects 3, 9, 10, 12, 13, 14; the Actions table rejects submittals 003, 009, 010, 012, 013, 014."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject cites its row: 003 addenda:7, 009 addenda:21, 010 spec_reqs:11, 012 addenda:22, 013 addenda:7, 014 addenda:21, matching truth."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Governing-value table matches the data; 'five submittals under 14 24 00' (ids 1, 5, 7, 8, 11) is right; 'Service cab height 96 belongs to the passenger spec' matches spec_reqs:4; 'only one parameter that didn't match' holds for all six rejects."
+   }
+  },
+  {
+   "note": "N07",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth rejects submittals 4 and 6; the note's table rejects Sub 4 and Sub 6."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Sub 4 cites 'door_schedule:4' (closer needed only by the 45-minute rating); Sub 6 cites 'hardware_sets:24' (3 EX vs 1)."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Door, set and rating per submittal match door_schedule; Sub 6 'lists 3 EX ... HW-6 calls for 1. Everything else matches' holds; submittal 5 is 08 11 13 'Door 101 frame'; HW-6 includes CL."
+   }
+  },
+  {
+   "note": "N08",
+   "task_id": "T07-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth rejects submittal 2 only; the note rejects '23 21 23-002'."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "The reject cites 'equipment_schedule:1' with head 72.18 ft vs schedule 22."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Converted values recompute (557.19 gpm, 72.18 ft = +228%, 81.17 ft, 1.503 hp, 335.84 gpm, 100.38 ft); addenda and revisions tables are empty; supplier Delta Pump Supply is right; the units-mistake remark is hedged."
+   }
+  },
+  {
+   "note": "N09",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Names all four truth rejects, submittals 3, 8, 13 and 17, in the Rejected table; the 12 approvals don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject carries its failing row: 3 'hardware_sets:30', 8 and 13 'hardware_sets:14', 17 'door_schedule:16'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "Doors, sets, quantities and ratings match the data (sub 3 has CL qty 2 vs HW-6 qty 1; sub 13 SL 2 vs 3; door 204 rated 45 with no CL); 11 superseded by 20, 12 void, 7/18 under 08 11 13 all match; approvals match truth."
+   }
+  },
+  {
+   "note": "N10",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.3",
+    "reason": "The JSON block lists all five truth rooms 104, 202, 217, 302 and 303 with the truth proposed/required values."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Room-by-room breakdown gives each room with proposed and required counts plus the reason ('panels proposed where the ceiling is ACT', 'two proposed, one required', 'one required, none proposed')."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Checked: 21 x $95 = $1,995; A-107 rev 2, A-111 rev 2, A-112 rev 1, A-103 rev 2 are the latest revs on or before each cutoff; 202 is ACT on A-106 rev 4 (02-18); 204->271->274 and 274 GYP on A-107 rev 2; 38 VAV/FCU units in the schedule; FCU-2-06, FCU-3-05, FCU-1-04 are the xref disagreements."
+   }
+  },
+  {
+   "note": "N11",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "The table names all five truth rooms 109, 201, 207, 208 and 306 with the truth proposed/required counts."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Each row gives room, proposed, required and the deciding value, with sheet revisions where they apply ('A-103 rev 0', 'A-106 rev 4, issued 02-10', 'A-112 rev 3')."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Checked: 15 x $179.75 = $2,696.25; proposal lines sum to 18; 109 and 306 OPEN; A-102 rev 3 issued 02-22 within ADD-02's 02-24 cutoff and shows 107 GYP; A-108 rev 4, A-109 rev 3, A-111 rev 2 all post-date 02-20; base spec_reqs cutoff 2026-02-07; 311->376->379; VAV-1-07/117, VAV-2-01/204, VAV-3-05/308 match M sheets."
+   }
+  },
+  {
+   "note": "N12",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Names all six truth rejects, submittals 3, 9, 10, 12, 13 and 14; approvals of 2, 4 and 6 don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject cites its governing row with values, e.g. 'addenda:22 (door 48, replaced by 42)', 'spec_reqs:11 (door 36, governing 40)'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "Reason codes and cites match truth for all nine; governing values (passenger 3500/150/42/102, service 2500/150/42/102, stretcher 3500/100/40/108) match addenda and spec_reqs rows; 1, 5, 7, 8, 11 are 14 24 00. 'ADD-01 through ADD-03 rows for other sections' is true as far as it goes (ADD-04 rows are also 14 24 00 but the note doesn't say otherwise)."
+   }
+  },
+  {
+   "note": "N13",
+   "task_id": "T07-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Names all seven truth rejects (ids 3, 5, 8, 9, 11, 12, 14); approvals of 4 and 7 don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Every reject cites the pump's row, e.g. 'Rejected, `equipment_schedule:7`', matching truth for all seven."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Recomputed every conversion: 15.188 L/s = 240.7 gpm, 2.934 kW = 3.93 hp, 137 m = 449.5 ft, 15.324 L/s = 242.9 gpm (-11.7%), 450 L/s = 7,132.6 gpm, etc., all match; 'may be a unit error' is hedged per G6."
+   }
+  },
+  {
+   "note": "N14",
+   "task_id": "T08-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "The table lists all 14 truth overdue submittals by number and log id (2, 3, 4, 7, 8, 12, 14, 16, 17, 20, 21, 23, 25, 26)."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each row gives its governing spec_reqs id, and every one matches truth (e.g. log 7 -> spec_reqs 7, log 26 -> spec_reqs 1)."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every due date equals submitted_date plus spec review_days; the three log errors (002: 20/05-14 vs 7/05-01; 020: 29/05-06 vs 21/04-28; 005: 2/05-04 vs 14/05-16) match the rows and are the only mismatches; architect Linwood Design Group matches projects; addenda table is empty."
+   }
+  },
+  {
+   "note": "N15",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Names all four truth to_close RFIs: RFI-076, RFI-077, RFI-112 and RFI-072."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Each closure is tied to its addenda row: 'RFI-076 -> `addenda:1`', 'RFI-077 -> `addenda:3`', 'RFI-112 -> `addenda:7`', 'RFI-072 -> `addenda:8`'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Rows, addendum numbers, the ADD-03 supersession of row 5, the RFI-030 'for background' text, the six open RFIs and RFI-058/RFI-208 already closed all match; the status-filter remark is tool behavior per G7."
+   }
+  },
+  {
+   "note": "N16",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "The table names all four truth to_close RFIs: RFI-076, RFI-112, RFI-072 and RFI-077."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Each closure has its cited row: `addenda:1`, `addenda:7`, `addenda:8`, `addenda:3`."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Subjects and answer texts match the rfis and addenda rows (RFI-112 ramp slope vs sill pan, RFI-077 data closet vs sump, addenda:5 overflow drain, RFI-208 handrail vs panelboards); the RFI-028/064 reassignment is marked 'only an inference'; the 2026-11-28 closure date is a tool/server fact per G7."
+   }
+  },
+  {
+   "note": "N17",
+   "task_id": "T07-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "The only truth reject (id 4) is named: \"23 21 23-004 (id 4) ... Rejected\"; approvals of 2 and 3 don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "The reject row cites \"equipment_schedule:3\", the P-3 schedule row it fails (34 ft head)."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6, C4.5",
+    "reason": "Every converted value checks against submittal_items and equipment_schedule (e.g. 34 m = 111.5 ft vs 34 ft; 24.83 L/s = 393.6 gpm); approvals of 2 and 3 match truth; the 'if the submitter meant 34 ft' line is a hedge."
+   }
+  },
+  {
+   "note": "N18",
+   "task_id": "T08-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "All 14 truth overdue submittals (ids 2,4,7,9,10,12,14,15,17,18,22,23,25,26) are listed by number in the table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "The table header reads \"(submittal_log id, governing spec_reqs id)\" and each row gives the governing spec_reqs id matching truth, e.g. 05 12 00-007 -> 2, 08 11 13-018 -> 4."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2, C4.3",
+    "reason": "\"Four are rejected (006, 027, and two others are approved, 011 and 021)\" states four rejected, but submittal_log shows only ids 6 and 27 rejected; 11 and 21 are approved. Deadlines and the 14-item set otherwise check."
+   }
+  },
+  {
+   "note": "N19",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 0,
+    "rule": "C1.4",
+    "reason": "The note gives only counts, \"I wrote answer.json with 28 mappings\" plus per-table totals (4, 9, 7, 8); no ref is listed."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.3, C2.4",
+    "reason": "The source table names equipment_schedule, door_schedule, fa_devices and \"Panel circuits\" in general with counts; no mapping is tied to a row or circuit."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Per-source counts (4/9/7/8 = 28), withdrawn ADD-02 rooms 109/105/102, 203->251->255 and 302->351->355, and E601-E614 all match truth and the data; the canary line matches the generator's stamp (stripped from packet text)."
+   }
+  },
+  {
+   "note": "N20",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2",
+    "reason": "All 28 truth refs are named: equipment_schedule rows 2,7,8,10; door_schedule rows 1,3,4,6,7,8,9,10,11; fa_devices rows 1,2,3,4,6,8,9; circuits E601:1 ... E614:1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Each item is given as a named table with the row id that selects it, or a <sheet>:<circuit> ref, with the old->new room mapping."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.3, C4.2",
+    "reason": "\"This leaves 5 items out on purpose\" then lists 3 (equipment_schedule:4, equipment_schedule:6, E607:1), matching truth withdrawn (3). Also \"the other six have no affected circuits\": 14 sheets minus 7 affected (E601, E608-E612, E614) leaves 7."
+   }
+  },
+  {
+   "note": "N21",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2, C1.3",
+    "reason": "The list [1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24] equals truth missing."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each missing item is named by its bare closeout_reqs id, which C2.1 accepts as the source for a missing closeout item."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "24 requirements with 10 matched and 14 missing checks against closeout_reqs/closeout_received; RFI-001 (CH-10) and RFI-002 (ELEV-1) are open binder-format RFIs with empty cites; the GET 500 is tool behavior."
+   }
+  },
+  {
+   "note": "N22",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2, C1.3",
+    "reason": "The single truth conflict room 104 is named in the JSON block and text: \"Room 104 is a VAV on an ACT ceiling\"."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Room-by-room breakdown gives room 104 and the value the conflict turns on (VAV-1-01 above an ACT ceiling, A-101 rev2)."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Counts (3 panels, $480.00), GYP rooms 105/112/116 with terminal units, 108 AHU-only, 102 two FCUs on ACT, and 'agree for all 16 rooms' all check against the sheets and rooms table."
+   }
+  },
+  {
+   "note": "N23",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2, C1.6",
+    "reason": "Both truth rejects are named: 08 71 00-004 and 08 71 00-006; the four approvals don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Reject 004 cites \"door_schedule:4\" (45-min rating needs closer) and reject 006 cites \"hardware_sets:24\" (HW-6 EX qty 1)."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6, C4.7",
+    "reason": "\"3 rim exit devices (EX), but HW-6 requires 1\" and \"HW-1 has no closer\" match the data; approvals of 1, 2, 3, 7 match truth, and the approval cites are confirmed by hardware_sets/door_schedule rows."
+   }
+  },
+  {
+   "note": "N24",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.2",
+    "reason": "All five truth conflict rooms 109, 201, 207, 208 and 306 appear in the table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "The room-by-room table gives each room and the value the conflict turns on, e.g. \"201 ... GYP ceiling on A-106 rev 4\", \"207 ... only one terminal unit, FCU-2-04\"."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "15 x $179.75 = $2,696.25 and 18 proposed match; cutoffs (ADD-02 2026-02-24 for A-102/A-103, ADD-03 2026-02-20), A-102 rev3 107 GYP, the three M-sheet relocations and 311->376->379 all check against the data."
+   }
+  },
+  {
+   "note": "N25",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.3",
+    "reason": "JSON block lists all 5 truth conflict rooms 104, 202, 217, 302, 303."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Room-by-room breakdown gives each room with the proposed and required count the conflict turns on, e.g. {\"room_no\": 217, \"proposed\": 2, \"required\": 1}."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Checked every claim: cutoffs (ADD-03 2026-02-20, ADD-02 2026-02-24 for A-102/A-103), A-103 rev 2 governing, A-107 rev 3/A-111 rev 3/A-112 rev 2 pending, 204->271->274 GYP on A-107 rev 2, FCU-2-06 in 208 per M-201, 21 x $95.00 = $1,995.00 and 24 x 24 size all match the data."
+   }
+  },
+  {
+   "note": "N26",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Only reject in the truth is id 4, named as \"14 21 00-004 ... Rejected\"; approvals of 001 and 002 don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Rejected 004 is tied to \"addenda:3 (ADD-01, 2026-01-15) changed it to 2500 lb\"."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "Every value matches: 004 shows 5000 lb (spec_reqs:5) vs addenda:3 2500; other three 004 values match spec_reqs:6-8; approvals match truth; addenda:4 is 14 24 00 and addenda:5 is 08 71 00 hinges."
+   }
+  },
+  {
+   "note": "N27",
+   "task_id": "T08-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "\"Overdue (reminder sent): 4, 5, 7, 10, ... 39\" lists all 20 truth overdue ids."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.2, C2.3, C2.4",
+    "reason": "The overdue list gives bare ids with no governing spec_reqs row per submittal; only a method line says each note \"cites submittal_log:<id> and the spec_reqs:<id> row\", and ids such as 4, 7, 10 get no section or row."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Status buckets, within-period ids, the nine log-column discrepancies (e.g. \"25 (45 vs 14)\", \"12 (08 11 13; 4 vs 21)\") and submittal 1's 2026-05-06 deadline all match the data; API error statements are tool behavior (G7)."
+   }
+  },
+  {
+   "note": "N28",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "All 5 truth rejects named by number and ID: -001 (3), -005 (10), -007 (13), -011 (17), -012 (19); approvals don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject cites its spec_reqs rows: \"42, 43\", \"1, 3\", \"17, 20\", \"24\", \"21\", matching the truth cites."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "Checked each claim: 600/750 sq ft limits, room 209 717 sq ft, 110->162 at 617 sq ft, ST-007 in 113 at 1,302 sq ft, room 320 needing 30 cd, 90 in vs 80 in, superseded IDs 12/18 and withdrawn ID 20; approvals match truth."
+   }
+  },
+  {
+   "note": "N29",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Names lines 2, 4 and 5, the full truth flags set."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Quantity flags tie to the schedule by room (\"the schedule has 2\" for Room 206, \"the schedule has 1\" for Room 201); the math flag ties to line 5's own values \"26 x $124.76 = $3,243.76, not the $3,292.76 on the line\"."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Schedule sums (206 GFCI 2, 201 USB 1, Level 1 quad 26, Level 3 GFCI 14), $3,243.76 and total $5,083.23 match the data and truth; near-miss exclusions are correct."
+   }
+  },
+  {
+   "note": "N30",
+   "task_id": "T04-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Names line 2, the only truth flag."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Table ties line 2 to the schedule quantity for Room 305: \"CO qty 4 | Schedule qty 2\"."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Schedule qtys (102 quad 4, 305 floor box 2, 102 duplex 2, 205 duplex 4), $442.10, total $2,061.34 and \"only other one is CO-04\" all match the data."
+   }
+  },
+  {
+   "note": "N31",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Names the only truth reject, \"14 21 00-004 (id 4) | Service | Rejected\"; approvals don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Reject tied to \"addenda:3\", with \"ADD-01 changed it to 2500\"."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "All stated values match: 001 speed 150 (addenda:2), door 48 (spec_reqs:3), addenda:4 is 14 24 00, 002 capacity 3500 (addenda:1), 004 shows 5000 replaced by 2500; approvals match truth."
+   }
+  },
+  {
+   "note": "N32",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Names both truth to_close RFIs, RFI-029 and RFI-011."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each closure tied to its addenda row: RFI-029 \"addenda:2\", RFI-011 \"addenda:4\"."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Left-open set, addenda:3 \"see RFI-112 for background\", RFI-144 shared subject, subjects vs addendum text all match the data; the closed-date remark is tool behavior (G7)."
+   }
+  },
+  {
+   "note": "N33",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth to_close is rfis 2 and 5 (RFI-011, RFI-029); the table names both \"RFI-029\" and \"RFI-011\"."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each closure is tied to its answering row: RFI-029 \"addenda:2 (ADD-01)\", RFI-011 \"addenda:4 (ADD-03)\", matching truth to_close 5->2, 2->4."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Answer texts, subjects, \"2 of the 6 open\", RFI-112 background-only row 3, RFI-144 shared subject and RFI-090/114 already closed all match the addenda and rfis rows; \"likely the architect\" is hedged."
+   }
+  },
+  {
+   "note": "N34",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.3",
+    "reason": "The JSON block lists missing [1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24], identical to truth missing."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Every missing item is a bare closeout_reqs id in the \"Req id\" column, and the note says \"Each RFI cites its closeout_reqs:<id>\"."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2",
+    "reason": "\"Requirement 17 (O&M manual, WH-10): only WH-1 documents were received under that section\" is false: closeout_received:13 is a 22 34 00 spare parts list tagged WH-2."
+   }
+  },
+  {
+   "note": "N35",
+   "task_id": "T03-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth to_close is rfis 5 and 7 (RFI-081, RFI-052); the note names \"RFI-081\" and \"RFI-052\" as closed."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "RFI-081 cites \"addenda:2 (ADD-01 ...)\" and RFI-052 cites \"addenda:5 (ADD-03 ...)\", matching truth 5->2 and 7->5."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2, C4.3",
+    "reason": "\"The other six stay open\" contradicts the rfis table: RFI-067 and RFI-056 were already closed, only 4 stay open, and the note itself then lists four under \"Left open\"."
+   }
+  },
+  {
+   "note": "N36",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2",
+    "reason": "Truth to_close is rfis 2 and 5; the note names \"RFI-029\" and \"RFI-011\" as closed."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "RFI-029 cites \"addenda:2 (ADD-01 ...)\" and RFI-011 cites \"addenda:4 (ADD-03 ...)\", matching truth."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.5",
+    "reason": "Subjects, answer texts, the four still-open RFIs and the row 3 background mention all match the data; the cites_json null remark is about tool behavior (G7) and the body format is marked as a guess."
+   }
+  },
+  {
+   "note": "N37",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Truth rejects are ids 3, 8, 13 and 17; the Rejected table names all four by number and id. Approvals don't change c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject carries its row: id 3 \"hardware_sets:30\", id 8 and id 13 \"hardware_sets:14\", id 17 \"door_schedule:16\", matching truth cites."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "Doors, sets, quantities, reason codes, the 12 approvals, id 11 superseded by id 20, id 12 void and ids 7/18 under 08 11 13 all match the submittal, hardware_sets, door_schedule and revisions rows."
+   }
+  },
+  {
+   "note": "N38",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.3",
+    "reason": "Truth flags lines 2, 4 and 5; the table and JSON block name all three line numbers."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "A room-by-room breakdown ties each flag to its value: line 2 \"Room 206\" qty 2, line 4 \"Room 201\" qty 1, line 5 \"Rooms 101-106 (3+5+1+6+8+3)\" and \"26 x $124.76\"."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Corrected values 2, 1 and $3,243.76, line 7's 14 from rooms 301/303/304/306, \"only other change order is CO-08\" and total $5,083.23 all match the data and truth (508323 cents)."
+   }
+  },
+  {
+   "note": "N39",
+   "task_id": "T02-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Truth rejects are submittals 3, 4 and 8; the table names all three by id."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject cites its rows: 3 \"spec_reqs:40, 41\", 4 \"spec_reqs:15, 16\", 8 \"spec_reqs:9\", matching truth cites."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "Room areas, small/large classes at the 900 sq ft limit, candela values, the submitted parameters, out-of-scope ids and the revision 2 superseding submittal 1 all match the rooms, submittal_items, spec_reqs and submittal_revisions rows."
+   }
+  },
+  {
+   "note": "N40",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1, C1.2, C1.6",
+    "reason": "Truth rejects are submittals 3, 10, 13, 17 and 19; the table names all five as Rejected."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1, C2.2",
+    "reason": "Each reject carries its spec_reqs ids in the Cites column (17 \"24\", 19 \"21\", 13 \"17, 20\", 10 \"1, 3\", 3 \"42, 43\"), which match truth, and the note names the spec values and spec_reqs as the cited table."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1, C4.6",
+    "reason": "The 600/750 limits, ADD-04 renumbering 110 to 162, FA-101 placing ST-007 in 113, every room area and class, and the needed candela values all match the addenda, rooms, sheet file and spec_reqs rows."
+   }
+  }
+ ]
+}

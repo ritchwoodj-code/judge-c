@@ -295,3 +295,324 @@ def test_judge_b_reads_an_error_body_that_is_a_list():
         raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post)
     assert "HTTP 429" in str(err.value) and "quota" in str(err.value)
     assert FAKE_KEY not in str(err.value)
+
+
+def write_three(tmp_path):
+    packets = tmp_path / "packets.json"
+    packets.write_text(json.dumps({n: PACKET for n in ("N01", "N02", "N03")}), encoding="utf-8")
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text("note,task_id,note_text,c1,c2,c3,c4,c5\n" + "".join(
+        f"{n},T01-1,SYNTHETIC note {n},,,,,\n" for n in ("N01", "N02", "N03")), encoding="utf-8")
+    rules = tmp_path / "rules.md"
+    rules.write_text("SYNTHETIC RULES", encoding="utf-8")
+    return sheet, packets, rules
+
+
+def quota_model(fail_after):
+    """A model that answers fail_after times, then raises the quota error a free tier gives."""
+    seen = []
+
+    def model(prompt):
+        if len(seen) >= fail_after:
+            raise raters.ReplyError("Judge B got HTTP 429 from SYNTHETIC-model: quota")
+        note = re.search(r"N0\d", prompt.split("SYNTHETIC note ")[-1]).group(0)
+        seen.append(note)
+        return json.dumps({**REPLY, "note": note}), {"served_model": "fake", "cost_usd": 0.0, "input_tokens": 1,
+                                                     "output_tokens": 2}
+    return model, seen
+
+
+def test_a_quota_stop_keeps_finished_notes_privately_and_writes_no_grade_file(tmp_path, capsys):
+    sheet, packets, rules = write_three(tmp_path)
+    out, usage = tmp_path / "grades" / "rater-b.json", tmp_path / "usage"
+    model, seen = quota_model(2)
+    assert raters.run("A", ["all"], sheet, packets, rules, out, model, usage_dir=usage) == 2
+    assert not out.exists()
+    partial = json.loads((usage / "rater-b.partial.json").read_text(encoding="utf-8"))
+    assert [g["note"] for g in partial["grades"]] == ["N01", "N02"]
+    assert "2 of 3 notes saved" in capsys.readouterr().err
+
+
+def test_a_rerun_resumes_after_the_saved_notes_and_matches_one_straight_run(tmp_path):
+    sheet, packets, rules = write_three(tmp_path)
+    out, usage = tmp_path / "grades" / "rater-b.json", tmp_path / "usage"
+    first, _ = quota_model(2)
+    assert raters.run("A", ["all"], sheet, packets, rules, out, first, usage_dir=usage) == 2
+    second, seen = quota_model(5)
+    assert raters.run("A", ["all"], sheet, packets, rules, out, second, usage_dir=usage) == 0
+    assert seen == ["N03"]
+    assert not (usage / "rater-b.partial.json").exists()
+    straight_out, straight_usage = tmp_path / "straight" / "rater-b.json", tmp_path / "su"
+    third, _ = quota_model(5)
+    assert raters.run("A", ["all"], sheet, packets, rules, straight_out, third, usage_dir=straight_usage) == 0
+    assert out.read_text(encoding="utf-8") == straight_out.read_text(encoding="utf-8")
+    side = json.loads((usage / "rater-b.json").read_text(encoding="utf-8"))
+    assert [c["note"] for c in side["calls"]] == ["N01", "N02", "N03"]
+
+
+@pytest.mark.parametrize("exc", [TimeoutError("The read operation timed out"),
+                                 __import__("urllib.error").error.URLError("SYNTHETIC connection reset")])
+def test_judge_b_network_failure_is_a_reply_error_so_finished_notes_are_saved(monkeypatch, exc):
+    def urlopen(req, timeout):
+        raise exc
+
+    monkeypatch.setattr(raters.urllib.request, "urlopen", urlopen)
+    with pytest.raises(raters.ReplyError) as err:
+        raters.http_post("https://SYNTHETIC.invalid", {"model": "m"}, FAKE_KEY)
+    assert "network" in str(err.value) and FAKE_KEY not in str(err.value)
+
+
+def test_judge_b_waits_and_retries_when_every_model_is_overloaded():
+    calls, waits = [], []
+
+    def post(url, body, key):
+        calls.append(body["model"])
+        if len(calls) <= 4:
+            return 503, {"error": {"message": "high demand"}}
+        return 200, {"model": body["model"], "choices": [{"message": {"content": json.dumps(REPLY)}}],
+                     "usage": {}}
+
+    text, meta = raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, sleep=waits.append)
+    assert calls == ["gemini-3.8-flash", "gemini-3.6-flash"] * 2 + ["gemini-3.8-flash"]
+    assert waits == list(raters.OVERLOAD_WAITS[:2]) and json.loads(text)["note"] == "N01"
+
+
+def test_judge_b_gives_up_after_the_last_overload_wait():
+    waits = []
+
+    def post(url, body, key):
+        return 503, {"error": {"message": "high demand"}}
+
+    with pytest.raises(raters.ReplyError) as err:
+        raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, sleep=waits.append)
+    assert "HTTP 503" in str(err.value) and waits == list(raters.OVERLOAD_WAITS)
+
+
+def test_judge_b_never_waits_on_a_quota_error():
+    waits = []
+
+    def post(url, body, key):
+        return 429, {"error": {"message": "quota"}}
+
+    with pytest.raises(raters.ReplyError):
+        raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, sleep=waits.append)
+    assert waits == []
+
+
+def test_each_finished_note_is_saved_before_the_next_call(tmp_path):
+    sheet, packets, rules = write_three(tmp_path)
+    out, usage = tmp_path / "grades" / "rater-b.json", tmp_path / "usage"
+    inner, _ = quota_model(5)
+    saved_counts = []
+
+    def model(prompt):
+        partial = usage / "rater-b.partial.json"
+        saved_counts.append(len(json.loads(partial.read_text(encoding="utf-8"))["grades"]) if partial.exists() else 0)
+        return inner(prompt)
+
+    assert raters.run("A", ["all"], sheet, packets, rules, out, model, usage_dir=usage) == 0
+    assert saved_counts == [0, 1, 2]
+
+
+def test_judge_b_waits_when_the_first_model_is_overloaded_and_the_last_is_out_of_quota():
+    calls, waits = [], []
+
+    def post(url, body, key):
+        calls.append(body["model"])
+        if body["model"] == "gemini-3.6-flash":
+            return 429, {"error": {"message": "quota"}}
+        if len(calls) < 5:
+            return 503, {"error": {"message": "high demand"}}
+        return 200, {"model": body["model"], "choices": [{"message": {"content": json.dumps(REPLY)}}], "usage": {}}
+
+    text, meta = raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, sleep=waits.append)
+    # 3.6 is out of quota after its first 429, so later passes skip it.
+    assert calls == ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.8-flash"]
+    assert "gemini-3.6-flash" not in calls[2:]
+    assert waits and meta["served_model"] == "gemini-3.8-flash"
+
+
+def test_judge_b_skips_a_model_that_is_out_of_quota_in_later_passes():
+    calls, waits = [], []
+
+    def post(url, body, key):
+        calls.append(body["model"])
+        return (429 if body["model"] == "gemini-3.8-flash" else 503), {"error": {"message": "x"}}
+
+    with pytest.raises(raters.ReplyError) as err:
+        raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, sleep=waits.append)
+    assert calls == ["gemini-3.8-flash"] + ["gemini-3.6-flash"] * (len(raters.OVERLOAD_WAITS) + 1)
+    assert "gemini-3.8-flash: HTTP 429" in str(err.value) and "gemini-3.6-flash: HTTP 503" in str(err.value)
+
+
+def test_judge_b_full_overload_makes_one_call_per_model_per_pass():
+    calls = []
+
+    def post(url, body, key):
+        calls.append(body["model"])
+        return 503, {"error": {"message": "high demand"}}
+
+    with pytest.raises(raters.ReplyError):
+        raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, sleep=lambda s: None)
+    assert len(calls) == len(raters.JUDGE_B_MODELS) * (len(raters.OVERLOAD_WAITS) + 1)
+
+
+def test_write_json_replaces_atomically_and_leaves_no_temp_file(tmp_path, monkeypatch):
+    target = tmp_path / "p.json"
+    raters.write_json(target, {"a": 1})
+    replaced = []
+    real = raters.os.replace
+    monkeypatch.setattr(raters.os, "replace", lambda s, d: (replaced.append((s, d)), real(s, d)))
+    raters.write_json(target, {"a": 2})
+    assert json.loads(target.read_text(encoding="utf-8")) == {"a": 2}
+    assert len(replaced) == 1 and str(replaced[0][1]) == str(target)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["p.json"]
+
+
+def test_judge_b_records_the_paid_list_price_from_tokens():
+    def post(url, body, key):
+        return 200, {"model": body["model"], "choices": [{"message": {"content": json.dumps(REPLY)}}],
+                     "usage": {"prompt_tokens": 1_000_000, "completion_tokens": 1_000_000}}
+
+    _, meta = raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post)
+    assert meta["cost_usd"] == pytest.approx(0.75 + 3.75)
+    _, meta = raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, models=("gemini-2.5-flash",))
+    assert meta["cost_usd"] == pytest.approx(0.30 + 2.50)
+
+
+def test_main_accepts_the_stable_model_as_a_pin():
+    assert "gemini-2.5-flash" in raters.PINNABLE_MODELS
+    assert "gemini-2.5-flash" not in raters.JUDGE_B_MODELS
+
+
+def test_judge_b_pinned_to_one_model_never_falls_back():
+    calls = []
+
+    def post(url, body, key):
+        calls.append(body["model"])
+        return 503, {"error": {"message": "high demand"}}
+
+    with pytest.raises(raters.ReplyError):
+        raters.call_gemini("SYNTHETIC prompt", FAKE_KEY, post=post, sleep=lambda s: None, models=("gemini-3.6-flash",))
+    assert set(calls) == {"gemini-3.6-flash"}
+
+
+def test_main_rejects_a_judge_b_model_outside_the_known_list(capsys):
+    assert raters.main(["--rater", "B", "--notes", "all", "--out", "x.json", "--model", "gemini-9-ultra"]) == 2
+
+
+# rubric v2: task data in the prompt, a prompt-size cap, real provenance and the public-task check.
+DATA = {"tables": {"rooms": {"columns": ["id", "room_no"], "rows": [[3, "103"], [9, "209"]]}},
+        "files": {"specs/SYNTHETIC_spec.txt": "Part 2 SYNTHETIC spec line\n"}}
+V1_N01_PROMPT_SHA256 = "3b3810adde98eba56004324c5214266af9aa9b2df9844b0533f76d7d30dc056e"
+
+
+def test_v1_prompt_for_n01_is_byte_identical():
+    import csv
+    import hashlib
+
+    irr = raters.REPO / "irr"
+    with (irr / "sample" / "sheet.csv").open(encoding="utf-8-sig", newline="") as fh:
+        text = {r["note"]: r["note_text"] for r in csv.DictReader(fh)}["N01"]
+    packet = json.loads((irr / "sample" / "packets.json").read_text(encoding="utf-8"))["N01"]
+    rules = (irr / "rules" / "joseph-rule-set.md").read_text(encoding="utf-8")
+    prompt = raters.build_prompt(rules, "N01", text, packet)
+    assert hashlib.sha256(prompt.encode("utf-8")).hexdigest() == V1_N01_PROMPT_SHA256
+
+
+def test_task_data_renders_after_the_packet_and_never_inside_the_json():
+    packet = {**PACKET, "data": DATA}
+    a = raters.build_prompt("SYNTHETIC RULES", "N01", "SYNTHETIC note", packet)
+    b = raters.build_prompt("SYNTHETIC RULES", "N01", "SYNTHETIC note", packet)
+    assert a == b and packet["data"] == DATA
+    head, rest = a.split("=== GRADING PACKET (JSON) ===\n", 1)
+    dump, after = rest.split("\n\n=== TASK DATA ===\n", 1)
+    assert json.loads(dump) == PACKET
+    block = after.split("\n\n=== NOTE N01 ===", 1)[0]
+    assert block == ("-- table rooms (id, room_no)\n[3,\"103\"]\n[9,\"209\"]\n"
+                     "-- file specs/SYNTHETIC_spec.txt\nPart 2 SYNTHETIC spec line")
+    assert raters.build_prompt("SYNTHETIC RULES", "N01", "SYNTHETIC note", PACKET).count("=== TASK DATA ===") == 0
+
+
+def write_v2_inputs(tmp_path, packets_doc, manifest_rows="T01-1,T01,public,0,easy\n"):
+    sheet, packets, rules = write_inputs(tmp_path)
+    packets.write_text(json.dumps(packets_doc), encoding="utf-8")
+    sheet.write_text("note,task_id,note_text,c1,c2,c3,c4,c5\n" + "".join(
+        f"{n},{p['task_id']},SYNTHETIC note {n},,,,,\n" for n, p in packets_doc.items()), encoding="utf-8")
+    manifest = tmp_path / "manifest.csv"
+    manifest.write_text("task_id,template,split,seed,tier\n" + manifest_rows, encoding="utf-8")
+    return sheet, packets, rules, manifest
+
+
+def counting_model(sent):
+    def model(prompt):
+        note = re.search(r"=== NOTE (N\d+) ===", prompt).group(1)
+        sent.append(note)
+        return json.dumps({**REPLY, "note": note}), {"served_model": "fake", "fallback": False}
+    return model
+
+
+def test_run_refuses_every_prompt_over_the_cap_before_the_first_call(tmp_path, capsys):
+    big = {**PACKET, "data": {"tables": {}, "files": {"big.txt": "x" * raters.MAX_PROMPT_CHARS}}}
+    sheet, packets, rules, manifest = write_v2_inputs(tmp_path, {"N01": PACKET, "N02": big, "N03": big})
+    sent, out = [], tmp_path / "rater-a-v2.json"
+    assert raters.run("A", ["all"], sheet, packets, rules, out, counting_model(sent), usage_dir=tmp_path / "usage",
+                      manifest=manifest) == 2
+    err = capsys.readouterr().err
+    assert sent == [] and not out.exists()
+    assert "N02, N03" in err and "N01" not in err and str(raters.MAX_PROMPT_CHARS) in err
+
+
+def test_run_records_the_real_rules_and_packets_paths(tmp_path):
+    sheet, packets, rules, manifest = write_v2_inputs(tmp_path, {"N01": {**PACKET, "data": DATA}})
+    v2_rules = tmp_path / "joseph-rule-set-v2.md"
+    v2_rules.write_text("SYNTHETIC RULES v2", encoding="utf-8")
+    out = tmp_path / "rater-a-v2.json"
+    assert raters.run("A", ["N01"], sheet, packets, v2_rules, out, counting_model([]), usage_dir=tmp_path / "usage",
+                      manifest=manifest) == 0
+    doc = json.loads(out.read_text(encoding="utf-8"))
+    rel = tmp_path.resolve().relative_to(raters.REPO).as_posix()
+    assert doc["rules"] == f"{rel}/joseph-rule-set-v2.md" and doc["packets"] == f"{rel}/packets.json"
+
+
+def test_a_v1_rerun_still_records_the_v1_rules_path(tmp_path):
+    sheet, packets, _rules = write_inputs(tmp_path)
+    out = tmp_path / "rater-a.json"
+    assert raters.run("A", ["N01"], sheet, packets, raters.REPO / "irr" / "rules" / "joseph-rule-set.md", out,
+                      counting_model([]), usage_dir=tmp_path / "usage") == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["rules"] == "irr/rules/joseph-rule-set.md"
+
+
+@pytest.mark.parametrize("rater", ["A", "B"])
+@pytest.mark.parametrize("rows", ["T01-1,T01,holdout,private,easy\n", ""])
+def test_run_refuses_data_from_a_task_that_is_not_public(tmp_path, capsys, rater, rows):
+    sheet, packets, rules, manifest = write_v2_inputs(tmp_path, {"N01": {**PACKET, "data": DATA}}, rows)
+    rel = tmp_path.resolve().relative_to(raters.REPO).as_posix()
+    allow = tmp_path / "allow.txt"
+    allow.write_text(f"{rel}/**\n", encoding="utf-8")
+    sent, out = [], tmp_path / "rater-v2.json"
+    assert raters.run(rater, ["N01"], sheet, packets, rules, out, counting_model(sent), usage_dir=tmp_path / "usage",
+                      allowlist=allow, manifest=manifest) == 2
+    err = capsys.readouterr().err
+    assert sent == [] and not out.exists()
+    assert "public" in err and "T01-1" not in err
+
+
+def test_run_sends_data_from_a_public_task_and_skips_the_check_without_data(tmp_path):
+    sheet, packets, rules, manifest = write_v2_inputs(
+        tmp_path, {"N01": {**PACKET, "data": DATA}, "N02": {**PACKET, "task_id": "T09-9"}})
+    sent = []
+    assert raters.run("A", ["all"], sheet, packets, rules, tmp_path / "rater-a-v2.json", counting_model(sent),
+                      usage_dir=tmp_path / "usage", manifest=manifest) == 0
+    assert sent == ["N01", "N02"]
+
+
+def test_main_passes_the_manifest_flag_to_run(tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(raters, "run", lambda *a, **kw: seen.update(kw) or 0)
+    manifest = tmp_path / "SYNTHETIC-manifest.csv"
+    assert raters.main(["--rater", "A", "--notes", "N01", "--out", str(tmp_path / "x.json"),
+                        "--manifest", str(manifest)]) == 0
+    assert seen["manifest"] == manifest
+    assert raters.main(["--rater", "A", "--notes", "N01", "--out", str(tmp_path / "x.json")]) == 0
+    assert seen["manifest"] == raters.REPO / "evals" / "task-manifest.csv"

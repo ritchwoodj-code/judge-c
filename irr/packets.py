@@ -9,6 +9,15 @@ id-to-number lookups for submittals and RFIs. It never holds the model name. The
 public task from its manifest seed with the public generator, once per task. It refuses a holdout task and
 never prints its id. It never overwrites the output.
 
+    uv run --frozen --project environments/judge_c_construction python -I irr/packets.py \
+        --key irr/key/key.csv --data --match-v1 irr/sample/packets.json \
+        --out irr/sample/packets-v2.json --work <empty scratch folder>
+
+--data adds each task's data to its packet: every database table but meta, with its columns and its rows in
+id order, and every workspace file by its workspace path. The canary line comes out of each file, and the run
+stops when the word canary still appears anywhere in the output. --data needs --match-v1, which stops the run
+when any v1 field of a regenerated packet differs from the stored v1 packet, so v2 packets carry the same truth.
+
 Exit 0 on a run. Exit 2 on bad input, with one line on stderr.
 """
 
@@ -33,6 +42,10 @@ REQUIRED_ACTION = {
 # The architect gets review reminders and closeout RFIs. The contractor gets every other transmittal.
 ARCHITECT_TEMPLATES = {"T08", "T10"}
 LOOKUP_TABLES = ("submittal_log", "rfis")
+# The fields every packet held in v1. --match-v1 compares exactly these.
+V1_FIELDS = ("task_id", "template", "prompt", "truth", "correct_party", "required_action", "lookups")
+# The start of the canary line the generator writes first in every workspace data file.
+CANARY_PREFIX = "judge-c-generated canary"
 
 
 def make_task(template: str, seed: int, tier: str, out: Path) -> Path:
@@ -46,7 +59,29 @@ def manifest_rows(manifest: Path) -> dict[str, dict]:
         return {r["task_id"]: r for r in csv.DictReader(x for x in fh if x.strip() and not x.startswith("#"))}
 
 
-def packet(task_dir: Path, task_id: str, template: str) -> dict:
+def task_data(task_dir: Path) -> dict:
+    """Every table but meta and every workspace file of one task, with each canary line removed."""
+    con = sqlite3.connect(f"file:{task_dir / 'judge_c.db'}?mode=ro", uri=True)
+    try:
+        names = sorted(r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'"))
+        tables = {}
+        for name in names:
+            if name == "meta":
+                continue
+            cur = con.execute(f"SELECT * FROM {name} ORDER BY id")
+            tables[name] = {"columns": [d[0] for d in cur.description], "rows": [list(r) for r in cur.fetchall()]}
+    finally:
+        con.close()
+    workspace = task_dir / "workspace"
+    files = {}
+    for path in (p for p in workspace.rglob("*") if p.is_file()):
+        text = path.read_text(encoding="utf-8")
+        files[path.relative_to(workspace).as_posix()] = "".join(
+            line for line in text.splitlines(keepends=True) if CANARY_PREFIX not in line)
+    return {"tables": tables, "files": dict(sorted(files.items()))}
+
+
+def packet(task_dir: Path, task_id: str, template: str, data: bool = False) -> dict:
     truth = json.loads((task_dir / "truth.json").read_text(encoding="utf-8"))
     truth.pop("_canary", None)
     prompt = json.loads((task_dir / "task.json").read_text(encoding="utf-8"))["prompt"]
@@ -58,9 +93,19 @@ def packet(task_dir: Path, task_id: str, template: str) -> dict:
                    for t in LOOKUP_TABLES if t in tables}
     finally:
         con.close()
-    return {"task_id": task_id, "template": template, "prompt": prompt, "truth": truth,
-            "correct_party": architect if template in ARCHITECT_TEMPLATES else contractor,
-            "required_action": REQUIRED_ACTION[template], "lookups": lookups}
+    out = {"task_id": task_id, "template": template, "prompt": prompt, "truth": truth,
+           "correct_party": architect if template in ARCHITECT_TEMPLATES else contractor,
+           "required_action": REQUIRED_ACTION[template], "lookups": lookups}
+    if data:
+        out["data"] = task_data(task_dir)
+    return out
+
+
+def v1_mismatches(out: dict, v1: dict) -> list[str]:
+    """Each note whose regenerated v1 fields differ from the stored v1 packet, or that the v1 file lacks."""
+    def norm(p):
+        return json.loads(json.dumps({k: p.get(k) for k in V1_FIELDS}, sort_keys=True))
+    return [note for note, p in out.items() if note not in v1 or norm(p) != norm(v1[note])]
 
 
 def main(argv=None) -> int:
@@ -69,8 +114,12 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--work", required=True, type=Path, help="an empty folder for the regenerated tasks")
     ap.add_argument("--manifest", type=Path, default=REPO / "evals" / "task-manifest.csv")
+    ap.add_argument("--data", action="store_true", help="add every table and workspace file of each task")
+    ap.add_argument("--match-v1", type=Path, help="stored v1 packets.json that the regenerated v1 fields must match")
     args = ap.parse_args(argv)
     try:
+        if args.data and not args.match_v1:
+            raise ValueError("--data needs --match-v1, so the v2 packets provably carry the v1 truth")
         if args.out.exists():
             raise ValueError(f"{args.out.name} already exists, and this script never overwrites")
         rows = manifest_rows(args.manifest)
@@ -85,13 +134,26 @@ def main(argv=None) -> int:
             if task_id not in built:
                 row = rows[task_id]
                 task_dir = make_task(row["template"], int(row["seed"]), row["tier"], args.work / task_id)
-                built[task_id] = packet(task_dir, task_id, row["template"])
+                built[task_id] = packet(task_dir, task_id, row["template"], args.data)
             out[note] = built[task_id]
-        args.out.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        if args.match_v1:
+            bad = v1_mismatches(out, json.loads(args.match_v1.read_text(encoding="utf-8")))
+            if bad:
+                raise ValueError(f"v1 fields differ from {args.match_v1.name} on {', '.join(bad)}")
+        text = json.dumps(out, indent=1, sort_keys=True) + "\n"
+        if args.data and "canary" in text.lower():
+            raise ValueError("the output still holds the word canary, so nothing was written")
+        args.out.write_text(text, encoding="utf-8", newline="\n")
     except (ValueError, OSError, KeyError, json.JSONDecodeError, sqlite3.Error) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(f"PACKETS {len(out)} notes, {len(built)} tasks")
+    if args.match_v1:
+        print(f"MATCH-V1 {len(out)} of {len(out)} notes match {args.match_v1.name} on {', '.join(V1_FIELDS)}")
+    if args.data:
+        sizes = {note: len(json.dumps(p, indent=1, sort_keys=True)) for note, p in out.items()}
+        top = max(sizes, key=sizes.get)
+        print(f"PACKET CHARS max {sizes[top]} on {top}, total {sum(sizes.values())} over {len(sizes)} notes")
     return 0
 
 

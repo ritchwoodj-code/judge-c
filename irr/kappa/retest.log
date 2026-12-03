@@ -1,0 +1,10 @@
+c1 Judge A test-retest: kappa 1.000, n 40, agree 40/40
+c2 Judge A test-retest: kappa 0.925, n 40, agree 39/40
+c3 Judge A test-retest: kappa 1.000, n 40, agree 40/40
+c4 Judge A test-retest: kappa 0.844, n 40, agree 39/40
+c5 Judge A test-retest: kappa 0.844, n 40, agree 39/40
+c1 Judge B test-retest: kappa 1.000, n 40, agree 40/40
+c2 Judge B test-retest: kappa 0.714, n 40, agree 36/40
+c3 Judge B test-retest: kappa 0.172, n 40, agree 34/40
+c4 Judge B test-retest: kappa 0.776, n 40, agree 37/40
+c5 Judge B test-retest: kappa 1.000, n 40, agree 40/40

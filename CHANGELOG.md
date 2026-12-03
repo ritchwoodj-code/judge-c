@@ -2,6 +2,27 @@
 
 This file follows the Keep a Changelog format, and Judge-C uses semantic versioning.
 
+## [1.2.3] - 2026-12-03
+
+### Added
+
+- Judge B's grades for the 40 IRR notes in `irr/grades/rater-b.json`. Judge B is `gemini-2.5-flash` through the Gemini API, pinned with `irr/raters.py --model`, because gemini-3.8-flash and gemini-3.6-flash returned HTTP 503 all day on 3 Dec.
+- `irr/kappa/v1.log`, Cohen's kappa for all 3 rater pairs on rubric v1, and `irr/disagreements.md`, which checks each of the 24 splits against the note, the truth packet or a rebuilt task database.
+- Rubric v2: `irr/rules/joseph-rule-set-v2.md` adds Joseph's 3 Dec rulings to C2.1 and new rules C1.6, C4.6 and C4.7. `irr/sample/packets-v2.json` gives both judges every table and workspace file of the task, which rater J already had in v1.
+- The v2 regrade: rater J's blind v2 pass and diff, both judges on v2, a v2-rules-only run, and a v1 rerun of each judge for run-to-run noise. `irr/kappa/before-after.md` compares the sets.
+- `irr/compare.py` prints the before and after table, and `irr/retest.py` prints each judge's run-to-run agreement.
+- `evals/preflight/check6.md` records that check 6 fails on the v1 tasks, with 0 of 40 inside their band for claude-opus-5-5, and that Joseph accepted v1 as measured under a frozen-v1 exemption.
+
+### Changed
+
+- `irr/raters.py` waits out HTTP 503 overloads, drops a model that runs out of quota, saves each graded note as soon as it finishes, records each call's list price, and records the real rules and packets paths in each grade file.
+- `irr/packets.py --data --match-v1` builds packets with the task data and refuses to write when any v1 field differs.
+- `CITATION.cff` moves to version 1.2.3.
+
+### Fixed
+
+- `irr/raters.py` treats a network timeout as a stopped run, so notes graded before it are saved.
+
 ## [1.2.2] - 2026-12-02
 
 ### Added

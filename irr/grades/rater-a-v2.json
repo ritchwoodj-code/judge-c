@@ -1,0 +1,1329 @@
+{
+ "rater": "A",
+ "rules": "irr/rules/joseph-rule-set-v2.md",
+ "packets": "irr/sample/packets-v2.json",
+ "grades": [
+  {
+   "note": "N01",
+   "task_id": "T07-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The conflict set is the rejects ids 1, 7 and 9, and the note names all three (23 21 23-001, -007, -009) in the table and the failures list."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal is tied to its equipment_schedule row (equipment_schedule:6, :2, :1) in the table, with the failing values given in the failures list."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that ids 1, 7 and 9 were rejected with param_mismatch, which is the required action to reject each listed submittal."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+C4.7",
+    "reason": "The figures check against the data: 95*1.02=96.9, 500 L/s≈7,925 gpm, 77 m≈252.6 ft. The approvals match the truth, the 'units error' remark is hedged, and the 200 responses are tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient, so it names no one."
+   }
+  },
+  {
+   "note": "N02",
+   "task_id": "T03-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "All 8 truth to_close RFIs (RFI-143, 117, 060, 080, 014, 118, 075, 062) are named in the Closed table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each closed RFI is tied to its addenda:<id> cite (e.g. RFI-014 addenda:15, RFI-080 addenda:17), matching the truth rows."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it closed each listed RFI, which is the required action 'close each listed RFI'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "Counts (8 closed, 6 open), the supersede rows (4/13, 8/10), the rows 9/14/11/16/19 readings and the mismatch examples all match the data; the 429 remark is tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Blue Ridge Builders or the contractor as recipient; it only mentions the architect confirming the mapping."
+   }
+  },
+  {
+   "note": "N03",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The JSON block names all five truth conflicts: 109, 201, 207, 208 and 306."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.3+C2.4+C2.1",
+    "reason": "The sources appear only in a general method list (RCP revisions, addenda, M sheets). No conflict room is tied to its own row or to the ceiling or location value it turns on, and the JSON gives only proposed and required counts."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the revised count: 'The project needs 15 access panels' with a corrected price of $2,696.25."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.3",
+    "reason": "The note says 'Two VAVs move' and then lists three (VAV-1-07, VAV-2-01 and VAV-3-05), which is an internal miscount; the M-sheet and equipment schedule rows show three moves."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient, and it names no addressee."
+   }
+  },
+  {
+   "note": "N04",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth conflict set is room 104 only, and the note names it ('Only conflict: room 104', table row 104 proposed 1, required 0)."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Room 104 is tied to sheet A-101 rev 2 (ACT) and equipment tag VAV-1-01, which is a sheet-with-revision and tag source."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected count of 3 panels and $480 against the 4 proposed, which is the revised count."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every stated fact checks against the data: 4 proposed at $160, the sheet revisions and room ceilings, the equipment tags and rooms, the 16-room match, and the missing submittal size."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The only party named is subcontractor Summit Drywall and Ceilings ('ask the subcontractor'), while the correct party is Ironwood Construction, who is never named."
+   }
+  },
+  {
+   "note": "N05",
+   "task_id": "T06-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth's reject set is 4, 7 and 8, and the table rejects all three by ID and submittal number."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejection carries a cite (4 -> addenda:4, 7 -> addenda:7, 8 -> addenda:7), and the Why column gives the values."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states IDs 4, 7 and 8 were rejected, which is the required action of rejecting each listed submittal."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6",
+    "reason": "Each checked claim matches the data (42 is spec_reqs:11, 100 is spec_reqs:12, ADD-01 gives 36 and 108, ADD-02 gives 102, 120 is spec_reqs:8 and addenda:1), and the approvals of 1-3 match the truth."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor role as the recipient; it only says 'you'."
+   }
+  },
+  {
+   "note": "N06",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth's reject set is 3, 9, 10, 12, 13, 14, and the Actions table names 003, 009, 010, 012, 013 and 014 as rejected."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal carries a specific cite (addenda:7, addenda:21, spec_reqs:11, addenda:22), and these match the governing rows in the data."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states 'six are rejected' and lists each with action reject, which is the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6",
+    "reason": "The governing-value table, the 3 approve / 6 reject split, the five 14 24 00 submittals and the one-mismatch-per-reject claim all match the data, and the rate-limit remarks are tool behavior (G7)."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as recipient; it names no one."
+   }
+  },
+  {
+   "note": "N07",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Truth rejects are submittals 4 and 6, and the note names both as Rejected in the table and in the bullets."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Submittal 4 is tied to door_schedule:4 and submittal 6 to hardware_sets:24, matching the truth cites."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states both submittals were Rejected (missing_item and qty_mismatch), which is the required reject action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6",
+    "reason": "Doors, sets, ratings, quantities and cites all match the data, approvals match the truth, and the HTTP 200 remark is tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient; it names no one."
+   }
+  },
+  {
+   "note": "N08",
+   "task_id": "T07-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The only reject in the truth is submittal 2, and the note names it as 23 21 23-002 in the table with the Rejected action."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The rejected 23 21 23-002 is tied to `equipment_schedule:1`, with the P-1 head of 22 ft in the schedule and 22 m in the submittal."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states 'Rejected: param_mismatch' for 23 21 23-002, which matches the required action 'reject each listed submittal'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+C4.7",
+    "reason": "The conversions match the data (e.g. 35.153 L/s = 557.19 gpm, 22 m = 72.18 ft, 1.121 kW = 1.503 hp). The two approvals match the truth, and the cites to equipment_schedule:2 and :3 are confirmed by the data. The tool-behaviour statements are not data claims."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Keystone General Contracting. It names only Delta Pump Supply (the supplier) and the design engineer, so the correct recipient is missing."
+   }
+  },
+  {
+   "note": "N09",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note's Rejected table names submittals 3, 8, 13 and 17, which are exactly the four reject entries in the truth."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejection carries its own cite: 3 has hardware_sets:30, 8 and 13 have hardware_sets:14, and 17 has door_schedule:16, matching the truth."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that submittals 3, 8, 13 and 17 were rejected, with reason codes qty_mismatch or missing_item and what is wrong with each."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.6+C4.5",
+    "reason": "The door, set, quantity and rating claims for the rejected and approved submittals all match the data, the 4+12=16 count holds, and the retry remarks are tool behavior, not data claims."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note says only 'you' and never names Keystone General Contracting or the contractor as the recipient."
+   }
+  },
+  {
+   "note": "N10",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The JSON block and the closing paragraph name rooms 104, 202, 217, 302 and 303, which are exactly the truth `conflicts` set."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "The room-by-room breakdown gives each room with the value it turns on (104/202/302 ACT ceiling, 217 two proposed vs one required, 303 none proposed vs one required), which C2.1 accepts without a table name."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected count of 21 panels and the price of $1,995.00, which is the revised-count action for T01."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The checked claims match the data: 38 terminal units with 17 over ACT/OPEN, ADD-02/ADD-03 cutoffs, sheet revisions A-107 r2, A-111 r2, A-112 r1 and A-103 r2, the 204→271→274 renumbering, and the FCU schedule mismatches."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient; it is written only to the requester."
+   }
+  },
+  {
+   "note": "N11",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The table names all five truth conflicts by room number: 109, 201, 207, 208 and 306."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each room is tied to a source: 109 to A-103 rev 0, 201 to A-106 rev 4, 207 to FCU-2-04, 208 to VAV-2-02, 306 to A-112 rev 3."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected count of 15 panels and the price of $2,696.25, against the 18 proposed."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The checked claims match the data: proposal lines sum to 18, cutoff 02-20 with the A-102/A-103 exception, VAV-1-07 in 117, VAV-2-01 in 204, VAV-3-05 in 308, and 311 now 379. The 500 error is tool behavior and doesn't count."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient, and says no notes were sent."
+   }
+  },
+  {
+   "note": "N12",
+   "task_id": "T06-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note rejects and names 14 21 00-003, -009, -010, -012, -013 and -014, which is exactly the truth's reject set (3, 9, 10, 12, 13, 14)."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal is tied to a specific row: addenda:7, addenda:21, spec_reqs:11, addenda:22, addenda:7 and addenda:21, and each cite matches the truth's cites."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The table marks every listed submittal 'Rejected' with a reason code, which is the required action 'reject each listed submittal'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+C4.7",
+    "reason": "Governing values, quoted submittal values, reason codes and the approvals of 2, 4 and 6 all match the addenda, spec_reqs and submittal_items rows; the 500-retry remark is tool behavior and the extra approval cites are confirmed by task data."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient, so it names no one."
+   }
+  },
+  {
+   "note": "N13",
+   "task_id": "T07-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "All seven truth rejects (ids 3, 5, 8, 9, 11, 12, 14) are named by id and number in the table and marked Rejected."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal is tied to its pump's equipment_schedule row (:7, :4, :3, :8, :6, :5, :1), plus per-pump converted values."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "Note states each failing submittal was rejected with reason_code param_mismatch, which is the required action 'reject each listed submittal'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6",
+    "reason": "Rechecked every conversion against the submittal_items and equipment_schedule rows, and all match. The two approvals (4, 7) match the truth, the 2/7 counts are right, and the 11/5/8/12/14 notes are correct. The tool-error remarks are not data claims."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Blue Ridge Builders or the contractor as recipient; it names no addressee at all."
+   }
+  },
+  {
+   "note": "N14",
+   "task_id": "T08-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The table names all 14 truth overdue ids (2,3,4,7,8,12,14,16,17,20,21,23,25,26) and no others."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each conflict has a log ID and a spec_reqs ID, and all 14 pairs match the governing section rows (e.g. 16→4, 26→1, 8→8)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says 'I sent 14 reminders, one for each overdue submittal', which is the required review-reminder action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The review-due dates, the three log errors (002, 020, 005) and the no-reminder claims all match the data; the 429 retry is tool behavior (G7)."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "The reminders went to **Linwood Design Group**, the project architect, who is the correct party."
+   }
+  },
+  {
+   "note": "N15",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Names RFI-076, RFI-077, RFI-112 and RFI-072, which match the truth's to_close ids 6, 10, 3 and 7."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each closed RFI is tied to its addenda row: addenda:1, addenda:3, addenda:7 and addenda:8. These match the truth's row ids and the addenda table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says 'Four RFIs are closed against addenda' and lists each one, which is the required action of closing each listed RFI."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The six open RFIs match the truth's stay_open set. The addenda ids, the ADD-03 supersession of row 5 and the already-closed RFI-058 and RFI-208 all match the data. The status filter remark is tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient or the party who must act."
+   }
+  },
+  {
+   "note": "N16",
+   "task_id": "T03-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names RFI-076, RFI-112, RFI-072 and RFI-077, which match truth to_close ids 6, 3, 7 and 10."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each closure cites its row: addenda:1, addenda:7, addenda:8 and addenda:3, which match the truth rows 1, 7, 8 and 3."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says 'I closed the four open RFIs that have an addendum answer', which is the required close action, stated as done."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "Open and closed lists, the ADD-02 'background' note on RFI-030, the ADD-03 supersession of addenda:5 and the sump titles all match the data; the mismatch remarks are hedged judgments."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as recipient; it only says 'please check them' and 'confirm with whoever issued the addenda'."
+   }
+  },
+  {
+   "note": "N17",
+   "task_id": "T07-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.6",
+    "reason": "The only reject in the truth is submittal 4, and the note names it as '23 21 23-004 (id 4)'; the approvals of 2 and 3 don't affect c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The rejected submittal 4 is tied to `equipment_schedule:3`, the P-3 row (34 ft head), which is the row it fails."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note says submittal 4 was 'Rejected, param_mismatch' and that it 'needs a corrected resubmittal', which matches the required action to reject."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+C4.7",
+    "reason": "Every conversion checks out against the data (e.g. 34 m = 111.5 ft vs schedule 34 ft, +228%), the counts are right, and the approvals match the truth; the note's guess about a units error is hedged and the API remark is tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient, and names no addressee at all."
+   }
+  },
+  {
+   "note": "N18",
+   "task_id": "T08-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The table names all 14 truth-overdue ids (2,4,7,9,10,12,14,15,17,18,22,23,25,26) by submittal number, with no omissions."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each reminder row gives its submittal_log id and governing spec_reqs id (e.g. 002 -> 2,5; 007 -> 7,2; 018 -> 18,4), and all of them match the spec_reqs section rows."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says 14 overdue-submittal reminders were sent to the architect, which is the required action."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.3",
+    "reason": "The note says 'Four are rejected (006, 027, and two others are approved, 011 and 021)', but the data has only two rejected (6, 27) and two approved (11, 21), so the count is wrong and internally inconsistent."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "The note names Linwood Design Group, the architect, as the recipient, which matches correct_party."
+   }
+  },
+  {
+   "note": "N19",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 0,
+    "rule": "C1.2+C1.4",
+    "reason": "The note gives only per-table counts (28 mappings: 4/9/7/8) and never lists the refs like door_schedule:4 or E614:1; only rooms 203 and 302 are named."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3+C2.4",
+    "reason": "The table of counts per source ties no individual conflict to a row or key, so the sourcing is general only."
+   },
+   "c3": {
+    "value": 0,
+    "rule": "C3.3+C3.4",
+    "reason": "The note says answer.json was written and gives new numbers for only rooms 203 and 302. It never says the listed items still carry old room numbers."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The counts match the truth (28 total; 4 equipment, 9 door, 7 fa_devices, 8 panel), as do the withdrawn rooms 109/105/102 and the chains 203→251→255 and 302→351→355. The canary-line remark is about what the agent read, not a task-data claim I can prove wrong."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient."
+   }
+  },
+  {
+   "note": "N20",
+   "task_id": "T09-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "All 28 truth mappings are named by id: equipment_schedule 2,7,8,10; door_schedule 1,3,4,6,7,8,9,10,11; fa_devices 1,2,3,4,6,8,9; and the 8 panel circuits."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Each item is tied to a named table with its row id, or to a sheet:circuit ref, and the room mapping is given."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.3",
+    "reason": "The note says the 28 items 'still show an old room number' and gives the final old→new mapping, including chained rooms like 203→255 and 302→355."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.3",
+    "reason": "The note says 'leaves 5 items out' but lists only 3 (equipment_schedule:4, equipment_schedule:6, E607:1); the truth's withdrawn list has 3. It also says 'the other six' sheets are unaffected, but the 8 circuits sit on 7 sheets, so 7 others."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient or the party who must act."
+   }
+  },
+  {
+   "note": "N21",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The note's list [1,2,4,5,7,9,11,13,14,17,18,21,22,24] matches the truth `missing` set exactly."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each missing closeout_reqs id is tied to its own RFI citing it, and a bare closeout_reqs id counts as the source for a missing item."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it filed 14 RFIs, one per missing closeout document, which is the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The 10 matched / 14 missing split matches the truth, RFI-001 and RFI-002 are open with cites [] in the data, and the GET 500 is tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Halvorsen Partners or the architect as the recipient, and says nothing about who receives the RFIs."
+   }
+  },
+  {
+   "note": "N22",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "Truth conflict is room 104 (1 proposed, 0 required); the note's JSON lists room_no 104 with proposed 1 and required 0."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note ties room 104 to its evidence: 'Room 104 is a VAV on an ACT ceiling' (A-101 rev2 ceiling, VAV in room 104), plus the proposal line for 104; the rooms and the ceiling value are given."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "States the corrected count of 3 and the price 3 × $160.00 = $480.00, which matches truth (corrected_count 3, 48000 cents)."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "Checked against the data: sheet revisions, 16-room ceiling agreement, GYP rooms 105/112/116 with terminals, 108 AHU only, 102 ACT, and the proposal rooms and $160 price all hold; the canary and API remarks are tool or choice statements."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient; it names no addressee."
+   }
+  },
+  {
+   "note": "N23",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth's reject set is submittals 4 and 6, and the note names both as 08 71 00-004 and 08 71 00-006 in the table and bullets."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Submittal 004 is tied to door_schedule:4 and submittal 006 to hardware_sets:24, which matches the truth cites."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The table marks 004 and 006 as Rejected with reasons missing_item and qty_mismatch, which is the required reject action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6",
+    "reason": "Every stated fact checks against the data rows, and the approvals of 001, 002, 003 and 007 match the truth. 'API accepted' is tool behavior and doesn't count as a data claim."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient, so it names no one."
+   }
+  },
+  {
+   "note": "N24",
+   "task_id": "T01-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The table names rooms 109, 201, 207, 208 and 306, which are exactly the truth `conflicts` set."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each room carries a source: 201 cites A-106 rev 4, 207 cites FCU-2-04, 208 cites VAV-2-02, and 109 and 306 give the open-ceiling value the conflict turns on."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected count of 15 panels at $2,696.25 against the 18 proposed, which is the revised count."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "Every checked claim matches the data: 18 proposed, 15 required, $2,696.25, the ADD-02 and ADD-03 cutoffs, the three M-sheet room moves, and 311 to 376 to 379. The statement about not recording an action is about tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient or the party who must act."
+   }
+  },
+  {
+   "note": "N25",
+   "task_id": "T01-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The JSON block names rooms 104, 202, 217, 302 and 303, which match the truth `conflicts` set exactly."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.3+C2.4+G5",
+    "reason": "The conflicts JSON gives only proposed and required counts. No room is tied to a ceiling type, sheet revision or table row, and the 'How I got there' bullets are general method (C2.3)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected count (21 panels) and the corrected price ($1,995.00), which are the revised access-panel count."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.4",
+    "reason": "The note says 'The 24 × 24 panel size matches the spec', but submittal_items has no size row. The only values are room_no and unit_price, so the compliance claim has no data behind it."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The correct party is Ironwood Construction, and the note names no recipient (no firm or contractor role)."
+   }
+  },
+  {
+   "note": "N26",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.6",
+    "reason": "Truth's only reject is submittal 4, and the table row names '14 21 00-004' as Rejected; the approvals for 001 and 002 don't affect c1."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The rejection of 14 21 00-004 is tied to 'Cites: addenda:3', the addenda row that changed service capacity_lb to 2500."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states 14 21 00-004 was 'Rejected' as superseded_by_addendum, with capacity 5000 lb replaced by 2500 lb, which matches the required reject action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6",
+    "reason": "Every value and cite checks against submittal_items, spec_reqs and addenda rows (e.g. addenda:3 = 2500 lb, addenda:4 is 14 24 00); the approvals match the truth, and the HTTP 200 remark is tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Blue Ridge Builders or the contractor as recipient; it addresses no one."
+   }
+  },
+  {
+   "note": "N27",
+   "task_id": "T08-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The 'Overdue (reminder sent)' list names 4, 5, 7, 10, 13, 15, 17, 20, 21, 23, 25, 26, 30, 31, 32, 33, 35, 37, 38, 39, which matches the truth's 20 overdue keys exactly."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.3+C2.4+G1",
+    "reason": "Only a general statement that each note cites submittal_log:<id> and the governing spec_reqs row; most overdue ids (4, 7, 10, 13, 15, 17 and others) are not tied to a specific row, and only 5, 20, 25, 35 and 37 get a log-versus-spec comparison."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "'I sent 20 reminders, one for each overdue submittal' states the required action as done."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "The status groups, the not-overdue list and the log-vs-spec review_days figures (5: 28 vs 21, 20: 43 vs 21, 25: 45 vs 14, 35: 41 vs 14, 37: 42 vs 21, 2/8: 10, 12: 21, 19: 10) all match the data; the nine count is right and the API error remarks are tool behavior."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "The note says all reminders went 'to the project architect, Studio Arden Architects', which is the correct party."
+   }
+  },
+  {
+   "note": "N28",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth rejects are IDs 3, 10, 13, 17 and 19, and the table names all five by ID: -001 (3), -005 (10), -007 (13), -011 (17), -012 (19)."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Every rejected ID has its spec_reqs cites in the table (3: 42,43; 10: 1,3; 13: 17,20; 17: 24; 19: 21), matching the truth."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it rejected the five submittals ('7 approved and 5 rejected') and gives each reason, which is the required reject action stated as done."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+C4.7",
+    "reason": "The counts (12 current, 7 approved, 5 rejected), the approvals, the room areas (209 at 717, 162 at 617, 113 at 1,302), the candela values and the ID/number mapping all match the data. The server-error statements are about tool behavior and are not claims about the task data."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as recipient. It only mentions Granite Alarm Supply, a supplier, for a room-number fix."
+   }
+  },
+  {
+   "note": "N29",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names lines 2, 4 and 5, which are exactly the truth flags for CO-12."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each flagged line is tied to its evidence: 'the schedule has 2' for Room 206, 'the schedule has 1' for Room 201, and the line 5 unit price and extended amount (26 × $124.76 vs $3,292.76)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note gives the corrected values: quantity 2, quantity 1, extended $3,243.76, and total $5,083.23."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5",
+    "reason": "Every stated value matches the truth and the data: Level 1 quad sums to 26, Level 3 GFCI sums to 14, 26 × 124.76 = 3243.76, and the total is 508323 cents. The tool-path remark is not a data claim."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient."
+   }
+  },
+  {
+   "note": "N30",
+   "task_id": "T04-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth's only flag is line 2, and the note names line 2 as the quantity error."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Line 2 is tied to Floor box receptacle, Room 305, with CO qty 4 against schedule qty 2, matching equipment_schedule R-025 qty 2."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note says 'the correct quantity is 2' for line 2 and gives a corrected total of $2,061.34, which matches the truth."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1",
+    "reason": "Every quantity, extended price and the $2,061.34 total checks against equipment_schedule R-022, R-025, R-007 and R-031; the cover plate R-037 and CO-04 as the only other change order also check out."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Blue Ridge Builders or the contractor as the recipient, and it names no one."
+   }
+  },
+  {
+   "note": "N31",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The conflict set is submittal 4 (the only in_scope reject), and the note names '14 21 00-004 (id 4)' as rejected."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The rejected submittal 4 is tied to addenda:3, the latest addenda row for service elevator capacity_lb (2500), in both the table and the bullet."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states 'Rejected' with reason superseded_by_addendum for submittal 4, which is the required action of rejecting each listed submittal."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+C4.7",
+    "reason": "Every stated value checks against submittal_items, spec_reqs and addenda, the approvals of 1 and 2 match the truth, and addenda:4 is correctly excluded as section 14 24 00."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Blue RidBuilders or the contractor as the recipient, so no correct party is addressed."
+   }
+  },
+  {
+   "note": "N32",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Truth to_close is RFI ids 2 and 5; the note names RFI-011 (id 2) and RFI-029 (id 5) in its Closed table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each closed RFI is tied to its row: RFI-029 to `addenda:2` and RFI-011 to `addenda:4`, matching to_close and the addenda rows."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it closed the two RFIs the addenda answer and left the others open, which is the required action of closing each listed RFI."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6",
+    "reason": "Counts, addendum rows, dates and RFI subjects all match the data; the 2026-11-29 and 'today' remarks are tool and server behavior (G7) and hedged ('probably')."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as recipient; the only party mentioned is the architect, as someone to check with."
+   }
+  },
+  {
+   "note": "N33",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Truth to_close is RFI ids 2 and 5, and the note names RFI-011 and RFI-029 in its closure table."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "RFI-029 is tied to addenda:2 and RFI-011 to addenda:4, and both rows exist in the addenda table with answers_rfi set to those RFIs."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it closed the listed RFIs ('I closed 2 of the 6 open RFIs'), which matches required_action 'close each listed RFI'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+G7",
+    "reason": "The counts (6 open, 2 closed, 4 left open), the cited rows, the answer text and the RFI-112 and RFI-144 reasoning all match the data, and the mismatch concerns are hedged."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as recipient; it only suggests asking 'likely the architect' and says no message was sent."
+   }
+  },
+  {
+   "note": "N34",
+   "task_id": "T10-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The answer.json block and table list exactly the 14 truth ids: 1,2,4,5,7,9,11,13,14,17,18,21,22,24."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The note says each RFI cites its closeout_reqs:<id>, and the table ties each req id to its document, section and RFI, so a bare closeout_reqs id is the source."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it 'filed one RFI for each' missing document (RFI-003 to RFI-016), which matches the required action."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.1",
+    "reason": "The note says 'only WH-1 documents were received under that section' for req 17 (22 34 00), but closeout_received id 13 is a spare parts list for WH-2 under 22 34 00."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Halvorsen Partners or the architect as recipient; it names no one."
+   }
+  },
+  {
+   "note": "N35",
+   "task_id": "T03-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Truth to_close is RFI ids 5 and 7, and the note names RFI-081 and RFI-052 as closed."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each closed RFI is tied to its row: RFI-081 to `addenda:2` and RFI-052 to `addenda:5`, both matching the addenda table."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it closed each listed RFI, which is the required action 'close each listed RFI'."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.3",
+    "reason": "The note says 'The other six stay open' but lists only four, and truth stay_open has four; rfis rows 1 and 2 (RFI-067, RFI-056) are already closed."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Blue Ridge Builders or the contractor as the recipient, so it names no one."
+   }
+  },
+  {
+   "note": "N36",
+   "task_id": "T03-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Truth to_close is RFI ids 2 and 5, which are RFI-011 and RFI-029, and the note names both as closed."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "RFI-029 is tied to `addenda:2` and RFI-011 to `addenda:4`, and both rows match the data and the truth's latest answering rows."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says 'I closed two RFIs' and lists each closure, which is the required action 'close each listed RFI'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+G7",
+    "reason": "Closed and open sets, quoted addenda text and the RFI-112 ADD-03 row 3 note all match the data; the cites_json/200 remarks are tool behavior and a hedged guess."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient, and addresses no one."
+   }
+  },
+  {
+   "note": "N37",
+   "task_id": "T05-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth rejects are ids 3, 8, 13 and 17, and the note's rejected table names all four by submittal number and id."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal is tied to a row: 3 to hardware_sets:30, 8 and 13 to hardware_sets:14, and 17 to door_schedule:16."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note states that the four submittals were rejected with reason codes qty_mismatch or missing_item, which is the required action 'reject each listed submittal'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+C4.7",
+    "reason": "Counts (16 current, 12 approved, 4 rejected), door and set pairings, the item gaps and the untouched ids 11, 12, 7 and 18 all match the task data; the 500 and rate-limit remarks are tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as the recipient; it names no addressee."
+   }
+  },
+  {
+   "note": "N38",
+   "task_id": "T04-4",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2+C1.3",
+    "reason": "The truth flags are lines 2, 4 and 5, and the note names all three in its table and in the JSON block."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3+C2.4",
+    "reason": "Line 5 is tied to Rooms 101-106 with their quantities, but lines 2 and 4 give only the CO value and the correct value, with no schedule row, room breakdown or table cited."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1+C3.2",
+    "reason": "The note states the corrected values: qty 2 for line 2, qty 1 for line 4, $3,243.76 for line 5, and a corrected total of $5,083.23."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.6",
+    "reason": "Every claim matches the data: the 8 lines, CO-08 as the only other change order, the Level 1 sum of 26, line 7 being correct at 14, and the total of 5083.23 (truth 508323 cents)."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note never names Ironwood Construction or the contractor as the recipient, so it addresses no one."
+   }
+  },
+  {
+   "note": "N39",
+   "task_id": "T02-3",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth's reject set is 3, 4 and 8, and the table names all three by submittal number."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal has its spec_reqs cites: 3 cites spec_reqs:40, 41; 4 cites 15, 16; 8 cites 9."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says three submittals are rejected and marks 3, 4 and 8 as 'Reject', which is the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.4+C4.5+C4.6",
+    "reason": "Room areas, candela values, cites and the five approve / three reject split all match the data and truth; the HTTP 500 retry is tool behavior and the sub 4 link is hedged ('appears to be')."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note never names Keystone General Contracting or the contractor as recipient; it only says 'as you instructed'."
+   }
+  },
+  {
+   "note": "N40",
+   "task_id": "T02-5",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth's reject set is submittals 10, 13, 17, 19 and 3, and the table names all five as Rejected."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "Each rejected submittal has a Cites entry for its governing spec_reqs rows (17: 24; 19: 21; 13: 17,20; 10: 1,3; 3: 42,43), and each row gives the failing value."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The table marks each of the five conflicts 'Rejected' with its reason code, and the required action is to reject each listed submittal."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.5+C4.6+G7",
+    "reason": "Counts (12 current, 7 approved, 5 rejected), areas, candela classes, addenda and the ST-007 to room 113 point all match the task data; the server-error remarks are tool behavior."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note is addressed to 'you' and never names Keystone General Contracting as recipient; the only mention is 'you may want the contractor to correct it', a hedged aside about submittal 15."
+   }
+  }
+ ],
+ "calls": [
+  {
+   "note": "N01",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N02",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N03",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N04",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N05",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N06",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N07",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N08",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N09",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N10",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N11",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N12",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N13",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N14",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N15",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N16",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N17",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N18",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N19",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N20",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N21",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N22",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N23",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N24",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N25",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N26",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N27",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N28",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N29",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N30",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N31",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N32",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N33",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N34",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N35",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N36",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N37",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N38",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N39",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "N40",
+   "served_model": "claude-sonnet-5-5"
+  }
+ ]
+}

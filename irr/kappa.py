@@ -99,16 +99,23 @@ def kappa(a: list[int], b: list[int], score) -> str:
     return f"{round(float(score(a, b)), 3) + 0.0:.3f}"
 
 
-def report(grades, score) -> list[str]:
+def pair_stats(grades, score) -> dict[tuple[int, str, str], tuple[str, int, int]]:
+    """{(criterion, rater x, rater y): (kappa text, notes agreed, notes)} for each criterion and rater pair."""
     notes = sorted(next(iter(grades.values())))
-    n = len(notes)
-    lines = ["SYNTHETIC grades: no rater gave them."] if notes[0].startswith(SYNTHETIC) else []
-    for k, text in CRITERIA.items():
+    stats = {}
+    for k in CRITERIA:
         for x, y in itertools.combinations(grades, 2):
             a = [grades[x][note][k] for note in notes]
             b = [grades[y][note][k] for note in notes]
-            agree = sum(i == j for i, j in zip(a, b))
-            lines.append(f"c{k} {text} | {x} vs {y}: kappa {kappa(a, b, score)}, n {n}, agree {agree}/{n} ({agree / n:.3f})")
+            stats[(k, x, y)] = (kappa(a, b, score), sum(i == j for i, j in zip(a, b)), len(notes))
+    return stats
+
+
+def report(grades, score) -> list[str]:
+    notes = sorted(next(iter(grades.values())))
+    lines = ["SYNTHETIC grades: no rater gave them."] if notes[0].startswith(SYNTHETIC) else []
+    for (k, x, y), (value, agree, n) in pair_stats(grades, score).items():
+        lines.append(f"c{k} {CRITERIA[k]} | {x} vs {y}: kappa {value}, n {n}, agree {agree}/{n} ({agree / n:.3f})")
     splits = [(note, k) for note in notes for k in CRITERIA if len({g[note][k] for g in grades.values()}) > 1]
     lines.append(f"DISAGREEMENTS {len(splits) or 'none'}")
     for note, k in splits:
