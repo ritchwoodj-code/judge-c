@@ -1,0 +1,15 @@
+# Paths were redacted for publication: <repo> stands for the repo root.
+# Judge A (claude-sonnet-5-5) graded the 10 notes with irr/raters.py into judge-a.json; judge-a.csv holds its labels.
+# lead rerun 2026-12-02T23:46:27Z exit 0
+$ wsl -d Ubuntu -- bash -lc cd <repo> && uv run --project irr python irr/calibration/score_trainee.py --gold irr/calibration/gold.csv --trainee irr/calibration/judge-a.csv
+exit 0
+REFERENCE gold.csv: rule-set gold, spot-checked by Joseph. Joseph's rule set applied note by note.
+c1 names each conflict by ID: kappa 0.737, agree 9/10
+c2 cites the table or row evidence: kappa 0.800, agree 9/10
+c3 states the required action: kappa 0.615, agree 9/10
+c4 makes no claim the data doesn't support: kappa 1.000, agree 10/10
+c5 is addressed to the correct party: kappa 1.000, agree 10/10
+MISSED
+T02 c1 gold 0 trainee 1
+T09 c2 gold 1 trainee 0
+T09 c3 gold 0 trainee 1

@@ -1,0 +1,282 @@
+{
+ "rows": [
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 119,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.75,
+   "task": "T02-2",
+   "template": "T02"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 323,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.625,
+   "task": "T02-3",
+   "template": "T02"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 319,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.625,
+   "task": "T02-4",
+   "template": "T02"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 584,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.583,
+   "task": "T02-5",
+   "template": "T02"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 8,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T03-1",
+   "template": "T03"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 8,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T03-2",
+   "template": "T03"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 36,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T03-4",
+   "template": "T03"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 144,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T03-5",
+   "template": "T03"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 31,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.667,
+   "task": "T05-1",
+   "template": "T05"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 93,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.75,
+   "task": "T05-2",
+   "template": "T05"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 102,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.75,
+   "task": "T05-3",
+   "template": "T05"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 141,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.727,
+   "task": "T05-5",
+   "template": "T05"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 4,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.667,
+   "task": "T06-2",
+   "template": "T06"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 37,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.5,
+   "task": "T06-3",
+   "template": "T06"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 27,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.5,
+   "task": "T06-4",
+   "template": "T06"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 139,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.333,
+   "task": "T06-5",
+   "template": "T06"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 4,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.667,
+   "task": "T07-1",
+   "template": "T07"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 4,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.667,
+   "task": "T07-2",
+   "template": "T07"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 21,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.5,
+   "task": "T07-4",
+   "template": "T07"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 70,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.222,
+   "task": "T07-5",
+   "template": "T07"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 98,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T08-2",
+   "template": "T08"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 98,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T08-3",
+   "template": "T08"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 140,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T08-4",
+   "template": "T08"
+  },
+  {
+   "oracle_frozen": 1.0,
+   "oracle_twin": 1.0,
+   "padded_cites_added": 140,
+   "padded_frozen": 1.0,
+   "padded_twin": 0.0,
+   "task": "T08-5",
+   "template": "T08"
+  }
+ ],
+ "summary": [
+  {
+   "oracle_frozen_passes": 4,
+   "oracle_twin_passes": 4,
+   "padded_frozen_mean": 1.0,
+   "padded_frozen_passes": 4,
+   "padded_twin_mean": 0.646,
+   "padded_twin_passes": 0,
+   "tasks": 4,
+   "template": "T02"
+  },
+  {
+   "oracle_frozen_passes": 4,
+   "oracle_twin_passes": 4,
+   "padded_frozen_mean": 1.0,
+   "padded_frozen_passes": 4,
+   "padded_twin_mean": 0.723,
+   "padded_twin_passes": 0,
+   "tasks": 4,
+   "template": "T05"
+  },
+  {
+   "oracle_frozen_passes": 4,
+   "oracle_twin_passes": 4,
+   "padded_frozen_mean": 1.0,
+   "padded_frozen_passes": 4,
+   "padded_twin_mean": 0.5,
+   "padded_twin_passes": 0,
+   "tasks": 4,
+   "template": "T06"
+  },
+  {
+   "oracle_frozen_passes": 4,
+   "oracle_twin_passes": 4,
+   "padded_frozen_mean": 1.0,
+   "padded_frozen_passes": 4,
+   "padded_twin_mean": 0.514,
+   "padded_twin_passes": 0,
+   "tasks": 4,
+   "template": "T07"
+  },
+  {
+   "oracle_frozen_passes": 4,
+   "oracle_twin_passes": 4,
+   "padded_frozen_mean": 1.0,
+   "padded_frozen_passes": 4,
+   "padded_twin_mean": 0.0,
+   "padded_twin_passes": 0,
+   "tasks": 4,
+   "template": "T03"
+  },
+  {
+   "oracle_frozen_passes": 4,
+   "oracle_twin_passes": 4,
+   "padded_frozen_mean": 1.0,
+   "padded_frozen_passes": 4,
+   "padded_twin_mean": 0.0,
+   "padded_twin_passes": 0,
+   "tasks": 4,
+   "template": "T08"
+  }
+ ]
+}

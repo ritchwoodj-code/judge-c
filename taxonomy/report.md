@@ -1,6 +1,6 @@
 # Failure taxonomy report
 
-The rule-set judge labeled all 31 failed public rollouts, and Joseph's agreement is still pending. `taxonomy/sample.py --run evals/runs/full` lists 31 failures from 600 scored rollouts, with 0 VOID and 0 missing. Every label in `taxonomy/labels.csv` carries the status "rule-set judge, pending Joseph spot-check". No agreement rate exists until Joseph fills in `taxonomy/spot-check.md`.
+The rule-set judge labeled all 31 failed public rollouts, and Joseph agreed with all 7 drawn labels. `taxonomy/sample.py --run evals/runs/full` lists 31 failures from 600 scored rollouts, with 0 VOID and 0 missing. The 7 drawn labels in `taxonomy/labels.csv` carry the status "rule-set judge, spot-checked by Joseph". The other 24 carry "rule-set judge, outside Joseph's 7-label spot-check".
 
 ## Counts per category per model
 
@@ -39,4 +39,4 @@ Each `evidence_ref` names a public file in this repo, as a `file:line` or a `fil
 
 ## Spot-check
 
-`taxonomy/sample.py` drew 7 of the 31 failures with its fixed seed 63, and `taxonomy/draw-log.txt` holds the draw. Joseph marks each drawn label agree or change in `taxonomy/spot-check.md`. This report gets its agreement line after he does.
+`taxonomy/sample.py` drew 7 of the 31 failures with its fixed seed 63, and `taxonomy/draw-log.txt` holds the draw. Joseph agreed with all 7 drawn labels in `taxonomy/spot-check.md` on 2 Dec 2026, so the sample agreement is 7 of 7. A second check, not blind, confirmed 5 of the 7 from public files and contradicted none. Rows 1 and 6 rest on private run transcripts, so public files can't confirm them.

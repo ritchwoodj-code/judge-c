@@ -55,12 +55,15 @@ def test_every_zero_quotes_or_points_at_its_evidence():
 
 def test_label_is_the_rule_set_not_joseph():
     label = grades()["label"]
-    # Joseph's spot check (irr/grades/joseph-spotcheck.md) has no filled call yet, so the label says pending.
-    assert label == "graded with Joseph's rule set; Joseph's spot check pending"
+    # Joseph agreed with all 50 calls on irr/grades/joseph-spotcheck.md on 2 Dec 2026, so the label says spot-checked.
+    assert label == "graded with Joseph's rule set, spot-checked by Joseph"
     for doc in ("irr/README.md", "irr/rules/joseph-rule-set.md"):
         body = (GRADES.parents[2] / doc).read_text(encoding="utf-8")
-        assert "spot-checked by Joseph" not in body, doc
+        assert "spot check pending" not in body, doc
         assert label in body, doc
+    sheet = (GRADES.parent / "joseph-spotcheck.md").read_text(encoding="utf-8")
+    assert "agree / change to:" not in sheet
+    assert sheet.count("| agree (Joseph, 2 Dec 2026 14:45 PST) |") == 50
     text = GRADES.read_text(encoding="utf-8").lower()
     assert "joseph graded" not in text
     assert grades()["rater"] == "J"

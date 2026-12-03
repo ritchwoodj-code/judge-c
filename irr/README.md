@@ -2,7 +2,7 @@
 
 These tools pull the notes, draw the sample, build the grading packets, run the judges and compute the agreement. The tests run on SYNTHETIC files only. The folder `calibration/` holds a separate training kit with its own README.
 
-The tools take 3 raters: rater J, Judge A and Judge B. Each rater grades the same 40 transmittal notes on the 5 criteria below. Rater J is Joseph's rule set in `irr/rules/joseph-rule-set.md`, applied note by note. Its grades sit in `irr/grades/rater-j.json`, labeled "graded with Joseph's rule set; Joseph's spot check pending". Joseph's spot check of 10 of them goes in `irr/grades/joseph-spotcheck.md`, and no call there is filled yet. The tools read the criteria text from `irr/criteria.py`, so none needs the private preflight package.
+The tools take 3 raters: rater J, Judge A and Judge B. Each rater grades the same 40 transmittal notes on the 5 criteria below. Rater J is Joseph's rule set in `irr/rules/joseph-rule-set.md`, applied note by note. Its grades sit in `irr/grades/rater-j.json`, labeled "graded with Joseph's rule set, spot-checked by Joseph". Joseph's spot check of 10 of them sits in `irr/grades/joseph-spotcheck.md`. He agreed with all 50 calls there on 2 Dec 2026, and a blind second check agreed with all 50. The tools read the criteria text from `irr/criteria.py`, so none needs the private preflight package.
 
 1. c1 names each conflict by ID
 2. c2 cites the table or row evidence

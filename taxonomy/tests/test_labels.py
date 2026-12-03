@@ -10,7 +10,16 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 LABELS = REPO / "taxonomy" / "labels.csv"
 RULES = REPO / "taxonomy" / "RULES.md"
-STATUS = "rule-set judge, pending Joseph spot-check"
+# Joseph agreed with all 7 drawn labels in spot-check.md on 2 Dec 2026. The other 24 were never drawn.
+CHECKED = "rule-set judge, spot-checked by Joseph"
+UNDRAWN = "rule-set judge, outside Joseph's 7-label spot-check"
+SHEET = REPO / "taxonomy" / "spot-check.md"
+
+
+def sheet_rows() -> dict[str, str]:
+    """failure_id -> Joseph's entry, from the 7 drawn rows of the spot-check table."""
+    rows = re.findall(r"^\| \d \| (\S+) \| [^|]+ \| [^|]+ \| ([^|]*) \|$", SHEET.read_text(encoding="utf-8"), re.M)
+    return {fid: entry.strip() for fid, entry in rows}
 
 
 def categories() -> set[str]:
@@ -55,7 +64,8 @@ def test_every_label_is_one_valid_category():
         model, task, _rollout = row["failure_id"].split("/")
         assert row["model"] == model and row["template"] == task[:3]
         assert row["evidence_ref"].strip()
-        assert row["label_status"] == STATUS
+        expected = CHECKED if row["failure_id"] in sheet_rows() else UNDRAWN
+        assert row["label_status"] == expected, row["failure_id"]
 
 
 def test_evidence_refs_point_at_public_files():
@@ -72,3 +82,10 @@ def test_spot_check_lists_the_seeded_draw():
     assert len(drawn) == 7
     for key in drawn:
         assert f"| {key} |" in sheet
+
+
+def test_joseph_agreed_with_every_drawn_label():
+    rows = sheet_rows()
+    assert len(rows) == 7
+    assert set(rows.values()) == {"agree (Joseph, 2 Dec 2026 14:45 PST)"}
+    assert sum(row["label_status"] == CHECKED for row in labels()) == 7

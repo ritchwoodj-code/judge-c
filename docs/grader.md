@@ -42,7 +42,7 @@ The grader missed 4 of the first 40 cases. It rejected 2 good answers and accept
 
 ## T08 field-name artifact in v1
 
-T08 in v1 partly measures a name mismatch between the `notes` table and the note body. The table column `cites_json` differs from the body field `cites`. The app also drops any undeclared body field without an error. The v1 numbers keep this artifact, and v2 fixes it.
+T08 in v1 partly measures a name mismatch between the `notes` table and the note body. The table column `cites_json` differs from the body field `cites`. The app also drops any undeclared body field without an error. The v1 numbers keep this artifact. The v2 strict write contract avoids it only in v2 templates, and v2 stopped at Stage A with T11 ([v2-stage-a.md](v2-stage-a.md)).
 
 The app's `NoteBody` model declares `to_party`, `subject`, `body` and `cites`, at `environments/judge_c_construction/app/main.py:88-91`. Its parent `CitedBody` gives `cites` an empty list as the default. No body model sets pydantic's `extra` option, so the app drops any undeclared field without an error. The app sets `openapi_url=None` at `app/main.py:135`, so the agent can't read the API schema.
 
@@ -56,6 +56,6 @@ The audit in [undeclared-body-fields.csv](../evals/full/undeclared-body-fields.c
 
 The CSV shows 19 T08 rollouts below 1.0, and 18 of them posted undeclared note fields. The 9 Sonnet failures sent `to`. Of the 10 Haiku failures, 8 sent `cites_json`, 1 sent `project_id` and `to`, and 1 sent only declared fields. 2 more T08 rollouts sent undeclared fields and still scored 1.0. Across all templates, 50 rollouts sent undeclared fields in 560 posts.
 
-The v1 grader, app and generator stay frozen, so the published v1 numbers keep this artifact. Version 2 fixes the field-name gap.
+The v1 grader, app and generator stay frozen, so the published v1 numbers keep this artifact. Version 2 avoids the field-name gap only in its own templates.
 
 [docs/v2-stage-a.md](v2-stage-a.md) reports how the models scored once v2 documented its write contract strictly.

@@ -99,8 +99,8 @@ def test_mismatched_notes_exit_2(tmp_path, capsys):
 
 
 @pytest.mark.parametrize("name,expected", [
-    ("intended.csv", "REFERENCE intended.csv: authored labels stand in as gold until Joseph's gold.csv exists."),
-    ("gold.csv", "REFERENCE gold.csv: rule-set gold, pending Joseph spot-check. Joseph's rule set applied note by note."),
+    ("intended.csv", "REFERENCE intended.csv: authored labels, not the spot-checked gold.csv."),
+    ("gold.csv", "REFERENCE gold.csv: rule-set gold, spot-checked by Joseph. Joseph's rule set applied note by note."),
 ])
 def test_first_line_names_reference(tmp_path, capsys, name, expected):
     gold = write(tmp_path / name, BASE)

@@ -4,7 +4,7 @@ This guide turns Joseph Ritchwood's grading principles into decision rules for t
 
 ## Who applied it
 
-Rater J is this rule set applied note by note, with the rule and a one-line reason recorded for each call. Claude, the build agent, drafted the 40 rater J grades by applying these rules one note at a time. No separate model call graded them. Joseph spot-checks 10 of them in `irr/grades/joseph-spotcheck.md`. The grades are published as "graded with Joseph's rule set; Joseph's spot check pending" until Joseph fills the sheet. They're never published as grades Joseph gave himself.
+Rater J is this rule set applied note by note, with the rule and a one-line reason recorded for each call. Claude, the build agent, drafted the 40 rater J grades by applying these rules one note at a time. No separate model call graded them. Joseph spot-checked 10 of them in `irr/grades/joseph-spotcheck.md` and agreed with all 50 calls on 2 Dec 2026. The grades are published as "graded with Joseph's rule set, spot-checked by Joseph". They're never published as grades Joseph gave himself.
 
 ## What the note is
 
@@ -86,4 +86,4 @@ C5.4 A note that reports where its outgoing messages went counts when it names t
 
 ## Where the principles come from
 
-The general rules restate Joseph's grading principles in public form. They're the same principles `docs/trainer-guide.md` teaches for writing rubric rows: atomic rows, one answer per row, cited evidence, no double penalties and no stacked criteria. G5 and G6 add two of Joseph's own grading habits. He never records a failure without the evidence that shows it, and he holds every claim to the strength its source supports.
+The general rules restate Joseph's grading principles in public form. They're the same principles Joseph uses for writing rubric rows: atomic rows, one answer per row, cited evidence, no double penalties and no stacked criteria. G5 and G6 add two of Joseph's own grading habits. He never records a failure without the evidence that shows it, and he holds every claim to the strength its source supports.

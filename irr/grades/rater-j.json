@@ -1,6 +1,6 @@
 {
  "rater": "J",
- "label": "graded with Joseph's rule set; Joseph's spot check pending",
+ "label": "graded with Joseph's rule set, spot-checked by Joseph",
  "rules": "irr/rules/joseph-rule-set.md",
  "method": "Claude, the build agent, applied the rule set to each note and its packet and checked the note's claims against the task data rows. No separate model call graded these notes.",
  "grades": [

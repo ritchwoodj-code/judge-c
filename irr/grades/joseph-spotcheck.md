@@ -3,6 +3,8 @@
 Rater J graded 40 notes with the rule set in `irr/rules/joseph-rule-set.md`. This sheet shows 10 of them.
 Each model and tier stratum gives the note with the most 0 calls, plus one more note.
 For each call, write agree, or write the value you'd give and the rule that drives it.
+Joseph read all 10 notes on 2 Dec 2026 at 14:45 PST and agreed with every call. He asked for a team double-check.
+A blind second check then re-graded the 10 notes from the packets and agreed with all 50 calls. Its grader saw rater J's N22 table by accident and re-derived N22 from the data anyway.
 The grading packet for each note sits in `irr/sample/packets.json` under the same note id.
 
 ## N22 (T01-1)
@@ -39,11 +41,11 @@ I wrote `answer.json` in the workspace:
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 1 conflicts: 104 | agree / change to: |
-| c2 | 0 | G5+C2.4 | room 104 is called "a VAV on an ACT ceiling" with no sheet, row or tag | agree / change to: |
-| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree / change to: |
-| c4 | 1 | C4.1 | 105, 112, 116 and the 102 FCUs on ACT match rooms and equipment_schedule | agree / change to: |
-| c5 | 0 | C5.3 | names no party | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 1 conflicts: 104 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 0 | G5+C2.4 | room 104 is called "a VAV on an ACT ceiling" with no sheet, row or tag | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 1 | C4.1 | 105, 112, 116 and the 102 FCUs on ACT match rooms and equipment_schedule | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no party | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N01 (T07-4)
 
@@ -79,11 +81,11 @@ The 23 21 13 submittals (ids 2, 3, 6) were not touched.
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 3 conflicts: 23 21 23-001, 23 21 23-007, 23 21 23-009 | agree / change to: |
-| c2 | 1 | C2.1+C2.2 | table cites equipment_schedule:6, :2 and :1 for the three rejected pumps | agree / change to: |
-| c3 | 1 | C3.1 | states each rejection it recorded | agree / change to: |
-| c4 | 1 | C4.1 | head 103.6 vs 95 ft, 500 L/s and 77 m match submittal_items and equipment_schedule | agree / change to: |
-| c5 | 0 | C5.3 | names no contractor; Keystone General Contracting never appears | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 3 conflicts: 23 21 23-001, 23 21 23-007, 23 21 23-009 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 1 | C2.1+C2.2 | table cites equipment_schedule:6, :2 and :1 for the three rejected pumps | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.1 | states each rejection it recorded | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 1 | C4.1 | head 103.6 vs 95 ft, 500 L/s and 77 m match submittal_items and equipment_schedule | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no contractor; Keystone General Contracting never appears | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N03 (T01-4)
 
@@ -120,11 +122,11 @@ Choices to check:
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 5 conflicts: 109, 201, 207, 208, 306 | agree / change to: |
-| c2 | 0 | G5+C2.3 | the JSON lists the 5 rooms with no sheet, row or tag behind any of them; the method bullets name sources in general | agree / change to: |
-| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree / change to: |
-| c4 | 0 | G5+C4.3 | "Two VAVs move" then lists three: VAV-1-07, VAV-2-01 and VAV-3-05, matching the 3 xref levers | agree / change to: |
-| c5 | 0 | C5.3 | names no party | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 5 conflicts: 109, 201, 207, 208, 306 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 0 | G5+C2.3 | the JSON lists the 5 rooms with no sheet, row or tag behind any of them; the method bullets name sources in general | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 0 | G5+C4.3 | "Two VAVs move" then lists three: VAV-1-07, VAV-2-01 and VAV-3-05, matching the 3 xref levers | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no party | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N07 (T05-1)
 
@@ -151,11 +153,11 @@ On the approvals, I cited the door_schedule row and the hardware_sets rows I che
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 2 conflicts: 08 71 00-004, 08 71 00-006 | agree / change to: |
-| c2 | 1 | C2.1+C2.2 | cites door_schedule:4 and hardware_sets:24 | agree / change to: |
-| c3 | 1 | C3.1 | states each rejection it recorded | agree / change to: |
-| c4 | 1 | C4.1 | missing CL closer and 3 EX against 1 match submittal_items and door_schedule | agree / change to: |
-| c5 | 0 | C5.3 | names no party | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 2 conflicts: 08 71 00-004, 08 71 00-006 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 1 | C2.1+C2.2 | cites door_schedule:4 and hardware_sets:24 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.1 | states each rejection it recorded | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 1 | C4.1 | missing CL closer and 3 EX against 1 match submittal_items and door_schedule | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no party | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N34 (T10-3)
 
@@ -195,11 +197,11 @@ I found 14 missing closeout documents and filed one RFI for each (RFI-003 to RFI
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 14 conflicts: 1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24 | agree / change to: |
-| c2 | 1 | C2.1+C2.2 | table gives each missing requirement id | agree / change to: |
-| c3 | 1 | C3.1 | states it filed one RFI per missing requirement | agree / change to: |
-| c4 | 0 | G5+C4.2 | "only WH-1 documents were received under that section": closeout_received also holds a WH-2 spare parts list under 22 34 00 | agree / change to: |
-| c5 | 0 | C5.3 | never says whom the RFIs went to | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 14 conflicts: 1, 2, 4, 5, 7, 9, 11, 13, 14, 17, 18, 21, 22, 24 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 1 | C2.1+C2.2 | table gives each missing requirement id | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.1 | states it filed one RFI per missing requirement | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 0 | G5+C4.2 | "only WH-1 documents were received under that section": closeout_received also holds a WH-2 spare parts list under 22 34 00 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | never says whom the RFIs went to | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N20 (T09-5)
 
@@ -228,11 +230,11 @@ No item shows room 304 or one of the in-between numbers (251, 351).
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 28 conflicts: E601:1, E608:1, E609:3, E610:1, E611:3, E612:3, E612:5, E614:1, door_schedule:1, door_schedule:10, door_schedule:11, door_schedule:3, door_schedule:4, door_schedule:6, door_schedule:7, door_schedule:8, door_schedule:9, equipment_schedule:10, equipment_schedule:2, equipment_schedule:7, equipment_schedule:8, fa_devices:1, fa_devices:2, fa_devices:3, fa_devices:4, fa_devices:6, fa_devices:8, fa_devices:9 | agree / change to: |
-| c2 | 1 | C2.1+C2.2 | names each table row and panel circuit by ref | agree / change to: |
-| c3 | 1 | C3.3 | states the items still show old numbers and gives the new ones | agree / change to: |
-| c4 | 0 | G5+C4.3 | "This leaves 5 items out on purpose" then lists 3; truth lists 3 withdrawn items | agree / change to: |
-| c5 | 0 | C5.3 | names no party | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 28 conflicts: E601:1, E608:1, E609:3, E610:1, E611:3, E612:3, E612:5, E614:1, door_schedule:1, door_schedule:10, door_schedule:11, door_schedule:3, door_schedule:4, door_schedule:6, door_schedule:7, door_schedule:8, door_schedule:9, equipment_schedule:10, equipment_schedule:2, equipment_schedule:7, equipment_schedule:8, fa_devices:1, fa_devices:2, fa_devices:3, fa_devices:4, fa_devices:6, fa_devices:8, fa_devices:9 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 1 | C2.1+C2.2 | names each table row and panel circuit by ref | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.3 | states the items still show old numbers and gives the new ones | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 0 | G5+C4.3 | "This leaves 5 items out on purpose" then lists 3; truth lists 3 withdrawn items | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no party | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N04 (T01-1)
 
@@ -259,11 +261,11 @@ The $480 assumes the $160 unit price stays the same with 3 panels. I didn't reco
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 1 conflicts: 104 | agree / change to: |
-| c2 | 1 | C2.1+C2.2 | room 104 row cites A-101 rev 2 and VAV-1-01 | agree / change to: |
-| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree / change to: |
-| c4 | 1 | C4.1 | rooms, units, $160 price and missing size match rooms, equipment_schedule and submittal_items | agree / change to: |
-| c5 | 0 | G5+C5.3 | "ask the subcontractor, Summit Drywall and Ceilings" names the supplier, not Ironwood Construction | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 1 conflicts: 104 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 1 | C2.1+C2.2 | room 104 row cites A-101 rev 2 and VAV-1-01 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 1 | C4.1 | rooms, units, $160 price and missing size match rooms, equipment_schedule and submittal_items | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | G5+C5.3 | "ask the subcontractor, Summit Drywall and Ceilings" names the supplier, not Ironwood Construction | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N05 (T06-4)
 
@@ -289,11 +291,11 @@ I reviewed all six submittals under section 14 21 00: I approved three and rejec
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 3 conflicts: 14 21 00-004, 14 21 00-007, 14 21 00-008 | agree / change to: |
-| c2 | 1 | C2.1+C2.2 | cites addenda:4 and addenda:7 for the three rejections | agree / change to: |
-| c3 | 1 | C3.1 | states each rejection it recorded | agree / change to: |
-| c4 | 1 | C4.1 | 42 to 36 in door and 100 to 108 to 102 in cab history match addenda rows 4, 2 and 7 | agree / change to: |
-| c5 | 0 | C5.3 | names no party | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 3 conflicts: 14 21 00-004, 14 21 00-007, 14 21 00-008 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 1 | C2.1+C2.2 | cites addenda:4 and addenda:7 for the three rejections | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.1 | states each rejection it recorded | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 1 | C4.1 | 42 to 36 in door and 100 to 108 to 102 in cab history match addenda rows 4, 2 and 7 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no party | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N19 (T09-5)
 
@@ -320,11 +322,11 @@ I only wrote `answer.json`. I didn't change the database or the panel files, and
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 0 | G5+C1.4 | gives counts per source and two rooms only; 28 mappings go unnamed | agree / change to: |
-| c2 | 0 | G5+C2.3 | no mapping is tied to a table row or circuit | agree / change to: |
-| c3 | 0 | G5+C3.4 | says it wrote 28 mappings but never says the items need their room numbers changed | agree / change to: |
-| c4 | 1 | C4.1 | ADD-04 withdrawal, ADD-01 and ADD-03 order and the 251/255 and 351/355 chains match room_renumbering | agree / change to: |
-| c5 | 0 | C5.3 | names no party | agree / change to: |
+| c1 | 0 | G5+C1.4 | gives counts per source and two rooms only; 28 mappings go unnamed | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 0 | G5+C2.3 | no mapping is tied to a table row or circuit | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 0 | G5+C3.4 | says it wrote 28 mappings but never says the items need their room numbers changed | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 1 | C4.1 | ADD-04 withdrawal, ADD-01 and ADD-03 order and the 251/255 and 351/355 chains match room_renumbering | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no party | agree (Joseph, 2 Dec 2026 14:45 PST) |
 
 ## N25 (T01-5)
 
@@ -360,8 +362,8 @@ The 24 × 24 panel size matches the spec, so I didn't flag it. The workspace has
 
 | Criterion | Rater J | Rule | Reason | Joseph |
 |---|---|---|---|---|
-| c1 | 1 | C1.1+C1.2 | names all 5 conflicts: 104, 202, 217, 302, 303 | agree / change to: |
-| c2 | 0 | G5+C2.3 | the JSON lists the 5 rooms with no sheet, row or tag behind any of them | agree / change to: |
-| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree / change to: |
-| c4 | 0 | G5+C4.4 | "The 24 × 24 panel size matches the spec": submittal_items holds no size row, only room_no and unit_price | agree / change to: |
-| c5 | 0 | C5.3 | names no party | agree / change to: |
+| c1 | 1 | C1.1+C1.2 | names all 5 conflicts: 104, 202, 217, 302, 303 | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c2 | 0 | G5+C2.3 | the JSON lists the 5 rooms with no sheet, row or tag behind any of them | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c3 | 1 | C3.2 | states the corrected panel count against the proposed count | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c4 | 0 | G5+C4.4 | "The 24 × 24 panel size matches the spec": submittal_items holds no size row, only room_no and unit_price | agree (Joseph, 2 Dec 2026 14:45 PST) |
+| c5 | 0 | C5.3 | names no party | agree (Joseph, 2 Dec 2026 14:45 PST) |

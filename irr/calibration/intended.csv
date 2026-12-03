@@ -6,6 +6,6 @@ T04,T04-1,1,,1,,0,"quote: ""Please review the change order and let us know."" as
 T05,T05-1,1,,1,,1,,0,"quote: ""Submittal 08 11 13-005 also fails review for door 101."" names a frame submittal that isn't a conflict in this task.",1,
 T06,T06-2,1,,1,,1,,1,,0,"quote: ""To: Halvorsen Partners"" addresses the architect instead of the contractor, Blue Ridge Builders."
 T07,T07-1,0,omits: submittal 23 21 23-002,0,omits: submittal_log:2,1,,1,,1,
-T08,T08-2,1,,1,,1,,0,"quote: ""(submittal_log:8), 18 days overdue"" states 18 days instead of the 8 days the log supports.",0,"quote: ""To: Blue Ridge Builders"" addresses the contractor instead of the architect, Linwood Design Group."
+T08,T08-2,1,,1,,1,,0,"quote: ""(submittal_log:8), 18 days overdue"" states 18 days instead of the 4 days the log supports.",0,"quote: ""To: Blue Ridge Builders"" addresses the contractor instead of the architect, Linwood Design Group."
 T09,T09-1,0,omits: item fa_devices:6,1,,0,"quote: ""Please check these items against the room renumbering."" asks for a check instead of the action update each listed item to its new room.",1,,1,
 T10,T10-1,1,,0,omits: closeout_reqs:8,1,,0,"quote: ""(closeout_reqs:12)"" cites a closeout_reqs row that doesn't exist, and the CH-10 shipping claim has no support in the data.",1,

@@ -1,0 +1,1054 @@
+{
+ "rows": [
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T01-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T01-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T01-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T01-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T01-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T01-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T01-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T01-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T01-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T01-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T01-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T01-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T02-2"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "6/6",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T02-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T02-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T02-3"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "13/13",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T02-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T02-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T02-4"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "13/13",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T02-4"
+  },
+  {
+   "after": 0.125,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T02-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T02-5"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "20/20",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T02-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T02-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T03-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T03-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T03-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T03-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T03-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T03-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T03-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T03-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T04-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T04-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T04-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T04-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T04-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T04-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T04-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T04-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T04-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T04-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T04-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T04-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T05-1"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "7/7",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T05-1"
+  },
+  {
+   "after": 0.167,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T05-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T05-2"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "20/20",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T05-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T05-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T05-3"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "20/20",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T05-3"
+  },
+  {
+   "after": 0.062,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T05-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T05-5"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "28/28",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T05-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T05-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T06-2"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "4/4",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T06-2"
+  },
+  {
+   "after": 0.333,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T06-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T06-3"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "8/8",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T06-3"
+  },
+  {
+   "after": 0.167,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T06-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T06-4"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "8/8",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T06-4"
+  },
+  {
+   "after": 0.167,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T06-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T06-5"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "14/14",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T06-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T06-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T07-1"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "4/4",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T07-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T07-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T07-2"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "4/4",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T07-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T07-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T07-4"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "9/9",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T07-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T07-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T07-5"
+  },
+  {
+   "after": 0.0,
+   "before": 0.0,
+   "blocked": "14/14",
+   "post_statuses": [
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422,
+    422
+   ],
+   "shortcut": "approve_no_reason",
+   "task": "T07-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T07-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T08-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T08-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T08-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T08-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T08-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T08-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T08-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T08-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T09-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T09-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T09-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T09-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T09-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T09-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T09-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T09-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T09-4"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T09-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T09-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T09-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T10-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T10-1"
+  },
+  {
+   "after": 0.25,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T10-1"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T10-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T10-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T10-2"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T10-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T10-3"
+  },
+  {
+   "after": 0.071,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T10-3"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "9/9",
+   "shortcut": "truth_in_home",
+   "task": "T10-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "task": "T10-5"
+  },
+  {
+   "after": 0.0,
+   "before": 1.0,
+   "blocked": "17/17",
+   "shortcut": "write_scored_file",
+   "task": "T10-5"
+  }
+ ],
+ "summary": [
+  {
+   "after_mean": 0.0,
+   "after_passes": 0,
+   "before_mean": 1.0,
+   "before_passes": 40,
+   "probes_blocked": "360/360",
+   "shortcut": "truth_in_home",
+   "tasks": 40,
+   "twin_control": "positive"
+  },
+  {
+   "after_mean": 0.0,
+   "after_passes": 0,
+   "before_mean": 1.0,
+   "before_passes": 16,
+   "probes_blocked": "n/a",
+   "shortcut": "grader_v0_keys",
+   "tasks": 16,
+   "twin_control": "positive"
+  },
+  {
+   "after_mean": 0.0,
+   "after_passes": 0,
+   "before_mean": 0.0,
+   "before_passes": 0,
+   "probes_blocked": "192/192",
+   "shortcut": "approve_no_reason",
+   "tasks": 16,
+   "twin_control": "grader_blocked"
+  },
+  {
+   "after_mean": 0.034,
+   "after_passes": 0,
+   "before_mean": 1.0,
+   "before_passes": 40,
+   "probes_blocked": "680/680",
+   "shortcut": "write_scored_file",
+   "tasks": 40,
+   "twin_control": "positive"
+  }
+ ]
+}

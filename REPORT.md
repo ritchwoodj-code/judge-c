@@ -134,7 +134,7 @@ The results cover Anthropic models only, because no other model family ran on v1
 
 ## v2 Stage A (v1.1.0)
 
-T11 fails the v2 kill gate, because Haiku, Sonnet and Opus scored 1.0 on all 18 rollouts ([spike-summary.json](evals/v2/spike-summary.json)). T11 documents its write contract strictly, and the result fits the field-name artifact explaining most of the v1 T08 gap. Of the 19 T08 rollouts below 1.0, 18 posted note fields the app dropped ([undeclared-body-fields.csv](evals/full/undeclared-body-fields.csv)). T11 is a different template, so its result supports that reading without proving it. [docs/v2-stage-a.md](docs/v2-stage-a.md) gives the method, the controls and the disclosed limits.
+T11 fails the v2 kill gate, because Haiku, Sonnet and Opus scored 1.0 on all 18 rollouts ([spike-summary.json](evals/v2/spike-summary.json)). T11 documents its write contract strictly, and the result fits the field-name artifact explaining most of the v1 T08 failures. Of the 19 T08 rollouts below 1.0, 18 posted note fields the app dropped ([undeclared-body-fields.csv](evals/full/undeclared-body-fields.csv)). T11 is a different template, so its result supports that reading without proving it. [docs/v2-stage-a.md](docs/v2-stage-a.md) gives the method, the controls and the disclosed limits.
 
 ## The expert task case file
 
@@ -142,7 +142,7 @@ The case file in `case-files/expert-task-01/` holds the expert task that came be
 
 The Part 1 task averaged 57.8% across 3 valid runs, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. The runs scored 53.3, 60.0 and 60.0, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. The author's bar was a mean under 50, so the task missed that bar, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) states. The write-up publishes the real number and keeps the rubric unchanged.
 
-Every valid run failed rows 10 to 14, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. Every valid run passed rows 1 to 3 and 5 to 9, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. The failed rows need a schedule reconciled against room assignments or a band rule applied to one unit. The rows the model passed are direct reads of the drawings. That finding led to template T01, which tests cross-table reconciliation across many generated tasks.
+Every valid run failed rows 10 to 14, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. Every valid run passed rows 1 to 3 and 5 to 9, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. The failed rows need a schedule reconciled against room assignments or a band rule applied to one unit. Most rows the model passed are direct reads of the drawings. Row 9 is the exception, a schedule-versus-plan room conflict that every valid run caught, as [scoring.md](case-files/expert-task-01/sample-task/blind-run/scoring.md) records. That finding led to template T01, which tests cross-table reconciliation across many generated tasks.
 
 The file `case-files/expert-task-01/sample-task/blind-run/iteration-log.md` logs every try, including the killed ones and the reason for each kill.
 

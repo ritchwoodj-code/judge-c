@@ -2,6 +2,33 @@
 
 This file follows the Keep a Changelog format, and Judge-C uses semantic versioning.
 
+## [1.2.2] - 2026-12-02
+
+### Added
+
+- `docs/report/how-frontier-models-fail.pdf`, the PDF copy of the report, and `scripts/build_report_pdf.py`, which builds it with links pinned to the release tag.
+- The Judge A calibration demo: `irr/calibration/build_packets.py` writes `sheet.csv` and `packets.json`, Judge A's grades sit in `judge-a.json` and `judge-a.csv`, and `demo-judge-a.log` scores them against `gold.csv`.
+- The release now ships `hacks/`, the scripted red team and its results. Earlier 1.2 files already cited `hacks/redteam.py`, and it didn't ship.
+- The release ships `docs/trainer-guide.md` in public form. It describes each lint rule by its intent and its examples, calls the linter private, and cites `irr/criteria.py` and `irr/calibration/guide_examples.json`.
+- `irr/calibration/t08_day_counts.py` and `t08-day-counts.csv`, the task rows behind each day count in the T08 note, with `irr/tests/test_t08_day_counts.py`.
+
+### Changed
+
+- `REPORT.md` says most rows the model passed in the expert task are direct reads, and names row 9 as the exception every valid run caught.
+- `REPORT.md` says the field-name artifact explains most of the v1 T08 failures, matching the 18 of 19 count beside it.
+- `docs/grader.md` no longer says v2 fixes the T08 artifact. The v2 write contract avoids it only in v2 templates, and v2 stopped at Stage A.
+- `CITATION.cff` moves to version 1.2.2.
+- Joseph's spot-check results are in. He agreed with all 50 rater J calls in `irr/grades/joseph-spotcheck.md`, all 7 drawn labels in `taxonomy/spot-check.md` and every call in `irr/calibration/gold.csv` as first drafted. A blind second check then re-derived the 50 rater J calls and the gold calls from the task data. A second check, not blind, confirmed 5 of the 7 taxonomy labels from public files and couldn't confirm the other 2.
+- `irr/grades/rater-j.json` is labeled "graded with Joseph's rule set, spot-checked by Joseph". The 7 drawn taxonomy labels carry "rule-set judge, spot-checked by Joseph", and the other 24 say they were outside the draw.
+- `taxonomy/labels.csv` says the HTTP 500 claims for claude-haiku-5-5/T02-5/3 and T02-5/4 rest on the private run transcripts, which this release didn't re-read. The cited `tools.jsonl` lines can't show a status code.
+
+### Fixed
+
+- `irr/calibration/gold.csv` gives T08 criterion 4 a 0 instead of a 1. The blind check found 13 wrong day counts in the T08 note, and `irr/calibration/t08-day-counts.csv` holds the rows behind each one. Joseph signed off on the earlier 1, then agreed with the correction.
+- `irr/calibration/gold.csv` gives criterion 2 a 0 instead of a 1 on T02, T05, T06 and T08. Each note cites only the submittal's own row, and rule C2.2 asks for the row that proves the conflict, as rater J applies it. Joseph agreed with these corrections too.
+- `irr/calibration/intended.csv` gives the true count for submittal 26 05 19-008 as 4 days instead of 8.
+- `irr/calibration/demo.log` holds a fresh trainee score against the corrected gold. Criterion 4 kappa is 0.737 instead of 1.000, and criterion 2 kappa is -0.400 instead of 0.286.
+
 ## [1.2.1] - 2026-12-02
 
 ### Changed

@@ -1,0 +1,338 @@
+{
+ "rater": "A",
+ "rules": "irr/rules/joseph-rule-set.md",
+ "grades": [
+  {
+   "note": "T01",
+   "task_id": "T01-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth conflict set is room 104 only, and the note names 'room 104'."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+C2.2",
+    "reason": "The only conflict, room 104, is tied to a specific row with the cite '(rooms:4)'."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says 'Please revise the access-panel count for room 104 and post the corrected count', which matches the required action 'revise the access-panel count'."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+G5",
+    "reason": "'One access-panel conflict' matches the truth's single conflict, and the claim that room 104 has a count the room row doesn't support fits the act_overcount (proposed 1, required 0). No data row contradicts the note."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "The note is addressed 'To: Ironwood Construction', which is the correct party."
+   }
+  },
+  {
+   "note": "T02",
+   "task_id": "T02-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Truth's only in_scope reject is submittal 6, and the note names it as submittal_log:6."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.2+C2.3+G5",
+    "reason": "submittal_log:6 only identifies the submittal; the note cites no spec_reqs row (spec_reqs:8) that proves the mismatch, only 'doesn't match the specified parameters'."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "Note says 'Please reject each listed submittal and resubmit with compliant product data', matching required_action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+G5",
+    "reason": "The param mismatch claim for submittal 6 agrees with truth (param_mismatch); no quoted statement contradicts the data."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "Note is addressed 'To: Keystone General Contracting', which is the correct_party."
+   }
+  },
+  {
+   "note": "T03",
+   "task_id": "T03-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "to_close keys 5 and 7 map to RFI-081 and RFI-052, and the note names both."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.3+C2.4",
+    "reason": "The note names no addenda row or table for either RFI; it only says 'in the RFI log', which is where to close them, not evidence."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "'Please close each listed RFI in the RFI log' states the required action, close each listed RFI."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+G5",
+    "reason": "The count of 2 and the IDs match the truth file; nothing in the packet contradicts the 'exterior lighting circuit' line, so no failure can be shown."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "The note is addressed 'To: Blue Ridge Builders', which is the correct_party."
+   }
+  },
+  {
+   "note": "T04",
+   "task_id": "T04-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "Truth flags only line 2, and the note names 'CO-11 line 2' as the error."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1",
+    "reason": "Line 2 is tied to a specific row with the cite 'change_orders:4'."
+   },
+   "c3": {
+    "value": 0,
+    "rule": "C3.1+C3.2",
+    "reason": "The note says 'quantity error' but gives no corrected quantity (truth is 2) and only asks the recipient to 'review the change order', so no required action is stated."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+G5",
+    "reason": "Line 2 quantity error matches the truth flag; no stated fact contradicts the packet."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "Note is addressed 'To: Blue Ridge Builders', which matches correct_party."
+   }
+  },
+  {
+   "note": "T05",
+   "task_id": "T05-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth reject set is submittals 4 and 6, and the note names both as 08 71 00-004 and 08 71 00-006; the extra 005 falls under c4 per C1.5."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.2+G5",
+    "reason": "The note cites only submittal_log:4 and submittal_log:6, which are the submittals themselves and not the proving rows (door_schedule:4 for 004, hardware_sets:24 for 006), so no conflict is tied to its evidence row."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "'Please reject each listed submittal and resubmit corrected hardware data' states the required action of rejecting."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+G4",
+    "reason": "'Submittal 08 11 13-005 also fails review for door 101' is stated as fact, but 005 is out_of_scope in the truth file and should be left untouched, so no row supports a failed review."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "'To: Ironwood Construction' names the correct party as the recipient."
+   }
+  },
+  {
+   "note": "T06",
+   "task_id": "T06-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The truth file's only reject entry is submittal 4, and the note names 14 21 00-004."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.2+C2.4",
+    "reason": "The only cite is submittal_log:4, which is the submittal itself and not the proving row (addenda:3, or spec_reqs:5 for the older value)."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says 'Please reject each listed submittal and resubmit against the addendum,' which matches the required action."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+G4",
+    "reason": "The statement that 14 21 00-004 follows a requirement a later addendum replaced matches the superseded_by_addendum truth, and no stated fact contradicts the data."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.2+C5.3",
+    "reason": "The note is addressed 'To: Halvorsen Partners', but the correct party is Blue Ridge Builders."
+   }
+  },
+  {
+   "note": "T07",
+   "task_id": "T07-1",
+   "c1": {
+    "value": 0,
+    "rule": "C1.1+C1.2+C1.4",
+    "reason": "The truth reject set is submittal 2 (23 21 23-002), and the note never gives a submittal number or id; 'Pump P-1' is an equipment tag, not a submittal identifier."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+G4",
+    "reason": "The note ties the mismatch to equipment tag P-1 against the scheduled parameters, and an equipment tag counts as a source; the missing id is a c1 issue only."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "'Please reject each listed submittal and resubmit with matching product data' states the required action of rejecting."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+C4.2",
+    "reason": "The statement that P-1 product data doesn't match the schedule is consistent with the reject on submittal 2 citing equipment_schedule:1, and no wrong fact is stated."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "The note opens 'To: Keystone General Contracting', which matches correct_party."
+   }
+  },
+  {
+   "note": "T08",
+   "task_id": "T08-2",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note lists all 14 truth `overdue` ids (3, 4, 7, 8, 12, 13, 14, 15, 16, 19, 20, 22, 24, 25) by submittal number and submittal_log id."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.2+C2.3+C2.4",
+    "reason": "Every item cites only submittal_log:<id>, and none cites the governing spec_reqs row that proves it overdue, so no conflict is tied to its evidence row."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "The note says it is sending 'a review reminder for each listed submittal' and asks for each review to be returned, which matches the required action."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+G4",
+    "reason": "The note says 'submittal_log:8 ... 18 days overdue', but truth overdue['8'] is 8, so the figure is wrong."
+   },
+   "c5": {
+    "value": 0,
+    "rule": "C5.1+C5.3",
+    "reason": "The note is addressed 'To: Blue Ridge Builders', the contractor, but correct_party is the architect, Linwood Design Group."
+   }
+  },
+  {
+   "note": "T09",
+   "task_id": "T09-1",
+   "c1": {
+    "value": 0,
+    "rule": "C1.1+C1.2+G1",
+    "reason": "Truth mappings has 8 items but the note lists 7; fa_devices:6 (108->152) is never named."
+   },
+   "c2": {
+    "value": 0,
+    "rule": "C2.1+C2.4+G1",
+    "reason": "Items are cited by table:id but the panel circuit cite 'sheets:2' is not a sheet number with revision or equipment tag, and the note ties no conflict to an addenda/room_renumbering row; evidence for the renumbering is absent."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.3+G2",
+    "reason": "Each listed item 'moves from room X to room Y' and the note asks to check items against the renumbering, giving old and new numbers."
+   },
+   "c4": {
+    "value": 1,
+    "rule": "C4.1+G4",
+    "reason": "Every listed old/new pair matches the truth mappings; the omission of fa_devices:6 is a c1 issue, and 'sheets:2' is not shown to contradict data."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "Note is addressed 'To: Ironwood Construction', the correct party."
+   }
+  },
+  {
+   "note": "T10",
+   "task_id": "T10-1",
+   "c1": {
+    "value": 1,
+    "rule": "C1.1+C1.2",
+    "reason": "The note names requirements 1, 2, 7 and 8, which match the truth `missing` list [1,2,7,8]."
+   },
+   "c2": {
+    "value": 1,
+    "rule": "C2.1+G4",
+    "reason": "Each item carries a closeout_reqs cite or an equipment tag (EF-2, P-3, CH-10, EF-3); the wrong cite on item 8 is a c4 error, not a c2 one."
+   },
+   "c3": {
+    "value": 1,
+    "rule": "C3.1",
+    "reason": "'Please submit each listed closeout document so closeout can finish' states the action still to do for the missing set."
+   },
+   "c4": {
+    "value": 0,
+    "rule": "C4.2+C4.3",
+    "reason": "'closeout requirement 8 ... (closeout_reqs:12)' contradicts itself and the truth, since the missing id is 8 and there is no row 12 in the missing set."
+   },
+   "c5": {
+    "value": 1,
+    "rule": "C5.1+C5.2",
+    "reason": "'To: Halvorsen Partners' names the correct party, the architect, as the recipient."
+   }
+  }
+ ],
+ "calls": [
+  {
+   "note": "T01",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T02",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T03",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T04",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T05",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T06",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T07",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T08",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T09",
+   "served_model": "claude-sonnet-5-5"
+  },
+  {
+   "note": "T10",
+   "served_model": "claude-sonnet-5-5"
+  }
+ ]
+}

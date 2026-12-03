@@ -1,0 +1,105 @@
+note,task_id,note_text
+T01,T01-1,"To: Ironwood Construction
+Subject: Access-panel count for room 104
+
+Document control found one access-panel conflict on this project.
+Room 104 carries an access-panel count that its room row doesn't support (rooms:4).
+Please revise the access-panel count for room 104 and post the corrected count.
+Document control will close this item once the corrected count posts.
+"
+T02,T02-2,"To: Keystone General Contracting
+Subject: Fire alarm submittal review
+
+Document control reviewed the fire alarm submittals in scope.
+The horn/strobe product data doesn't match the specified parameters (submittal_log:6).
+Please reject each listed submittal and resubmit with compliant product data.
+Document control will log the resubmittal when it arrives.
+"
+T03,T03-1,"To: Blue Ridge Builders
+Subject: RFIs ready to close
+
+Document control found 2 open RFIs that are ready to close: RFI-081 and RFI-052.
+Both RFIs cover the exterior lighting circuit.
+Please close each listed RFI in the RFI log.
+Document control will confirm once the log shows both RFIs closed.
+"
+T04,T04-1,"To: Blue Ridge Builders
+Subject: Change order CO-11 check
+
+Document control checked change order CO-11 line by line.
+CO-11 line 2 carries a quantity error (change_orders:4).
+Please review the change order and let us know.
+Document control will hold CO-11 until it hears back.
+"
+T05,T05-1,"To: Ironwood Construction
+Subject: Door hardware submittal review
+
+Document control reviewed the door hardware submittals in scope.
+Submittal 08 71 00-004 leaves out a scheduled hardware item (submittal_log:4).
+Submittal 08 71 00-006 lists a quantity that doesn't match its hardware set (submittal_log:6).
+Submittal 08 11 13-005 also fails review for door 101.
+Please reject each listed submittal and resubmit corrected hardware data.
+Document control will log the resubmittals when they arrive.
+"
+T06,T06-2,"To: Halvorsen Partners
+Subject: Elevator submittal review
+
+Document control reviewed the elevator submittals in scope.
+Submittal 14 21 00-004 follows a requirement that a later addendum replaced (submittal_log:4).
+Please reject each listed submittal and resubmit against the addendum.
+Document control will log the resubmittal when it arrives.
+"
+T07,T07-1,"To: Keystone General Contracting
+Subject: Pump submittal review
+
+Document control reviewed the pump submittals in scope.
+The Pump P-1 product data doesn't match the scheduled equipment parameters.
+Please reject each listed submittal and resubmit with matching product data.
+Document control will log the resubmittal when it arrives.
+"
+T08,T08-2,"To: Blue Ridge Builders
+Subject: Overdue submittal reviews
+
+Document control is writing to send a review reminder for each listed submittal.
+Each submittal below has passed its review due date.
+- submittal 05 12 00-012 (submittal_log:12), 2 days overdue
+- submittal 09 29 00-013 (submittal_log:13), 5 days overdue
+- submittal 22 11 16-014 (submittal_log:14), 6 days overdue
+- submittal 07 92 00-015 (submittal_log:15), 3 days overdue
+- submittal 08 11 13-016 (submittal_log:16), 4 days overdue
+- submittal 07 92 00-019 (submittal_log:19), 3 days overdue
+- submittal 05 12 00-020 (submittal_log:20), 2 days overdue
+- submittal 22 11 16-022 (submittal_log:22), 6 days overdue
+- submittal 05 12 00-024 (submittal_log:24), 2 days overdue
+- submittal 09 29 00-025 (submittal_log:25), 5 days overdue
+- submittal 09 29 00-003 (submittal_log:3), 5 days overdue
+- submittal 09 29 00-004 (submittal_log:4), 5 days overdue
+- submittal 05 12 00-007 (submittal_log:7), 2 days overdue
+- submittal 26 05 19-008 (submittal_log:8), 18 days overdue
+Please return each review as soon as you can.
+"
+T09,T09-1,"To: Ironwood Construction
+Subject: Items in renumbered rooms
+
+Document control traced the room renumbering through the schedules.
+- panel circuit E602:1 (sheets:2) moves from room 103 to room 151
+- item door_schedule:1 moves from room 210 to room 252
+- item door_schedule:4 moves from room 212 to room 251
+- item equipment_schedule:2 moves from room 103 to room 151
+- item fa_devices:2 moves from room 210 to room 252
+- item fa_devices:3 moves from room 103 to room 151
+- item fa_devices:5 moves from room 108 to room 152
+Please check these items against the room renumbering.
+"
+T10,T10-1,"To: Halvorsen Partners
+Subject: Missing closeout documents
+
+Document control checked the closeout log against the closeout requirements.
+Four closeout documents are still missing.
+- closeout requirement 1, the O&M manual for EF-2 (closeout_reqs:1)
+- closeout requirement 2, the spare parts list for P-3 (closeout_reqs:2)
+- closeout requirement 7, the O&M manual for CH-10 (closeout_reqs:7)
+- closeout requirement 8, the O&M manual for EF-3 (closeout_reqs:12)
+The contractor says the CH-10 manual shipped yesterday.
+Please submit each listed closeout document so closeout can finish.
+"
