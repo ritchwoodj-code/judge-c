@@ -24,7 +24,7 @@ Joseph built a local predictor that scores a task package before an outside mult
 
 It estimates the board's strongest Claude model's score (average miss 11.9 points) and does not predict its non-Claude model. That figure comes from [accuracy.json](evals/predictor/accuracy.json).
 
-In Joseph's words, the case files were "built and measured with my predictor; it read them over my bar; published as measured." The method, the full accuracy numbers and the selection effects live in [docs/predictor.md](docs/predictor.md).
+In Joseph's words, case files `expert-task-01` to `expert-task-05` were "built and measured with my predictor; it read them over my bar; published as measured." The method, the full accuracy numbers and the selection effects live in [docs/predictor.md](docs/predictor.md).
 
 ## What was built
 

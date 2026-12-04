@@ -2,6 +2,23 @@
 
 This file follows the Keep a Changelog format, and Judge-C uses semantic versioning.
 
+## [1.3.1] - 2026-12-04
+
+### Added
+
+- `case-files/README.md` indexes case files 01 to 09, with each task's Opus mean and a link to the file that records it.
+
+### Fixed
+
+- The `README.md` Layout section links each measured mean on case files 06 to 09 to its `results.md`, so the number trace passes.
+- `README.md`, `REPORT.md` and `docs/predictor.md` scope Joseph's "it read them over my bar" quote to case files 01 to 05. He wrote it before case files 06 to 09 existed, and those four read under the bar.
+- `case-files/expert-task-06/results.md` shows the Storage 1301 price step behind the run 2 and run 3 totals. No score changes.
+- `case-files/expert-task-08/README.md` describes runs 1 and 2 separately, because run 2 corrected the GFCI count. It and `sample-task/crux.md` count 285 new receptacles, because one drawn duplex is existing.
+- `case-files/expert-task-09/sample-task/crux.md` says no open question shows on A5.1 alone, because the hoist beam question pairs A5.1 with S4.1.
+- `CITATION.cff` moves to version 1.3.1.
+
+No prompt, rubric, golden answer or score changes in this release.
+
 ## [1.3.0] - 2026-12-04
 
 ### Added

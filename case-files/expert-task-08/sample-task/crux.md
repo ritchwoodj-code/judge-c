@@ -1,6 +1,6 @@
 # The crux
 
-**A construction administrator has to count 285 receptacle symbols in five types on two raster power plans, then find the two receptacle questions that live on the demolition plan, where a count never sends anyone. One drawn duplex is existing, and two outlets the work needs appear on no power plan at all.**
+**A construction administrator has to count 285 new receptacle symbols in five types on two raster power plans, then find the two receptacle questions that live on the demolition plan, where a count never sends anyone. One drawn duplex is existing, and two outlets the work needs appear on no power plan at all.**
 
 ## The job
 

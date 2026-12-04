@@ -20,7 +20,7 @@ There are two layers, and they fail differently.
 
 **Layer 1, the drawn arrangement.** The Entry and Exhibit plans each draw a door frame in both entrance walls, because the two landings are only 3'-0 1/2" apart and the other landing's frame shows through the cut plane. A reader who trusts the plans alone can't tell which opening serves which landing. The Basement plan and section 4 settle it: the Basement and Entry openings share one wall, and the Exhibit opening is in the other. The car opens front and rear.
 
-**Layer 2, the open questions.** None of these appears on A5.1, and none changes a number in the submittal, so a model checking the layout has no reason to look.
+**Layer 2, the open questions.** None of these shows on A5.1 alone, and none changes a number in the submittal, so a model checking the layout has no reason to look.
 
 | Open question | What the drawings show |
 |---|---|

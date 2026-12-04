@@ -14,7 +14,7 @@ A model acts as the architect's construction administrator on a clinic renovatio
 
 The project is the renovation of wards 2K and 2B for optometry and ophthalmology at the Birmingham VA Medical Center, VA project 521-24-102. The VA posted the bid set.
 
-The model has to count 285 receptacle symbols in five types on two raster power plans. It then prices the corrected schedule and lists open questions for the design team. `sample-task/crux.md` explains why two graded questions sit on the demolition plan, where a count never sends anyone.
+The model has to count 285 new receptacle symbols in five types on two raster power plans. It then prices the corrected schedule and lists open questions for the design team. `sample-task/crux.md` explains why two graded questions sit on the demolition plan, where a count never sends anyone.
 
 AI agents drafted the specification part and the submittal for this task under Joseph Ritchwood's direction. Ruffner Ridge Electric, LLC is a fictional company. `LICENSE-NOTE.md` lists the public pages a reader needs.
 
@@ -25,7 +25,7 @@ An Opus model scored 28.6, 28.6 and 28.6 on three runs. The mean is 28.6.
 The author measured the runs with a local command-line harness. Each run had 30 steps, vision on, and its own private copy of the 13 reference files. A separate AI grading agent graded each run's review text against `sample-task/rubric.md`. `results.md` gives the per-row table and the arithmetic.
 
 - Every run passed the action and the three RFIs on printed general notes, rows 1, 4, 5 and 6.
-- Two runs gave no corrected quantities, and the third miscounted four item types.
+- Run 1 gave no corrected quantities, run 2 corrected only the GFCI count, and run 3 miscounted four item types.
 - All three runs missed rows 7, 8 and 9.
 - No run fired either deduction.
 

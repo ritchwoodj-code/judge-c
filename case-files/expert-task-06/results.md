@@ -37,10 +37,10 @@ Run 1, row 3. The run typed every Men's 1206 head semi-recessed. It put its thir
 
 Run 1, row 6. The run asked about a gypsum ceiling area on the 1208 west wall. It never named the electrical closet or asked whether the closet is sprinklered, so the grader failed the row. A lenient reading would pass it: 4 + 2 = 6 points, and 6 / 11 x 100 = 54.5.
 
-Run 2, row 5. The run counted 54 heads instead of 53, with an extra concealed head in Women's 1208. Its total was $9,430.00 instead of the allowed figures.
+Run 2, row 5. The run counted 54 heads instead of 53, with an extra concealed head in Women's 1208. Its total was $9,430.00 instead of the allowed figures. The extra concealed head adds $231.00 to $9,335.00, which gives $9,566.00. The run also priced the two Storage 1301 heads semi-recessed, which is 2 x $68.00 = $136.00 less, and gives $9,430.00.
 
 Run 2, row 8. The run asked about cloud coverage in general and never singled out the middle cloud. A lenient reading would pass it: 3 + 2 = 5 points, and 5 / 11 x 100 = 45.5.
 
-Run 3, row 5. The run gave $9,313.00. Two extra concealed heads in Women's 1208 add $114.00, and the rubric allows no upward step.
+Run 3, row 5. The run gave $9,313.00. Two extra concealed heads in Women's 1208 add $114.00 to $9,335.00, which gives $9,449.00, and the rubric allows no upward step. The run also priced the two Storage 1301 heads semi-recessed, which is 2 x $68.00 = $136.00 less, and gives $9,313.00.
 
 The most lenient reading starts with 54.5 + 45.5 = 100.0. Adding 27.3 gives 127.3. Then 127.3 / 3 = 42.4.

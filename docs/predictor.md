@@ -14,7 +14,7 @@ The board is an outside review board that scores each task package I submit. It 
 
 ## The predictor
 
-The predictor is my local probe system. It runs a Claude model on a task package before I submit that package. It reports the mean score of those local runs. The case files were built and measured with my predictor; it read them over my bar; published as measured.
+The predictor is my local probe system. It runs a Claude model on a task package before I submit that package. It reports the mean score of those local runs. Case files `expert-task-01` to `expert-task-05` were built and measured with my predictor; it read them over my bar; published as measured.
 
 ## Method
 
