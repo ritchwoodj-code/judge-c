@@ -47,8 +47,8 @@ param(
     [Parameter(Mandatory = $true)]
     [ValidatePattern('^\d{2}$')]
     [string]$Scene,
-    [string]$Camera = 'HP TrueVision HD Camera',
-    [string]$Mic = 'Microphone Array (Intel Smart Sound Technology for Digital Microphones)',
+    [string]$Camera = 'HP True Vision HD Camera',
+    [string]$Mic = '@device_cm_{33D9A762-90C8-11D0-BD43-00A0C911CE86}\wave_{C2A8C7B0-424A-4838-B794-40833A964E71}',
     [switch]$ListDevices,
     [switch]$DryRun,
     [switch]$UseGhostMachine,

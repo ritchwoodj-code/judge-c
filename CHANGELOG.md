@@ -2,6 +2,21 @@
 
 This file follows the Keep a Changelog format, and Judge-C uses semantic versioning.
 
+## [1.3.0] - 2026-12-04
+
+### Added
+
+- Case files `case-files/expert-task-06/` to `case-files/expert-task-09/`. Each one rebuilds a submittal review task on a public SAM.gov drawing set. Each folder holds the prompt, the golden memo, the rubric, the cascade check, the crux, the reference documents and three measured runs in `results.md`.
+- An Opus model's measured means are 30.3 on 06, 31.5 on 07, 28.6 on 08 and 30.0 on 09, over three runs each.
+- AI agents drafted these case files under Joseph Ritchwood's direction. No human expert has reviewed them yet.
+- `case-files/expert-task-07/results.md` reports the earlier version of task 07, which measured a mean of 64.8. The author then revised its rubric.
+
+### Changed
+
+- The `README.md` Layout section lists case files 01 to 09 and the measured means on 06 to 09.
+- `video/record-scene.ps1` uses the recording laptop's real camera name and microphone device id as its defaults.
+- `CITATION.cff` moves to version 1.3.0.
+
 ## [1.2.3] - 2026-12-03
 
 ### Added

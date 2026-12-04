@@ -191,7 +191,7 @@ The repo keeps each part of Judge-C in its own folder.
 - `runners/` holds the Claude MCP runner and the eval driver scripts.
 - `evals/` holds the task manifest, the preflight outputs, the v1 run traces, the results summaries, the scripts that write them and the board predictor's accuracy aggregates.
 - `validation/` holds the grader validation cases, their scores and the validation report.
-- `case-files/` holds the expert task case files, from `expert-task-01/` to `expert-task-05/`, with their public references and blind runs.
+- `case-files/` holds the expert task case files, from `expert-task-01/` to `expert-task-09/`, with their public references and blind runs. An Opus model's measured means on 06 to 09 are 30.3, 31.5, 28.6 and 30.0, over three runs each.
 - `irr/` holds the rater agreement tools and the grader calibration kit.
 - `taxonomy/` holds the failure label rules and the failure sampler.
 - `docs/` holds the grader, independence, difficulty-probe and board predictor write-ups.
